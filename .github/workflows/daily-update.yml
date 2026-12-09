@@ -1,0 +1,73 @@
+name: Daily Radar Update
+
+on:
+  schedule:
+    # 09:00 UTC = 06:00 Horário de Brasília (todos os dias)
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "daily-radar"
+  cancel-in-progress: false
+
+jobs:
+  update-catalog:
+    name: Auditar e buscar novas ofertas em SP
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Executar atualização e descoberta de ofertas
+        run: python scripts/auto_radar_update.py
+
+      - name: Sincronizar fallback offline (js/data.js)
+        run: node scripts/sync-fallback.js
+
+      - name: Validar sintaxe e suíte de testes
+        run: |
+          node scripts/check-syntax.js
+          node --test test/**/*.test.js
+
+      - name: Publicar catálogo atualizado no repositório
+        id: commit
+        run: |
+          git config user.name "AutoRadar Bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet data/cars.json js/data.js; then
+            echo "Nenhuma mudança relevante no catálogo."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            TOTAL=$(python -c "import json; print(len(json.load(open('data/cars.json', encoding='utf-8'))['cars']))")
+            git add data/cars.json js/data.js
+            git commit -m "chore(radar): atualização automática diária (${TOTAL} ofertas)"
+            git push origin main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy-pages:
+    name: Publicar atualização no GitHub Pages
+    needs: update-catalog
+    if: needs.update-catalog.outputs.changed == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml

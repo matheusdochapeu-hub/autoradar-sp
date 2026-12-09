@@ -52,9 +52,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   // =====================================================================
   const state = {
     currentTab: 'tab-targets',
-    filterModel: 'all', // all | pulse | byd | tera
+    filterModel: 'all', // all | pulse | byd | tera | argox
     onlyFavorites: false,
     suggestionTier: 'all', // all | 80k | 100k | 120k | 140k | 160k
+    suggestionModel: 'all', // all | nome da categoria de sugestão
     searchQuery: '',
     filterPrice: Infinity,
     filterFuel: 'all',
@@ -138,6 +139,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (model === 'pulse') return cat.includes('pulse') || titulo.includes('pulse');
     if (model === 'byd') return cat.includes('dolphin') || titulo.includes('dolphin') || cat.includes('byd');
     if (model === 'tera') return cat.includes('tera') || titulo.includes('tera');
+    if (model === 'argox') return cat.includes('argo x') || titulo.includes('argo x') || titulo.includes('argox');
     return true;
   }
 
@@ -251,7 +253,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     );
     const waLink = waPhone ? `https://wa.me/${waPhone}?text=${waText}` : '';
     const listingUrl = safeHref(car.listingUrl);
-    const linkLabel = car.listingStatus === 'estoque' ? 'Ver Estoque' : 'Ver Anúncio';
+    const linkLabel =
+      car.portal === 'Fiat Oficial'
+        ? 'Ver Pré-venda'
+        : car.listingStatus === 'estoque'
+          ? 'Ver Estoque'
+          : 'Ver Anúncio';
 
     const imgBoxHtml = cardImg
       ? `
@@ -354,12 +361,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   // =====================================================================
   const TIER_PRICE = { '80k': 80000, '100k': 100000, '120k': 120000, '140k': 140000, '160k': 160000 };
   const TIER_TITLE = {
-    all: 'Todas as Sugestões',
-    '80k': 'Sugestões até 80k',
-    '100k': 'Sugestões até 100k',
-    '120k': 'Sugestões até 120k',
-    '140k': 'Sugestões até 140k',
-    '160k': 'Sugestões até 160k'
+    all: 'Outros Modelos até 120k',
+    '80k': 'Modelos até 80k',
+    '100k': 'Modelos até 100k',
+    '120k': 'Modelos até 120k',
+    '140k': 'Modelos até 140k',
+    '160k': 'Modelos até 160k'
   };
 
   function emptyState(titulo, otherOptions) {
@@ -395,10 +402,18 @@ document.addEventListener('DOMContentLoaded', async () => {
     // 2) Elétricos
     const filteredElectrics = sortCars(filterCars(data.getElectricCars()));
 
-    // 3) Sugestões por faixa de preço
+    // 3) Sugestões por faixa de preço e modelo
     const limiteTier = state.suggestionTier === 'all' ? Infinity : TIER_PRICE[state.suggestionTier] || Infinity;
-    const sugestoes = data.getSuggestionCars().filter((c) => Number(c.price) <= Math.min(limiteTier, state.filterPrice));
-    const filteredSuggestions = sortCars(filterCars(sugestoes, { isSuggestions: true }));
+    const sugestoesBase = filterCars(
+      data.getSuggestionCars().filter((c) => Number(c.price) <= Math.min(limiteTier, state.filterPrice)),
+      { isSuggestions: true }
+    );
+    renderSuggestionModels(sugestoesBase);
+    const sugestoesPorModelo =
+      state.suggestionModel === 'all'
+        ? sugestoesBase
+        : sugestoesBase.filter((c) => norm(c.modelCategory) === norm(state.suggestionModel));
+    const filteredSuggestions = sortCars(sugestoesPorModelo);
 
     countTargets.textContent = filteredTargets.length;
     countElectrics.textContent = filteredElectrics.length;
@@ -407,27 +422,27 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     gridTargets.innerHTML = filteredTargets.length
       ? filteredTargets.map(createCarCardHTML).join('')
-      : emptyState('Nossos 3 Modelos', [
+      : emptyState('Nossos 4 Modelos', [
           { name: 'Radar Elétricos', count: filteredElectrics.length, tabId: 'tab-electrics' },
-          { name: 'Sugestões', count: filteredSuggestions.length, tabId: 'tab-suggestions' }
+          { name: 'Outros Modelos até 120k', count: filteredSuggestions.length, tabId: 'tab-suggestions' }
         ]);
 
     gridElectrics.innerHTML = filteredElectrics.length
       ? filteredElectrics.map(createCarCardHTML).join('')
       : emptyState('Radar Elétricos', [
-          { name: 'Nossos 3 Modelos', count: filteredTargets.length, tabId: 'tab-targets' },
-          { name: 'Sugestões', count: filteredSuggestions.length, tabId: 'tab-suggestions' }
+          { name: 'Nossos 4 Modelos', count: filteredTargets.length, tabId: 'tab-targets' },
+          { name: 'Outros Modelos até 120k', count: filteredSuggestions.length, tabId: 'tab-suggestions' }
         ]);
 
     gridSuggestions.innerHTML = filteredSuggestions.length
       ? filteredSuggestions.map(createCarCardHTML).join('')
-      : emptyState('Sugestões', [
-          { name: 'Nossos 3 Modelos', count: filteredTargets.length, tabId: 'tab-targets' },
+      : emptyState('Outros Modelos até 120k', [
+          { name: 'Nossos 4 Modelos', count: filteredTargets.length, tabId: 'tab-targets' },
           { name: 'Radar Elétricos', count: filteredElectrics.length, tabId: 'tab-electrics' }
         ]);
 
     const tabTitle = $('tabSuggestionsTitle');
-    if (tabTitle) tabTitle.textContent = TIER_TITLE[state.suggestionTier] || 'Sugestões & Similares';
+    if (tabTitle) tabTitle.textContent = TIER_TITLE[state.suggestionTier] || 'Outros Modelos até 120k';
 
     if (favFilterChip) {
       const total = data.getFavoriteCars().length;
@@ -438,13 +453,34 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   }
 
+  function renderSuggestionModels(list) {
+    const container = $('suggestionModelBtnGroup');
+    if (!container) return;
+    const counts = new Map();
+    for (const c of list) {
+      const cat = c.modelCategory || 'Outros';
+      counts.set(cat, (counts.get(cat) || 0) + 1);
+    }
+    const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    const shortLabel = (cat) => cat.replace(/\s+Automático$/i, '').replace(/^Sugestão:\s*/i, '');
+    container.innerHTML =
+      `<button type="button" class="filter-btn-chip ${state.suggestionModel === 'all' ? 'active' : ''}" data-sug-model="all">Todos (${list.length})</button>` +
+      sorted
+        .map(
+          ([cat, count]) =>
+            `<button type="button" class="filter-btn-chip ${norm(state.suggestionModel) === norm(cat) ? 'active' : ''}" data-sug-model="${esc(cat)}">${esc(shortLabel(cat))} (${count})</button>`
+        )
+        .join('');
+  }
+
   // Cards de destaque do topo (números reais do catálogo)
   function renderInsights() {
     const stats = data.getModelStats(state.filterState);
     const alvo = {
       pulse: { el: $('insightPulse'), extra: 'Câmbio automático (CVT ou Turbo 200)' },
       byd: { el: $('insightByd'), extra: 'Zero combustível e isenção de rodízio em SP' },
-      tera: { el: $('insightTera'), extra: 'Lançamento 2025/2026' }
+      tera: { el: $('insightTera'), extra: 'Lançamento VW 2025/2026' },
+      argox: { el: $('insightArgoX'), extra: 'Lançamento Fiat (1.0 Firefly e Turbo 200 MHEV)' }
     };
     stats.forEach((s) => {
       const node = alvo[s.key]?.el;
@@ -583,9 +619,20 @@ document.addEventListener('DOMContentLoaded', async () => {
     btn.addEventListener('click', () => {
       setChipActive('#suggestionTierBtnGroup', 'data-tier', btn.getAttribute('data-tier'));
       state.suggestionTier = btn.getAttribute('data-tier');
+      state.suggestionModel = 'all';
       renderAllGrids();
     });
   });
+
+  const sugModelGroup = $('suggestionModelBtnGroup');
+  if (sugModelGroup) {
+    sugModelGroup.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-sug-model]');
+      if (!btn) return;
+      state.suggestionModel = btn.getAttribute('data-sug-model') || 'all';
+      renderAllGrids();
+    });
+  }
 
   // Estado: delegação (chips gerados do catálogo)
   const stateGroup = $('stateBtnGroup');
@@ -670,6 +717,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     state.filterRegion = 'all';
     state.filterSort = 'price-asc';
     state.suggestionTier = 'all';
+    state.suggestionModel = 'all';
     state.searchQuery = '';
     searchInput.value = '';
     btnClearSearch.classList.add('hidden');
@@ -750,9 +798,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     const buildOptions = (placeholder) => {
       let opts = `<option value="">${placeholder}</option>`;
       const grupos = [
-        { label: 'Nossos 3 Modelos', filtro: (c) => c.isTarget },
+        { label: 'Nossos 4 Modelos', filtro: (c) => c.isTarget },
         { label: 'Sugestões 100% Elétricas', filtro: (c) => !c.isTarget && norm(c.fuel).includes('eletrico') },
-        { label: 'Sugestões Automáticas', filtro: (c) => !c.isTarget && !norm(c.fuel).includes('eletrico') }
+        { label: 'Outros Modelos até 120k', filtro: (c) => !c.isTarget && !norm(c.fuel).includes('eletrico') }
       ];
       grupos.forEach((g) => {
         const lista = allCars.filter(g.filtro);
@@ -800,6 +848,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   function applyComparePreset(presetKey) {
     const presets = {
       alvos: ['pulse-01', 'byd-01', 'tera-01'],
+      argox: ['fiat-argo-x-audace-mhev', 'pulse-01', 'tera-01'],
       eletricos: ['byd-01', 'sug-eletrico-01', 'sug-eletrico-02'],
       automaticos: ['pulse-01', 'sug-vw-polo-01', 'sug-suv-kicks-01'],
       economicos: ['pulse-01', 'byd-01', 'sug-eletrico-01']

@@ -4,11 +4,11 @@
 
 ## O que é
 
-PWA/marketplace de busca de carros, focado em elétricos e automáticos (BYD Dolphin,
-Fiat Pulse e VW Tera como modelos-alvo). Traz preço vs. FIPE, financiamento estimado,
+PWA/marketplace de busca de carros, focado em elétricos, híbridos e automáticos (BYD Dolphin,
+Fiat Pulse, VW Tera e Fiat Argo X como modelos-alvo, além de +20 modelos até R$ 120 mil). Traz preço vs. FIPE, financiamento estimado,
 comparador lado a lado e link para o anúncio oficial. O filtro de estado começa em SP,
 mas o catálogo tem ofertas de outros estados (cidade/UF vêm do anúncio).
-O catálogo tem 49 ofertas (27 em SP) de R$ 64k a R$ 150k; R$ 80.000 é o teto de orçamento do usuário.
+A atualização diária automática roda via `.github/workflows/daily-update.yml` + `scripts/auto_radar_update.py`.
 
 ## Stack
 

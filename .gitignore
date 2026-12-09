@@ -9,6 +9,7 @@ __pycache__/
 # OS
 .DS_Store
 Thumbs.db
+desktop.ini
 
 # Artefatos locais de QA
 .tmp-*

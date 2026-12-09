@@ -7,6 +7,12 @@
 
 ## 2. Histórico de Versões Recentes
 
+### v23 (Dezembro/2026) — Atualização Diária Automática, Novo Fiat Argo X e +20 Modelos até R$ 120k
+- **Automação Diária Real (GitHub Actions + Local):** Criado `scripts/auto_radar_update.py` + workflow `.github/workflows/daily-update.yml` (cron diário às 06:00 BRT + `workflow_dispatch`), que audita ofertas ativas, remove anúncios 404/vendidos, descobre novas ofertas reais em SP via Schema.org JSON-LD (Chaves na Mão) + página oficial da Fiat, regenera `js/data.js`, roda a suíte de testes e publica automaticamente no GitHub Pages. `updater.py` também passou a acionar o robô completo.
+- **Novo Modelo Alvo — Fiat Argo X (Lançamento Dez/2026):** Incluído como 4º modelo alvo (card de destaque, chip de filtro, duelo no comparador, formulário e radar de concessionárias SP) com as 3 versões oficiais até R$ 120 mil: Drive 1.0 MT (R$ 89.990), Audace 1.0 MT (R$ 94.990) e Audace Turbo 200 MHEV CVT Híbrido Leve (R$ 119.990).
+- **Expansão de Modelos até R$ 120.000 em SP:** Catálogo ampliado de 49 para ~138 ofertas verificadas (116 em SP, 127 até R$ 120k), somando ofertas reais de Renault Kardian, Fiat Fastback, VW T-Cross, VW Nivus, Chevrolet Tracker, Hyundai Creta, Nissan Kicks, Jeep Renegade, CAOA Chery Tiggo 5X, Honda HR-V, Peugeot 2008, Citroën C4 Cactus, Citroën Basalt, VW Polo, Chevrolet Onix, Hyundai HB20, Toyota Yaris, Honda City, Peugeot 208, Fiat Argo CVT, Fiat Cronos CVT e GWM Ora 03, além de novas ofertas de Pulse, Dolphin/Mini e Tera TSI/MPI.
+- **UX & Filtros:** Adicionado chip de combustível **Híbrido / MHEV** e barra dinâmica de filtro por modelo dentro da aba "Outros Modelos até 120k". `REGIOES_SP` ampliado para cobrir 30+ cidades paulistas. Versão v23 no HTML, `APP_VER` e `CACHE_NAME`.
+
 ### v22 (Novembro/2026) — +6 ofertas reais em SP (49 no total, 27 em SP)
 - **Importador:** `scripts/import_candidates.py` recebe URLs de anúncios e só grava se:
   modelo é um dos alvos, preço plausível contra a FIPE (0,70x–1,30x), UF é SP, não é

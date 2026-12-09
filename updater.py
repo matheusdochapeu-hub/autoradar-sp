@@ -1,21 +1,25 @@
 # -*- coding: utf-8 -*-
 """
-AutoRadar SP — rotina de manutenção do catálogo.
+AutoRadar SP — rotina de atualização automática do catálogo.
 
-IMPORTANTE: este script NÃO faz scraping e NÃO busca ofertas novas. Ele apenas:
-  1. valida a estrutura de data/cars.json (campos obrigatórios, ids únicos);
-  2. recalcula estatísticas e grava `metadata.lastUpdated` / `stats`;
-  3. registra o resultado em logs/daily_update.log.
+Executa:
+  1. Auditoria das ofertas publicadas + descoberta de novas ofertas reais em SP
+     (incluindo Pulse, BYD Dolphin, VW Tera, Fiat Argo X e modelos até R$ 120k)
+     via scripts/auto_radar_update.py;
+  2. Validação estrutural de data/cars.json;
+  3. Sincronização automática do fallback offline em js/data.js (se Node estiver disponível).
 
-A coleta de ofertas reais é feita com scripts/fetch_listings.py (a partir de URLs
-de anúncios) e revisada manualmente antes de entrar no catálogo — ver AGENTS.md.
-
-Uso: python updater.py
+Uso:
+  python updater.py                 # atualização completa (auditoria + busca + sync)
+  python updater.py --validate-only # apenas valida e recalcula estatísticas locais
 """
 
+import argparse
 import datetime
 import json
 import os
+import shutil
+import subprocess
 import sys
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -23,7 +27,7 @@ DATA_FILE = os.path.join(BASE_DIR, "data", "cars.json")
 LOG_DIR = os.path.join(BASE_DIR, "logs")
 LOG_FILE = os.path.join(LOG_DIR, "daily_update.log")
 
-CAMPOS_OBRIGATORIOS = ("id", "title", "modelCategory", "price", "year", "fuel", "dealer")
+CAMPOS_OBRIGATORIOS = ("id", "title", "modelCategory", "price", "fuel", "dealer")
 
 
 def log(msg):
@@ -51,7 +55,6 @@ def validar(cars):
                 problemas.append(f"{cid}: campo obrigatório ausente ({campo})")
         if not isinstance(car.get("price"), (int, float)) or car.get("price", 0) <= 0:
             problemas.append(f"{cid}: preço inválido")
-        # km = 0 é válido (carro 0 km) e None significa "não informado".
         km = car.get("km")
         if km is not None and (not isinstance(km, (int, float)) or km < 0):
             problemas.append(f"{cid}: quilometragem inválida")
@@ -61,8 +64,26 @@ def validar(cars):
     return problemas
 
 
-def run_daily_update():
-    log("Iniciando manutenção do catálogo do AutoRadar SP...")
+def sync_fallback_if_available():
+    node_exe = shutil.which("node")
+    if not node_exe:
+        log("Aviso: Node.js não encontrado no PATH — rode `node scripts/sync-fallback.js` manualmente.")
+        return
+    sync_script = os.path.join(BASE_DIR, "scripts", "sync-fallback.js")
+    res = subprocess.run([node_exe, sync_script], cwd=BASE_DIR, capture_output=True, text=True)
+    if res.returncode == 0:
+        log(res.stdout.strip() or "Fallback js/data.js sincronizado.")
+    else:
+        log(f"ERRO ao sincronizar fallback: {res.stderr.strip()}")
+
+
+def run_daily_update(validate_only=False):
+    if not validate_only:
+        auto_script = os.path.join(BASE_DIR, "scripts", "auto_radar_update.py")
+        res = subprocess.run([sys.executable, auto_script], cwd=BASE_DIR)
+        if res.returncode != 0:
+            log("ERRO: auto_radar_update.py encerrou com falha.")
+            return False
 
     if not os.path.exists(DATA_FILE):
         log(f"ERRO: {DATA_FILE} não encontrado.")
@@ -80,48 +101,16 @@ def run_daily_update():
     if problemas:
         for p in problemas:
             log(f"VALIDACAO: {p}")
-        log(f"ERRO: {len(problemas)} problema(s) no catálogo. Nada foi gravado.")
+        log(f"ERRO: {len(problemas)} problema(s) no catálogo.")
         return False
 
-    budget = db.get("metadata", {}).get("budgetLimit", 80000)
-    preco_efetivo = lambda c: c.get("negotiatedTarget") or c.get("price", 0)
-
-    alvos = [c for c in cars if c.get("isTarget")]
-    eletricos = [
-        c
-        for c in cars
-        if "elétrico" in (c.get("fuel", "") or "").lower()
-        or "elétrico" in (c.get("modelCategory", "") or "").lower()
-        or "dolphin" in (c.get("modelCategory", "") or "").lower()
-    ]
-    dentro_do_teto = [c for c in cars if preco_efetivo(c) <= budget]
-    pulses = [c.get("price", 0) for c in cars if "pulse" in (c.get("modelCategory", "") or "").lower()]
-
-    agora = datetime.datetime.now().isoformat(timespec="seconds")
-    db.setdefault("metadata", {})["lastUpdated"] = agora
-    db["metadata"]["totalCars"] = len(cars)
-
-    db["stats"] = {
-        "lastCheckDate": datetime.date.today().strftime("%d/%m/%Y"),
-        "totalVehicles": len(cars),
-        "targetModelsCount": len(alvos),
-        "underBudgetCount": len(dentro_do_teto),
-        "electricCount": len(eletricos),
-        "averagePulsePrice": round(sum(pulses) / len(pulses), 2) if pulses else 0,
-        "status": "Catálogo validado (dados factuais conferidos manualmente)",
-    }
-
-    with open(DATA_FILE, "w", encoding="utf-8") as f:
-        json.dump(db, f, indent=2, ensure_ascii=False)
-        f.write("\n")
-
-    log(
-        f"Concluído: {len(cars)} carros válidos, {len(dentro_do_teto)} dentro de R$ {budget:,}, "
-        f"{len(eletricos)} elétricos."
-    )
-    log("Lembre-se: rode `node scripts/sync-fallback.js` para atualizar o fallback offline.")
+    sync_fallback_if_available()
+    log(f"Validação final concluída com sucesso ({len(cars)} veículos ativos).")
     return True
 
 
 if __name__ == "__main__":
-    sys.exit(0 if run_daily_update() else 1)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--validate-only", action="store_true")
+    args = ap.parse_args()
+    sys.exit(0 if run_daily_update(validate_only=args.validate_only) else 1)

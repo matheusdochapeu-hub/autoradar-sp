@@ -4,9 +4,9 @@
  <meta charset="UTF-8">
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
  <meta name="theme-color" content="#0d1117">
- <meta name="description" content="Radar de preços de carros em São Paulo: Fiat Pulse automático, BYD Dolphin (elétrico) e VW Tera, com preço vs FIPE, parcela estimada e link direto para o anúncio original.">
+ <meta name="description" content="Radar de preços de carros em São Paulo: Fiat Pulse, BYD Dolphin, VW Tera, Fiat Argo X e dezenas de modelos até R$ 120 mil, com preço vs FIPE, parcela estimada e link direto para o anúncio original.">
  <meta property="og:title" content="AutoRadar SP — Radar de preços de carros em São Paulo">
- <meta property="og:description" content="Fiat Pulse automático, BYD Dolphin elétrico e VW Tera: ofertas reais de lojas de SP com preço vs FIPE, parcela estimada e link para o anúncio.">
+ <meta property="og:description" content="Fiat Pulse, BYD Dolphin, VW Tera, Fiat Argo X e modelos até R$ 120 mil: ofertas reais em SP atualizadas diariamente com preço vs FIPE e parcela estimada.">
  <meta property="og:type" content="website">
  <title>AutoRadar SP — Radar de preços de carros no Estado de São Paulo</title>
  
@@ -20,12 +20,12 @@
  <link rel="preconnect" href="https://fonts.googleapis.com">
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
- <link rel="stylesheet" href="css/style.css?v=22">
+ <link rel="stylesheet" href="css/style.css?v=23">
  <link rel="manifest" href="manifest.json">
  <script>
  // Limpeza automática imediata de caches legados
  (function() {
- const APP_VER = 'autoradar-sp-v22';
+ const APP_VER = 'autoradar-sp-v23';
  if (localStorage.getItem('autoradar_ver') !== APP_VER) {
  localStorage.setItem('autoradar_ver', APP_VER);
  if ('caches' in window) {
@@ -48,7 +48,7 @@
  <span class="logo-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a10 10 0 0 1 10 10"></path><circle cx="12" cy="12" r="3"></circle></svg></span>
  <div class="brand-text">
  <span class="brand-title">AutoRadar <span class="highlight-sp">SP</span></span>
- <span class="brand-subtitle">Fiat Pulse, BYD Dolphin e VW Tera • ofertas reais de lojas do Brasil</span>
+ <span class="brand-subtitle">Pulse, Dolphin, Tera, Argo X e +20 modelos até 120k • atualizado diariamente</span>
  </div>
  </div>
  </div>
@@ -83,7 +83,7 @@
  <nav class="main-tabs-nav">
  <div class="nav-container">
  <button class="nav-tab active" data-tab="tab-targets">
- Nossos 3 Modelos
+ Nossos 4 Modelos
  <span class="tab-count" id="countTargets">0</span>
  </button>
  <button class="nav-tab" data-tab="tab-electrics">
@@ -91,7 +91,7 @@
  <span class="tab-count" id="countElectrics">0</span>
  </button>
  <button class="nav-tab" data-tab="tab-suggestions">
- <span id="tabSuggestionsTitle">Sugestões & Similares</span>
+ <span id="tabSuggestionsTitle">Outros Modelos até 120k</span>
  <span class="tab-count" id="countSuggestions">0</span>
  </button>
  <button class="nav-tab" data-tab="tab-comparator">
@@ -132,6 +132,13 @@
  <p id="insightTera">Carregando ofertas do catálogo…</p>
  <span class="insight-click-hint">Clique para filtrar o Tera</span>
  </div>
+ <div class="insight-card argox-card" data-insight-model="argox" title="Clique para filtrar apenas o novo Fiat Argo X">
+ <div class="insight-header">
+ <strong>Novo Fiat Argo X</strong>
+ </div>
+ <p id="insightArgoX">Carregando ofertas do catálogo…</p>
+ <span class="insight-click-hint">Clique para filtrar o Argo X</span>
+ </div>
  </div>
  </section>
 
@@ -145,14 +152,15 @@
  </div>
 
  <div class="filter-controls-buttons">
- <!-- 1. Botões de Modelos Alvo (Pulse, BYD, Tera) -->
+ <!-- 1. Botões de Modelos Alvo (Pulse, BYD, Tera, Argo X) -->
  <div class="filter-group-buttons model-filter-row">
  <span class="filter-group-label">Modelos Alvo:</span>
  <div class="btn-group-chips" id="modelBtnGroup">
- <button type="button" class="filter-btn-chip filter-model-chip active" data-model="all">Todos os 3</button>
+ <button type="button" class="filter-btn-chip filter-model-chip active" data-model="all">Todos os 4</button>
  <button type="button" class="filter-btn-chip filter-model-chip" data-model="pulse">Fiat Pulse AT</button>
  <button type="button" class="filter-btn-chip filter-model-chip" data-model="byd">BYD Dolphin Mini</button>
  <button type="button" class="filter-btn-chip filter-model-chip" data-model="tera">VW Tera AT</button>
+ <button type="button" class="filter-btn-chip filter-model-chip" data-model="argox">Fiat Argo X</button>
  <button type="button" class="filter-btn-chip filter-model-chip" data-model="favorites" id="favFilterChip" title="Mostrar apenas os anúncios que você salvou">♡ Favoritos</button>
  </div>
  </div>
@@ -176,7 +184,8 @@
  <div class="btn-group-chips" id="fuelBtnGroup">
  <button type="button" class="filter-btn-chip active" data-fuel="all">Todos</button>
  <button type="button" class="filter-btn-chip" data-fuel="electric">100% Elétrico</button>
- <button type="button" class="filter-btn-chip" data-fuel="flex">Flex Automático</button>
+ <button type="button" class="filter-btn-chip" data-fuel="hybrid">Híbrido / MHEV</button>
+ <button type="button" class="filter-btn-chip" data-fuel="flex">Flex</button>
  </div>
  </div>
 
@@ -259,10 +268,16 @@
  <div class="portal-chip-sub">Revisados com Garantia</div>
  </div>
  </a>
- <a href="https://www.chavesnamao.com.br/carros-usados/sp/?marca=fiat&modelo=pulse" target="_blank" rel="noopener" class="portal-chip-link">
+ <a href="https://www.fiat.com.br/carros/argo-x.html" target="_blank" rel="noopener" class="portal-chip-link">
+ <div class="portal-chip-content">
+ <div class="portal-chip-name">Fiat Argo X Oficial</div>
+ <div class="portal-chip-sub">Pré-venda, versões e MHEV</div>
+ </div>
+ </a>
+ <a href="https://www.chavesnamao.com.br/carros-usados/sp/" target="_blank" rel="noopener" class="portal-chip-link">
  <div class="portal-chip-content">
  <div class="portal-chip-name">Chaves na Mão SP</div>
- <div class="portal-chip-sub">Lojistas do Interior e ABC</div>
+ <div class="portal-chip-sub">Ofertas SP até R$ 120k</div>
  </div>
  </a>
  <a href="https://seminovos.localiza.com/carros/sp?precoMaximo=80000" target="_blank" rel="noopener" class="portal-chip-link">
@@ -278,12 +293,12 @@
  <!-- Área Principal de Conteúdo -->
  <main class="main-content container">
 
- <!-- ABA 1: Nossos 3 Modelos -->
+ <!-- ABA 1: Nossos 4 Modelos -->
  <div id="tab-targets" class="tab-pane active">
  <div class="section-title-wrap">
  <div>
- <h2>Carros nos 3 Modelos Desejados</h2>
- <p class="section-desc">BYD Dolphin, Volkswagen Tera e Fiat Pulse com preço, FIPE e localização do anúncio original. O filtro de estado já vem em São Paulo — troque para ver outros estados.</p>
+ <h2>Carros nos 4 Modelos Desejados</h2>
+ <p class="section-desc">BYD Dolphin, Volkswagen Tera, Fiat Pulse e o novo Fiat Argo X com preço, FIPE e localização do anúncio original. O filtro de estado já vem em São Paulo — troque para ver outros estados.</p>
  </div>
  
  </div>
@@ -314,13 +329,13 @@
  <div id="tab-suggestions" class="tab-pane">
  <div class="section-title-wrap">
  <div>
- <h2>Sugestões Inteligentes de Similares & Alternativas</h2>
- <p class="section-desc">Modelos automáticos modernos, elétricos e SUVs selecionados por faixa de preço em São Paulo.</p>
+ <h2>Outros Carros e Modelos até R$ 120 mil (e Similares)</h2>
+ <p class="section-desc">Kardian, Fastback, T-Cross, Nivus, Tracker, Creta, Kicks, Renegade, Tiggo 5X, HR-V, Yaris, City, Polo, Onix, HB20, 208, 2008, Basalt, C4 Cactus e elétricos reais em São Paulo.</p>
  </div>
  
  <!-- Botões de Faixas de Sugestão -->
  <div class="suggestion-btn-group" id="suggestionTierBtnGroup" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px;">
-          <span class="filter-group-label">Faixa de Sugestão:</span>
+          <span class="filter-group-label">Faixa de Preço:</span>
           <div class="btn-group-chips">
             <button type="button" class="filter-btn-chip active" data-tier="all">Todas as Faixas</button>
             <button type="button" class="filter-btn-chip" data-tier="80k">Até 80k</button>
@@ -328,6 +343,12 @@
             <button type="button" class="filter-btn-chip" data-tier="120k">Até 120k</button>
             <button type="button" class="filter-btn-chip" data-tier="140k">Até 140k</button>
             <button type="button" class="filter-btn-chip" data-tier="160k">Até 160k</button>
+          </div>
+        </div>
+ <div class="suggestion-btn-group" id="suggestionModelFilterRow" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; width: 100%;">
+          <span class="filter-group-label">Modelo:</span>
+          <div class="btn-group-chips scrollable" id="suggestionModelBtnGroup">
+            <button type="button" class="filter-btn-chip active" data-sug-model="all">Todos os Modelos</button>
           </div>
         </div>
  </div>
@@ -350,9 +371,10 @@
  <!-- Atalhos de Comparações Rápidas (1-Clique) -->
  <div class="compare-shortcuts-bar">
  <span class="compare-shortcuts-label">Duelos Prontos:</span>
- <button class="shortcut-chip" data-compare-preset="alvos">Nossos 3 Modelos (Pulse vs Dolphin vs Tera)</button>
+ <button class="shortcut-chip" data-compare-preset="alvos">Pulse vs Dolphin vs Tera</button>
+ <button class="shortcut-chip" data-compare-preset="argox">Argo X MHEV vs Pulse vs Tera</button>
  <button class="shortcut-chip" data-compare-preset="eletricos">Duelo 100% Elétricos (Dolphin Mini vs Kwid vs JAC)</button>
- <button class="shortcut-chip" data-compare-preset="automaticos">Automáticos até 80k (Pulse vs Polo TSI vs Kicks)</button>
+ <button class="shortcut-chip" data-compare-preset="automaticos">Automáticos até 120k (Pulse vs Polo TSI vs Kicks)</button>
  <button class="shortcut-chip" data-compare-preset="economicos">Mais Econômicos (Pulse CVT vs Dolphin Mini vs Kwid E-Tech)</button>
  </div>
 
@@ -544,8 +566,9 @@
  <option value="Fiat Pulse Automático">Fiat Pulse Automático</option>
  <option value="BYD Dolphin Mini">BYD Dolphin Mini</option>
  <option value="Volkswagen Tera Automático">Volkswagen Tera Automático</option>
+ <option value="Fiat Argo X">Fiat Argo X</option>
  <option value="Sugestão: 100% Elétrico">Sugestão: 100% Elétrico</option>
- <option value="Sugestão: Outro">Outra Sugestão até 80k</option>
+ <option value="Sugestão: Outro">Outro Modelo até 120k</option>
  </select>
  </div>
  <div class="form-group">
@@ -624,9 +647,9 @@
  </div>
 
  <!-- Scripts -->
- <script src="js/data.js?v=22"></script>
- <script src="js/financing.js?v=22"></script>
- <script src="js/app.js?v=22"></script>
+ <script src="js/data.js?v=23"></script>
+ <script src="js/financing.js?v=23"></script>
+ <script src="js/app.js?v=23"></script>
  <script>
  if ('serviceWorker' in navigator) {
  window.addEventListener('load', () => {
