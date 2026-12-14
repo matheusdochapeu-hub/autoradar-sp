@@ -66,7 +66,7 @@ const DEFAULT_CARS_DATABASE = [
     ],
     "portal": "Mercado Livre",
     "priceTier": null,
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "pulse-02",
@@ -124,7 +124,7 @@ const DEFAULT_CARS_DATABASE = [
     ],
     "portal": "Mercado Livre",
     "priceTier": null,
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "pulse-03",
@@ -182,7 +182,7 @@ const DEFAULT_CARS_DATABASE = [
     ],
     "portal": "Mercado Livre",
     "priceTier": null,
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "pulse-04",
@@ -240,7 +240,7 @@ const DEFAULT_CARS_DATABASE = [
     ],
     "portal": "Mercado Livre",
     "priceTier": null,
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "pulse-05",
@@ -298,7 +298,7 @@ const DEFAULT_CARS_DATABASE = [
     ],
     "portal": "Mercado Livre",
     "priceTier": null,
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "byd-01",
@@ -358,7 +358,7 @@ const DEFAULT_CARS_DATABASE = [
     ],
     "portal": "Mercado Livre",
     "priceTier": null,
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "byd-02",
@@ -416,7 +416,7 @@ const DEFAULT_CARS_DATABASE = [
     ],
     "portal": "Mercado Livre",
     "priceTier": null,
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "byd-03",
@@ -473,7 +473,7 @@ const DEFAULT_CARS_DATABASE = [
     ],
     "portal": "Mercado Livre",
     "priceTier": null,
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "tera-01",
@@ -590,7 +590,7 @@ const DEFAULT_CARS_DATABASE = [
     ],
     "priceTier": "100k",
     "portal": "Mercado Livre",
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "sug-eletrico-02",
@@ -650,7 +650,7 @@ const DEFAULT_CARS_DATABASE = [
     ],
     "priceTier": "70k",
     "portal": "Mercado Livre",
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "sug-vw-polo-01",
@@ -708,7 +708,7 @@ const DEFAULT_CARS_DATABASE = [
     ],
     "priceTier": "70k",
     "portal": "Mercado Livre",
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "sug-suv-kicks-01",
@@ -766,7 +766,7 @@ const DEFAULT_CARS_DATABASE = [
     ],
     "priceTier": "120k",
     "portal": "Mercado Livre",
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "sug-suv-cactus-01",
@@ -823,7 +823,7 @@ const DEFAULT_CARS_DATABASE = [
     ],
     "priceTier": "70k",
     "portal": "Mercado Livre",
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "sug-hatch-argo-01",
@@ -881,7 +881,7 @@ const DEFAULT_CARS_DATABASE = [
     ],
     "priceTier": "100k",
     "portal": "Mercado Livre",
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "pulse-06-rib",
@@ -940,7 +940,7 @@ const DEFAULT_CARS_DATABASE = [
       "Laudo Aprovado"
     ],
     "priceTier": null,
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "pulse-07-sjc",
@@ -998,7 +998,7 @@ const DEFAULT_CARS_DATABASE = [
       "Laudo Aprovado"
     ],
     "priceTier": null,
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "pulse-08-santos",
@@ -1056,7 +1056,7 @@ const DEFAULT_CARS_DATABASE = [
       "Dentro do Orçamento"
     ],
     "priceTier": null,
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "pulse-09-sorocaba",
@@ -1112,7 +1112,7 @@ const DEFAULT_CARS_DATABASE = [
       "Único Dono"
     ],
     "priceTier": null,
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "pulse-10-alphaville",
@@ -1230,7 +1230,7 @@ const DEFAULT_CARS_DATABASE = [
       "Garantia até 2032"
     ],
     "priceTier": null,
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "byd-05-sjc",
@@ -1288,7 +1288,7 @@ const DEFAULT_CARS_DATABASE = [
       "Bateria Blade"
     ],
     "priceTier": null,
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "byd-06-santos",
@@ -1405,7 +1405,7 @@ const DEFAULT_CARS_DATABASE = [
       "Dentro do Orçamento"
     ],
     "priceTier": null,
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "pulse-12-piracicaba",
@@ -1461,7 +1461,7 @@ const DEFAULT_CARS_DATABASE = [
       "Dentro do Orçamento"
     ],
     "priceTier": null,
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "sug-60k-argo",
@@ -1518,7 +1518,7 @@ const DEFAULT_CARS_DATABASE = [
       "interestRate": 2.5,
       "monthlyInstallment": 1711
     },
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "sug-60k-onix",
@@ -1575,7 +1575,7 @@ const DEFAULT_CARS_DATABASE = [
       "interestRate": 2.5,
       "monthlyInstallment": 1661
     },
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "sug-70k-fit",
@@ -1632,7 +1632,7 @@ const DEFAULT_CARS_DATABASE = [
       "interestRate": 2.5,
       "monthlyInstallment": 1963
     },
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "sug-70k-hb20",
@@ -1689,7 +1689,7 @@ const DEFAULT_CARS_DATABASE = [
       "interestRate": 2.5,
       "monthlyInstallment": 1966
     },
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "sug-100k-dolphin",
@@ -1808,7 +1808,7 @@ const DEFAULT_CARS_DATABASE = [
       "interestRate": 2.5,
       "monthlyInstallment": 2618
     },
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "sug-100k-renegade",
@@ -1867,7 +1867,7 @@ const DEFAULT_CARS_DATABASE = [
       "interestRate": 2.5,
       "monthlyInstallment": 2644
     },
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "sug-120k-dolphin-plus",
@@ -1926,7 +1926,7 @@ const DEFAULT_CARS_DATABASE = [
       "interestRate": 2.5,
       "monthlyInstallment": 3654
     },
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "sug-120k-pulse-abarth",
@@ -1983,7 +1983,7 @@ const DEFAULT_CARS_DATABASE = [
       "interestRate": 2.5,
       "monthlyInstallment": 2772
     },
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "sug-120k-nivus-high",
@@ -2041,7 +2041,7 @@ const DEFAULT_CARS_DATABASE = [
       "interestRate": 2.5,
       "monthlyInstallment": 2972
     },
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "tera-mpi-01",
@@ -2208,7 +2208,7 @@ const DEFAULT_CARS_DATABASE = [
       "monthlyInstallment": 2644
     },
     "priceTier": null,
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "byd-dolphin-plus-sport",
@@ -2264,7 +2264,7 @@ const DEFAULT_CARS_DATABASE = [
       "monthlyInstallment": 3702
     },
     "priceTier": null,
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "pulse-hybrid-audace-01",
@@ -2320,7 +2320,7 @@ const DEFAULT_CARS_DATABASE = [
       "monthlyInstallment": 2944
     },
     "priceTier": null,
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "pulse-hybrid-impetus-01",
@@ -2376,7 +2376,7 @@ const DEFAULT_CARS_DATABASE = [
       "monthlyInstallment": 3274
     },
     "priceTier": null,
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "mlb-5112863011",
@@ -2431,7 +2431,7 @@ const DEFAULT_CARS_DATABASE = [
       "Mercado Livre"
     ],
     "portal": "Mercado Livre",
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "mlb-7275936400",
@@ -2486,7 +2486,7 @@ const DEFAULT_CARS_DATABASE = [
       "Mercado Livre"
     ],
     "portal": "Mercado Livre",
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "mlb-5095157929",
@@ -2540,7 +2540,7 @@ const DEFAULT_CARS_DATABASE = [
       "Mercado Livre"
     ],
     "portal": "Mercado Livre",
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "mlb-6894082160",
@@ -2595,7 +2595,7 @@ const DEFAULT_CARS_DATABASE = [
       "Mercado Livre"
     ],
     "portal": "Mercado Livre",
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "mlb-7896886766",
@@ -2650,7 +2650,7 @@ const DEFAULT_CARS_DATABASE = [
       "Mercado Livre"
     ],
     "portal": "Mercado Livre",
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "cnm-8514454",
@@ -2705,7 +2705,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "priceTier": null
   },
   {
@@ -2720,8 +2720,8 @@ const DEFAULT_CARS_DATABASE = [
     "fuel": "Flex (Etanol/Gasolina)",
     "transmission": "Automático",
     "price": 84900,
-    "fipePrice": 82435,
-    "priceVsFipe": "+R$ 2.465 vs FIPE",
+    "fipePrice": 78639,
+    "priceVsFipe": "+R$ 6.261 vs FIPE",
     "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/945899/9269963/fiat-pulse-em-limeira-sp-195a585d.jpg",
     "listingUrl": "https://www.chavesnamao.com.br/carro/sp-limeira/fiat-pulse-1.3-drive-8v-4p-2022-automatico-preta-RS84900/id-9269963/",
     "dealer": {
@@ -2760,7 +2760,7 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 120k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "priceTier": null
   },
   {
@@ -2815,7 +2815,7 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 120k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "priceTier": null
   },
   {
@@ -2870,7 +2870,7 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 120k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "priceTier": null
   },
   {
@@ -2885,8 +2885,8 @@ const DEFAULT_CARS_DATABASE = [
     "fuel": "Flex (Etanol/Gasolina)",
     "transmission": "Automático",
     "price": 89900,
-    "fipePrice": 81180,
-    "priceVsFipe": "+R$ 8.720 vs FIPE",
+    "fipePrice": 84908,
+    "priceVsFipe": "+R$ 4.992 vs FIPE",
     "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/1497913/9280522/fiat-pulse-em-sao-paulo-sp-b39a2c95.jpg",
     "listingUrl": "https://www.chavesnamao.com.br/carro/sp-sao-paulo/fiat-pulse-1.3-drive-8v-4p-2023-automatico-azul-RS89900/id-9280522/",
     "dealer": {
@@ -2925,7 +2925,7 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 120k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "priceTier": null
   },
   {
@@ -2983,7 +2983,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "priceTier": null
   },
   {
@@ -3040,7 +3040,7 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 120k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "priceTier": null
   },
   {
@@ -3097,7 +3097,7 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 120k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "priceTier": null
   },
   {
@@ -3154,7 +3154,7 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 120k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "priceTier": null
   },
   {
@@ -3212,7 +3212,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "priceTier": null
   },
   {
@@ -3227,8 +3227,8 @@ const DEFAULT_CARS_DATABASE = [
     "fuel": "100% Elétrico",
     "transmission": "Automático (redução única)",
     "price": 126800,
-    "fipePrice": 126142,
-    "priceVsFipe": "+R$ 658 vs FIPE",
+    "fipePrice": 115077,
+    "priceVsFipe": "+R$ 11.723 vs FIPE",
     "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/91982/9300899/byd-dolphin-em-sorocaba-sp-0c6b48d4.jpg",
     "listingUrl": "https://www.chavesnamao.com.br/carro/sp-sorocaba/byd-dolphin-ev-gs-eletrico-2024-automatico-cinza-RS126800/id-9300899/",
     "dealer": {
@@ -3268,7 +3268,7 @@ const DEFAULT_CARS_DATABASE = [
       "100% Elétrico"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "priceTier": null
   },
   {
@@ -3323,7 +3323,7 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 120k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "priceTier": null
   },
   {
@@ -3378,7 +3378,7 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 120k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "priceTier": null
   },
   {
@@ -3433,7 +3433,7 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 120k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "priceTier": null
   },
   {
@@ -3488,7 +3488,7 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 120k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "priceTier": null
   },
   {
@@ -3543,7 +3543,7 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 120k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "priceTier": null
   },
   {
@@ -3599,7 +3599,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "80k"
   },
@@ -3656,7 +3656,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "100k"
   },
@@ -3713,7 +3713,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "100k"
   },
@@ -3770,7 +3770,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "100k"
   },
@@ -3827,7 +3827,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "100k"
   },
@@ -3883,7 +3883,7 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 120k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "120k"
   },
@@ -3940,7 +3940,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "100k"
   },
@@ -3997,7 +3997,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "120k"
   },
@@ -4053,7 +4053,7 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 120k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "120k"
   },
@@ -4110,7 +4110,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "100k"
   },
@@ -4167,7 +4167,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "100k"
   },
@@ -4224,7 +4224,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "100k"
   },
@@ -4281,7 +4281,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "100k"
   },
@@ -4338,7 +4338,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "80k"
   },
@@ -4395,7 +4395,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "80k"
   },
@@ -4452,7 +4452,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "80k"
   },
@@ -4508,7 +4508,7 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 120k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "100k"
   },
@@ -4565,7 +4565,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "100k"
   },
@@ -4622,7 +4622,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "100k"
   },
@@ -4679,7 +4679,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "100k"
   },
@@ -4735,7 +4735,7 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 120k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "100k"
   },
@@ -4751,8 +4751,8 @@ const DEFAULT_CARS_DATABASE = [
     "fuel": "Flex (Etanol/Gasolina)",
     "transmission": "Automático",
     "price": 85799,
-    "fipePrice": 85933,
-    "priceVsFipe": "-R$ 134 vs FIPE",
+    "fipePrice": 86749,
+    "priceVsFipe": "-R$ 950 vs FIPE",
     "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/991701/7825278/nissan-kicks-em-sao-paulo-sp-ee5a2690.jpg",
     "listingUrl": "https://www.chavesnamao.com.br/carro/sp-sao-paulo/nissan-kicks-1.6-sense-16v-4p-2022-automatico-prata-RS85799/id-7825278/",
     "dealer": {
@@ -4792,7 +4792,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "100k"
   },
@@ -4849,7 +4849,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "100k"
   },
@@ -4905,7 +4905,7 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 120k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "100k"
   },
@@ -4961,7 +4961,7 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 120k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "100k"
   },
@@ -5018,7 +5018,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "100k"
   },
@@ -5075,7 +5075,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "100k"
   },
@@ -5132,7 +5132,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "100k"
   },
@@ -5188,7 +5188,7 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 80k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "80k"
   },
@@ -5244,7 +5244,7 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 80k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "80k"
   },
@@ -5301,7 +5301,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "100k"
   },
@@ -5358,7 +5358,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "100k"
   },
@@ -5414,7 +5414,7 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 120k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "120k"
   },
@@ -5470,7 +5470,7 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 120k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "120k"
   },
@@ -5526,7 +5526,7 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 80k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "70k"
   },
@@ -5583,7 +5583,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "80k"
   },
@@ -5640,7 +5640,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "80k"
   },
@@ -5697,7 +5697,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "70k"
   },
@@ -5754,7 +5754,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "70k"
   },
@@ -5811,7 +5811,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "70k"
   },
@@ -5868,7 +5868,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "100k"
   },
@@ -5924,7 +5924,7 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 120k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "120k"
   },
@@ -5981,7 +5981,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "100k"
   },
@@ -6037,7 +6037,7 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 80k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "70k"
   },
@@ -6053,8 +6053,8 @@ const DEFAULT_CARS_DATABASE = [
     "fuel": "Flex (Etanol/Gasolina)",
     "transmission": "Automático",
     "price": 82980,
-    "fipePrice": 66840,
-    "priceVsFipe": "+R$ 16.140 vs FIPE",
+    "fipePrice": 77267,
+    "priceVsFipe": "+R$ 5.713 vs FIPE",
     "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/993056/9005114/hyundai-hb20-em-sao-paulo-sp-1041a434c5ad-00.jpg",
     "listingUrl": "https://www.chavesnamao.com.br/carro/sp-sao-paulo/hyundai-hb20-1.0-comfort-turbo-12v-4p-2023-automatico-prata-RS82980/id-9005114/",
     "dealer": {
@@ -6093,7 +6093,7 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 120k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "100k"
   },
@@ -6149,7 +6149,7 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 120k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "120k"
   },
@@ -6206,7 +6206,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "70k"
   },
@@ -6262,7 +6262,7 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 80k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "80k"
   },
@@ -6318,7 +6318,7 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 120k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "100k"
   },
@@ -6375,7 +6375,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "100k"
   },
@@ -6432,7 +6432,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "100k"
   },
@@ -6489,7 +6489,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "70k"
   },
@@ -6545,7 +6545,7 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 80k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "70k"
   },
@@ -6602,7 +6602,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "80k"
   },
@@ -6659,7 +6659,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "80k"
   },
@@ -6715,7 +6715,7 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 120k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "100k"
   },
@@ -6772,7 +6772,7 @@ const DEFAULT_CARS_DATABASE = [
       "100% Elétrico"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "140k"
   },
@@ -6830,7 +6830,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "140k"
   },
@@ -6889,65 +6889,8 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "priceTier": null
-  },
-  {
-    "id": "cnm-9030012",
-    "isTarget": false,
-    "modelCategory": "Renault Kardian Automático",
-    "title": "Renault Kardian 1.0 Evolution Turbo 12V",
-    "badge": "Abaixo da FIPE",
-    "year": 2025,
-    "km": 51406,
-    "color": "Prata",
-    "fuel": "Flex (Etanol/Gasolina)",
-    "transmission": "Automático",
-    "price": 81790,
-    "fipePrice": 87313,
-    "priceVsFipe": "-R$ 5.523 vs FIPE",
-    "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/629892/9030012/renault-kardian-em-sao-paulo-sp-0f22910d.jpg",
-    "listingUrl": "https://www.chavesnamao.com.br/carro/sp-sao-paulo/renault-kardian-1.0-evolution-turbo-12v-4p-2025-automatico-prata-RS81790/id-9030012/",
-    "dealer": {
-      "name": "Quest Multimarcas",
-      "city": "São Paulo",
-      "state": "SP",
-      "neighborhood": "",
-      "whatsapp": "",
-      "verified": true
-    },
-    "specs": {
-      "engine": "1.0 TCe Turbo Flex (3 cilindros)",
-      "power": "125 cv (E) / 120 cv (G) • 22,4 kgfm",
-      "consumptionCity": "13,1 km/l (G) / 9,0 km/l (E)",
-      "consumptionRoad": "13,9 km/l (G) / 9,7 km/l (E)",
-      "trunk": "358 Litros",
-      "warranty": "Consultar garantia no anúncio",
-      "features": [
-        "Câmbio Automático EDC 6 marchas",
-        "6 Airbags",
-        "Painel Digital 7\"",
-        "Freio de Estacionamento Eletrônico (versões topo)"
-      ]
-    },
-    "financing": {
-      "downPayment": 24537,
-      "financedAmount": 57253,
-      "months": 48,
-      "interestRate": 2.5,
-      "monthlyInstallment": 2061
-    },
-    "cautelarStatus": "",
-    "tags": [
-      "Anúncio verificado",
-      "Chaves na Mão",
-      "Até R$ 120k",
-      "Abaixo da FIPE"
-    ],
-    "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
-    "isSuggestion": true,
-    "priceTier": "100k"
   },
   {
     "id": "cnm-9134809",
@@ -7002,7 +6945,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "100k"
   },
@@ -7058,7 +7001,7 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 120k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "120k"
   },
@@ -7114,7 +7057,7 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 120k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "100k"
   },
@@ -7170,7 +7113,7 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 120k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "100k"
   },
@@ -7226,7 +7169,7 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 120k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "priceTier": null
   },
   {
@@ -7283,7 +7226,7 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 120k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "priceTier": null
   },
   {
@@ -7339,7 +7282,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "priceTier": null
   },
   {
@@ -7395,7 +7338,7 @@ const DEFAULT_CARS_DATABASE = [
       "Abaixo da FIPE"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "priceTier": null
   },
   {
@@ -7450,9 +7393,291 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 80k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "80k"
+  },
+  {
+    "id": "cnm-9197753",
+    "isTarget": false,
+    "modelCategory": "Fiat Fastback Automático",
+    "title": "Fiat Fastback 1.0 CVT Impetus 200 Turbo",
+    "badge": "Abaixo da FIPE",
+    "year": 2023,
+    "km": 55000,
+    "color": "Preta",
+    "fuel": "Flex (Etanol/Gasolina)",
+    "transmission": "Automático CVT",
+    "price": 97800,
+    "fipePrice": 102177,
+    "priceVsFipe": "-R$ 4.377 vs FIPE",
+    "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/1461156/9197753/fiat-fastback-em-sao-paulo-sp-1801b961.jpg",
+    "listingUrl": "https://www.chavesnamao.com.br/carro/sp-sao-paulo/fiat-fastback-1.0-cvt-impetus-200-turbo-4p-2023-automatico-preta-RS97800/id-9197753/",
+    "dealer": {
+      "name": "Lg Car Multimarcas",
+      "city": "São Paulo",
+      "state": "SP",
+      "neighborhood": "",
+      "whatsapp": "",
+      "verified": true
+    },
+    "specs": {
+      "engine": "1.0 Turbo 200 / 1.3 Turbo 270 Flex",
+      "power": "130 cv (T200) / 185 cv (T270)",
+      "consumptionCity": "11,9 km/l (G) / 8,4 km/l (E)",
+      "consumptionRoad": "14,6 km/l (G) / 10,2 km/l (E)",
+      "trunk": "516 Litros",
+      "warranty": "Consultar garantia no anúncio",
+      "features": [
+        "Porta-malas gigante de 516L",
+        "Faróis Full LED",
+        "Freio de Mão Eletrônico Auto-Hold",
+        "Central Multimídia Uconnect"
+      ]
+    },
+    "financing": {
+      "downPayment": 29340,
+      "financedAmount": 68460,
+      "months": 48,
+      "interestRate": 2.5,
+      "monthlyInstallment": 2465
+    },
+    "cautelarStatus": "",
+    "tags": [
+      "Anúncio verificado",
+      "Chaves na Mão",
+      "Até R$ 120k",
+      "Abaixo da FIPE"
+    ],
+    "portal": "Chaves na Mão",
+    "verifiedAt": "2026-12-14",
+    "isSuggestion": true,
+    "priceTier": "100k"
+  },
+  {
+    "id": "cnm-9276213",
+    "isTarget": false,
+    "modelCategory": "Volkswagen T-Cross Automático",
+    "title": "Volkswagen T-Cross 1.4 TSI Highline 250 16V",
+    "badge": "Acima da FIPE",
+    "year": 2021,
+    "km": 80000,
+    "color": "Branca",
+    "fuel": "Flex (Etanol/Gasolina)",
+    "transmission": "Automático",
+    "price": 109990,
+    "fipePrice": 104530,
+    "priceVsFipe": "+R$ 5.460 vs FIPE",
+    "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/1480574/9276213/volkswagen-t-cross-em-osasco-sp-1053ee58297d-00.jpg",
+    "listingUrl": "https://www.chavesnamao.com.br/carro/sp-osasco/volkswagen-t-cross-1.4-tsi-highline-250-16v-4p-2021-automatico-branca-RS109990/id-9276213/",
+    "dealer": {
+      "name": "Willian Gonçalo De Oliveira",
+      "city": "Osasco",
+      "state": "SP",
+      "neighborhood": "",
+      "whatsapp": "",
+      "verified": true
+    },
+    "specs": {
+      "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
+      "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
+      "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+      "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
+      "trunk": "373 Litros",
+      "warranty": "Consultar garantia no anúncio",
+      "features": [
+        "6 Airbags (5 estrelas Latin NCAP)",
+        "Câmbio Automático 6 marchas",
+        "VW Play",
+        "Controle de Estabilidade"
+      ]
+    },
+    "financing": {
+      "downPayment": 32997,
+      "financedAmount": 76993,
+      "months": 48,
+      "interestRate": 2.5,
+      "monthlyInstallment": 2772
+    },
+    "cautelarStatus": "",
+    "tags": [
+      "Anúncio verificado",
+      "Chaves na Mão",
+      "Até R$ 120k"
+    ],
+    "portal": "Chaves na Mão",
+    "verifiedAt": "2026-12-14",
+    "isSuggestion": true,
+    "priceTier": "120k"
+  },
+  {
+    "id": "cnm-9332444",
+    "isTarget": false,
+    "modelCategory": "Citroën Basalt Automático",
+    "title": "Citroën Basalt 1.0 Dark Edition 200 Turbo",
+    "badge": "Acima da FIPE",
+    "year": 2026,
+    "km": 44514,
+    "color": "Cinza",
+    "fuel": "Flex (Etanol/Gasolina)",
+    "transmission": "Automático",
+    "price": 104490,
+    "fipePrice": 102223,
+    "priceVsFipe": "+R$ 2.267 vs FIPE",
+    "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/1417081/9332444/citroen-basalt-em-sao-paulo-sp-707fa2ce.jpg",
+    "listingUrl": "https://www.chavesnamao.com.br/carro/sp-sao-paulo/citroen-basalt-1.0-dark-edition-200-turbo-4p-2026-automatico-cinza-RS104490/id-9332444/",
+    "dealer": {
+      "name": "Lj  Sn Interlagos",
+      "city": "São Paulo",
+      "state": "SP",
+      "neighborhood": "",
+      "whatsapp": "",
+      "verified": true
+    },
+    "specs": {
+      "engine": "1.0 Turbo 200 Flex / 1.0 Firefly",
+      "power": "130 cv (T200) / 75 cv (1.0)",
+      "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+      "consumptionRoad": "13,7 km/l (G) / 9,6 km/l (E)",
+      "trunk": "490 Litros",
+      "warranty": "Consultar garantia no anúncio",
+      "features": [
+        "Porta-malas de 490L",
+        "Câmbio Automático CVT (T200)",
+        "Central Multimídia 10\"",
+        "Câmera de Ré"
+      ]
+    },
+    "financing": {
+      "downPayment": 31347,
+      "financedAmount": 73143,
+      "months": 48,
+      "interestRate": 2.5,
+      "monthlyInstallment": 2634
+    },
+    "cautelarStatus": "",
+    "tags": [
+      "Anúncio verificado",
+      "Chaves na Mão",
+      "Até R$ 120k"
+    ],
+    "portal": "Chaves na Mão",
+    "verifiedAt": "2026-12-14",
+    "isSuggestion": true,
+    "priceTier": "120k"
+  },
+  {
+    "id": "cnm-9297903",
+    "isTarget": false,
+    "modelCategory": "Chevrolet Onix Automático",
+    "title": "Chevrolet Onix 1.0 Sedan Premium Plus Turbo 12V",
+    "badge": "Preço do anúncio",
+    "year": 2023,
+    "km": 65836,
+    "color": "Outra",
+    "fuel": "Flex (Etanol/Gasolina)",
+    "transmission": "Automático",
+    "price": 77890,
+    "fipePrice": null,
+    "priceVsFipe": "FIPE indisponível",
+    "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/86845/9297903/chevrolet-onix-em-osasco-sp-583c4c60.jpg",
+    "listingUrl": "https://www.chavesnamao.com.br/carro/sp-osasco/chevrolet-onix-1.0-sedan-premium-plus-turbo-12v-4p-2023-automatico-outra-RS77890/id-9297903/",
+    "dealer": {
+      "name": "LOCALIZA SEMINOVOS Jardim Umuarama Osasco SP",
+      "city": "Osasco",
+      "state": "SP",
+      "neighborhood": "",
+      "whatsapp": "",
+      "verified": true
+    },
+    "specs": {
+      "engine": "1.0 Turbo Flex (3 cilindros)",
+      "power": "116 cv (E/G) • 16,8 kgfm",
+      "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+      "consumptionRoad": "15,1 km/l (G) / 10,7 km/l (E)",
+      "trunk": "303 Litros",
+      "warranty": "Consultar garantia no anúncio",
+      "features": [
+        "6 Airbags de série",
+        "Câmbio Automático 6 marchas",
+        "MyLink 8\" + OnStar",
+        "Ótimo consumo rodoviário"
+      ]
+    },
+    "financing": {
+      "downPayment": 23367,
+      "financedAmount": 54523,
+      "months": 48,
+      "interestRate": 2.5,
+      "monthlyInstallment": 1963
+    },
+    "cautelarStatus": "",
+    "tags": [
+      "Anúncio verificado",
+      "Chaves na Mão",
+      "Até R$ 80k",
+      "Abaixo da FIPE"
+    ],
+    "portal": "Chaves na Mão",
+    "verifiedAt": "2026-12-14",
+    "isSuggestion": true,
+    "priceTier": "80k"
+  },
+  {
+    "id": "cnm-9284792",
+    "isTarget": false,
+    "modelCategory": "Fiat Cronos Automático",
+    "title": "Fiat Cronos 1.3 Firefly Drive",
+    "badge": "Preço do anúncio",
+    "year": 2025,
+    "km": 68053,
+    "color": "Outra",
+    "fuel": "Flex (Etanol/Gasolina)",
+    "transmission": "Automático",
+    "price": 90790,
+    "fipePrice": null,
+    "priceVsFipe": "FIPE indisponível",
+    "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/1258315/9284792/fiat-cronos-em-sao-paulo-sp-9d6eb92b.jpg",
+    "listingUrl": "https://www.chavesnamao.com.br/carro/sp-sao-paulo/fiat-cronos-1.3-firefly-drive-4p-2025-automatico-outra-RS90790/id-9284792/",
+    "dealer": {
+      "name": "Lj Sn Patio Barra Funda",
+      "city": "São Paulo",
+      "state": "SP",
+      "neighborhood": "",
+      "whatsapp": "",
+      "verified": true
+    },
+    "specs": {
+      "engine": "1.3 Firefly Flex 8V",
+      "power": "107 cv (E) / 98 cv (G) • 13,7 kgfm",
+      "consumptionCity": "13,0 km/l (G) / 9,3 km/l (E)",
+      "consumptionRoad": "14,9 km/l (G) / 10,8 km/l (E)",
+      "trunk": "525 Litros",
+      "warranty": "Consultar garantia no anúncio",
+      "features": [
+        "Porta-malas gigante de 525L",
+        "Câmbio Automático CVT",
+        "Central Multimídia 7\"",
+        "Baixo custo de manutenção"
+      ]
+    },
+    "financing": {
+      "downPayment": 27237,
+      "financedAmount": 63553,
+      "months": 48,
+      "interestRate": 2.5,
+      "monthlyInstallment": 2288
+    },
+    "cautelarStatus": "",
+    "tags": [
+      "Anúncio verificado",
+      "Chaves na Mão",
+      "Até R$ 120k"
+    ],
+    "portal": "Chaves na Mão",
+    "verifiedAt": "2026-12-14",
+    "isSuggestion": true,
+    "priceTier": "100k"
   },
   {
     "id": "fiat-argo-x-drive-10",
@@ -7512,7 +7737,7 @@ const DEFAULT_CARS_DATABASE = [
     ],
     "portal": "Fiat Oficial",
     "priceTier": null,
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "notes": "Preço promocional de lançamento do 1º lote na pré-venda oficial Fiat Brasil (tabela regular R$ 92.990)."
   },
   {
@@ -7573,7 +7798,7 @@ const DEFAULT_CARS_DATABASE = [
     ],
     "portal": "Fiat Oficial",
     "priceTier": null,
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "notes": "Preço promocional de lançamento do 1º lote na pré-venda oficial Fiat Brasil (tabela regular R$ 97.990)."
   },
   {
@@ -7634,279 +7859,53 @@ const DEFAULT_CARS_DATABASE = [
     ],
     "portal": "Fiat Oficial",
     "priceTier": null,
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "notes": "Versão automática híbrida leve de lançamento (opcionais Pack Impetus +R$ 5.990 / Pack La Prima +R$ 2.490)."
   },
   {
-    "id": "cnm-9197753",
+    "id": "cnm-9196115",
     "isTarget": false,
-    "modelCategory": "Fiat Fastback Automático",
-    "title": "Fiat Fastback 1.0 CVT Impetus 200 Turbo",
-    "badge": "Abaixo da FIPE",
-    "year": 2023,
-    "km": 55000,
-    "color": "Preta",
-    "fuel": "Flex (Etanol/Gasolina)",
-    "transmission": "Automático CVT",
-    "price": 97800,
-    "fipePrice": 102177,
-    "priceVsFipe": "-R$ 4.377 vs FIPE",
-    "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/1461156/9197753/fiat-fastback-em-sao-paulo-sp-1801b961.jpg",
-    "listingUrl": "https://www.chavesnamao.com.br/carro/sp-sao-paulo/fiat-fastback-1.0-cvt-impetus-200-turbo-4p-2023-automatico-preta-RS97800/id-9197753/",
-    "dealer": {
-      "name": "Lg Car Multimarcas",
-      "city": "São Paulo",
-      "state": "SP",
-      "neighborhood": "",
-      "whatsapp": "",
-      "verified": true
-    },
-    "specs": {
-      "engine": "1.0 Turbo 200 / 1.3 Turbo 270 Flex",
-      "power": "130 cv (T200) / 185 cv (T270)",
-      "consumptionCity": "11,9 km/l (G) / 8,4 km/l (E)",
-      "consumptionRoad": "14,6 km/l (G) / 10,2 km/l (E)",
-      "trunk": "516 Litros",
-      "warranty": "Consultar garantia no anúncio",
-      "features": [
-        "Porta-malas gigante de 516L",
-        "Faróis Full LED",
-        "Freio de Mão Eletrônico Auto-Hold",
-        "Central Multimídia Uconnect"
-      ]
-    },
-    "financing": {
-      "downPayment": 29340,
-      "financedAmount": 68460,
-      "months": 48,
-      "interestRate": 2.5,
-      "monthlyInstallment": 2465
-    },
-    "cautelarStatus": "",
-    "tags": [
-      "Anúncio verificado",
-      "Chaves na Mão",
-      "Até R$ 120k",
-      "Abaixo da FIPE"
-    ],
-    "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
-    "isSuggestion": true,
-    "priceTier": "100k"
-  },
-  {
-    "id": "cnm-9276213",
-    "isTarget": false,
-    "modelCategory": "Volkswagen T-Cross Automático",
-    "title": "Volkswagen T-Cross 1.4 TSI Highline 250 16V",
+    "modelCategory": "Renault Kardian Automático",
+    "title": "Renault Kardian 1.0 Evolution Turbo 12V",
     "badge": "Acima da FIPE",
-    "year": 2021,
-    "km": 80000,
-    "color": "Branca",
-    "fuel": "Flex (Etanol/Gasolina)",
-    "transmission": "Automático",
-    "price": 109990,
-    "fipePrice": 104530,
-    "priceVsFipe": "+R$ 5.460 vs FIPE",
-    "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/1480574/9276213/volkswagen-t-cross-em-osasco-sp-1053ee58297d-00.jpg",
-    "listingUrl": "https://www.chavesnamao.com.br/carro/sp-osasco/volkswagen-t-cross-1.4-tsi-highline-250-16v-4p-2021-automatico-branca-RS109990/id-9276213/",
-    "dealer": {
-      "name": "Willian Gonçalo De Oliveira",
-      "city": "Osasco",
-      "state": "SP",
-      "neighborhood": "",
-      "whatsapp": "",
-      "verified": true
-    },
-    "specs": {
-      "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
-      "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
-      "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
-      "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
-      "trunk": "373 Litros",
-      "warranty": "Consultar garantia no anúncio",
-      "features": [
-        "6 Airbags (5 estrelas Latin NCAP)",
-        "Câmbio Automático 6 marchas",
-        "VW Play",
-        "Controle de Estabilidade"
-      ]
-    },
-    "financing": {
-      "downPayment": 32997,
-      "financedAmount": 76993,
-      "months": 48,
-      "interestRate": 2.5,
-      "monthlyInstallment": 2772
-    },
-    "cautelarStatus": "",
-    "tags": [
-      "Anúncio verificado",
-      "Chaves na Mão",
-      "Até R$ 120k"
-    ],
-    "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
-    "isSuggestion": true,
-    "priceTier": "120k"
-  },
-  {
-    "id": "cnm-9332444",
-    "isTarget": false,
-    "modelCategory": "Citroën Basalt Automático",
-    "title": "Citroën Basalt 1.0 Dark Edition 200 Turbo",
-    "badge": "Acima da FIPE",
-    "year": 2026,
-    "km": 44514,
-    "color": "Cinza",
-    "fuel": "Flex (Etanol/Gasolina)",
-    "transmission": "Automático",
-    "price": 104490,
-    "fipePrice": 102223,
-    "priceVsFipe": "+R$ 2.267 vs FIPE",
-    "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/1417081/9332444/citroen-basalt-em-sao-paulo-sp-707fa2ce.jpg",
-    "listingUrl": "https://www.chavesnamao.com.br/carro/sp-sao-paulo/citroen-basalt-1.0-dark-edition-200-turbo-4p-2026-automatico-cinza-RS104490/id-9332444/",
-    "dealer": {
-      "name": "Lj  Sn Interlagos",
-      "city": "São Paulo",
-      "state": "SP",
-      "neighborhood": "",
-      "whatsapp": "",
-      "verified": true
-    },
-    "specs": {
-      "engine": "1.0 Turbo 200 Flex / 1.0 Firefly",
-      "power": "130 cv (T200) / 75 cv (1.0)",
-      "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
-      "consumptionRoad": "13,7 km/l (G) / 9,6 km/l (E)",
-      "trunk": "490 Litros",
-      "warranty": "Consultar garantia no anúncio",
-      "features": [
-        "Porta-malas de 490L",
-        "Câmbio Automático CVT (T200)",
-        "Central Multimídia 10\"",
-        "Câmera de Ré"
-      ]
-    },
-    "financing": {
-      "downPayment": 31347,
-      "financedAmount": 73143,
-      "months": 48,
-      "interestRate": 2.5,
-      "monthlyInstallment": 2634
-    },
-    "cautelarStatus": "",
-    "tags": [
-      "Anúncio verificado",
-      "Chaves na Mão",
-      "Até R$ 120k"
-    ],
-    "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
-    "isSuggestion": true,
-    "priceTier": "120k"
-  },
-  {
-    "id": "cnm-9297903",
-    "isTarget": false,
-    "modelCategory": "Chevrolet Onix Automático",
-    "title": "Chevrolet Onix 1.0 Sedan Premium Plus Turbo 12V",
-    "badge": "Abaixo da FIPE",
-    "year": 2023,
-    "km": 65836,
-    "color": "Outra",
-    "fuel": "Flex (Etanol/Gasolina)",
-    "transmission": "Automático",
-    "price": 77890,
-    "fipePrice": 78783,
-    "priceVsFipe": "-R$ 893 vs FIPE",
-    "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/86845/9297903/chevrolet-onix-em-osasco-sp-583c4c60.jpg",
-    "listingUrl": "https://www.chavesnamao.com.br/carro/sp-osasco/chevrolet-onix-1.0-sedan-premium-plus-turbo-12v-4p-2023-automatico-outra-RS77890/id-9297903/",
-    "dealer": {
-      "name": "LOCALIZA SEMINOVOS Jardim Umuarama Osasco SP",
-      "city": "Osasco",
-      "state": "SP",
-      "neighborhood": "",
-      "whatsapp": "",
-      "verified": true
-    },
-    "specs": {
-      "engine": "1.0 Turbo Flex (3 cilindros)",
-      "power": "116 cv (E/G) • 16,8 kgfm",
-      "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
-      "consumptionRoad": "15,1 km/l (G) / 10,7 km/l (E)",
-      "trunk": "303 Litros",
-      "warranty": "Consultar garantia no anúncio",
-      "features": [
-        "6 Airbags de série",
-        "Câmbio Automático 6 marchas",
-        "MyLink 8\" + OnStar",
-        "Ótimo consumo rodoviário"
-      ]
-    },
-    "financing": {
-      "downPayment": 23367,
-      "financedAmount": 54523,
-      "months": 48,
-      "interestRate": 2.5,
-      "monthlyInstallment": 1963
-    },
-    "cautelarStatus": "",
-    "tags": [
-      "Anúncio verificado",
-      "Chaves na Mão",
-      "Até R$ 80k",
-      "Abaixo da FIPE"
-    ],
-    "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
-    "isSuggestion": true,
-    "priceTier": "80k"
-  },
-  {
-    "id": "cnm-9284792",
-    "isTarget": false,
-    "modelCategory": "Fiat Cronos Automático",
-    "title": "Fiat Cronos 1.3 Firefly Drive",
-    "badge": "Preço do anúncio",
     "year": 2025,
-    "km": 68053,
-    "color": "Outra",
+    "km": 21500,
+    "color": "Laranja",
     "fuel": "Flex (Etanol/Gasolina)",
     "transmission": "Automático",
-    "price": 90790,
-    "fipePrice": null,
-    "priceVsFipe": "FIPE indisponível",
-    "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/1258315/9284792/fiat-cronos-em-sao-paulo-sp-9d6eb92b.jpg",
-    "listingUrl": "https://www.chavesnamao.com.br/carro/sp-sao-paulo/fiat-cronos-1.3-firefly-drive-4p-2025-automatico-outra-RS90790/id-9284792/",
+    "price": 89800,
+    "fipePrice": 87313,
+    "priceVsFipe": "+R$ 2.487 vs FIPE",
+    "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/656054/9196115/renault-kardian-em-guarulhos-sp-104cf07e3b22.jpg",
+    "listingUrl": "https://www.chavesnamao.com.br/carro/sp-guarulhos/renault-kardian-1.0-evolution-turbo-12v-4p-2025-automatico-laranja-RS89800/id-9196115/",
     "dealer": {
-      "name": "Lj Sn Patio Barra Funda",
-      "city": "São Paulo",
+      "name": "Valcar Multimarcas",
+      "city": "Guarulhos",
       "state": "SP",
       "neighborhood": "",
       "whatsapp": "",
       "verified": true
     },
     "specs": {
-      "engine": "1.3 Firefly Flex 8V",
-      "power": "107 cv (E) / 98 cv (G) • 13,7 kgfm",
-      "consumptionCity": "13,0 km/l (G) / 9,3 km/l (E)",
-      "consumptionRoad": "14,9 km/l (G) / 10,8 km/l (E)",
-      "trunk": "525 Litros",
+      "engine": "1.0 TCe Turbo Flex (3 cilindros)",
+      "power": "125 cv (E) / 120 cv (G) • 22,4 kgfm",
+      "consumptionCity": "13,1 km/l (G) / 9,0 km/l (E)",
+      "consumptionRoad": "13,9 km/l (G) / 9,7 km/l (E)",
+      "trunk": "358 Litros",
       "warranty": "Consultar garantia no anúncio",
       "features": [
-        "Porta-malas gigante de 525L",
-        "Câmbio Automático CVT",
-        "Central Multimídia 7\"",
-        "Baixo custo de manutenção"
+        "Câmbio Automático EDC 6 marchas",
+        "6 Airbags",
+        "Painel Digital 7\"",
+        "Freio de Estacionamento Eletrônico (versões topo)"
       ]
     },
     "financing": {
-      "downPayment": 27237,
-      "financedAmount": 63553,
+      "downPayment": 26940,
+      "financedAmount": 62860,
       "months": 48,
       "interestRate": 2.5,
-      "monthlyInstallment": 2288
+      "monthlyInstallment": 2263
     },
     "cautelarStatus": "",
     "tags": [
@@ -7915,7 +7914,7 @@ const DEFAULT_CARS_DATABASE = [
       "Até R$ 120k"
     ],
     "portal": "Chaves na Mão",
-    "verifiedAt": "2026-12-13",
+    "verifiedAt": "2026-12-14",
     "isSuggestion": true,
     "priceTier": "100k"
   }
