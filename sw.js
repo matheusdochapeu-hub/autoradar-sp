@@ -1,4 +1,4 @@
-const CACHE_NAME = 'autoradar-sp-v23';
+const CACHE_NAME = 'autoradar-sp-v24';
 
 /**
  * Precache do app shell.
@@ -65,10 +65,11 @@ self.addEventListener('fetch', (event) => {
     (url.pathname.endsWith('/') ||
       /\.(?:html|js|css|json|webmanifest)$/i.test(url.pathname));
 
-  // Network-first: código e catálogo sempre tentam a versão mais nova.
+  // Network-first (sempre ignorando cache HTTP do navegador para dados e código).
   if (isCodeOrData) {
+    const isCatalog = url.pathname.endsWith('/data/cars.json') || url.pathname.endsWith('cars.json');
     event.respondWith(
-      fetch(request)
+      fetch(isCatalog ? new Request(request.url, { cache: 'no-store' }) : request)
         .then((response) => {
           if (response && response.status === 200) {
             const clone = response.clone();

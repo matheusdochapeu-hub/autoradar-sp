@@ -19,9 +19,9 @@ const START = 'const DEFAULT_CARS_DATABASE = ';
 const END = '\n];';
 
 export function buildFallbackBlock(cars, eol = '\n') {
-  // JSON.stringify ja entrega os colchetes externos: "[\n  {...}\n]".
-  const json = JSON.stringify(cars, null, 2).split('\n').join(eol);
-  return `${START}${json};`;
+  // Compacto (1 carro por linha) para manter js/data.js leve mesmo com 500-1500+ ofertas.
+  const lines = cars.map((c) => `  ${JSON.stringify(c)}`);
+  return `${START}[${eol}${lines.join(`,${eol}`)}${eol}];`;
 }
 
 function eolOf(src) {

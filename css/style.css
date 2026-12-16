@@ -2155,3 +2155,37 @@ body {
   border-radius: 10px;
   white-space: nowrap;
 }
+
+/* Barra de carregamento incremental (para catálogos com centenas/milhares de ofertas) */
+.load-more-wrap {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 22px 16px 8px;
+}
+
+.load-more-meta {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.btn-load-more {
+  background: linear-gradient(135deg, rgba(0, 255, 136, 0.14), rgba(56, 189, 248, 0.14));
+  border: 1px solid rgba(0, 255, 136, 0.45);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 11px 24px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-load-more:hover {
+  transform: translateY(-1px);
+  border-color: var(--electric-green);
+  box-shadow: 0 6px 20px rgba(0, 255, 136, 0.22);
+}

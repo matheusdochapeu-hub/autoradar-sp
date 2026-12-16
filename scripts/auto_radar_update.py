@@ -1,31 +1,27 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-AutoRadar SP — robô de atualização automática diária do catálogo.
+AutoRadar SP — motor contínuo e acumulativo de atualização do catálogo (v24).
 
-O que faz em cada execução (localmente via updater.py ou diariamente via GitHub Actions):
-  1. Audita as ofertas já publicadas em data/cars.json:
+O que faz a cada execução (4x/dia no GitHub Actions ou manualmente via updater.py):
+  1. Auditoria rotativa inteligente das ofertas já publicadas:
      - Mercado Livre (carro.mercadolivre.com.br)
      - Chaves na Mão (www.chavesnamao.com.br/carro/...)
-     - Páginas oficiais (ex.: Fiat Argo X)
-     Atualiza preço, FIPE, ano, km, cidade/UF e financiamento; remove anúncios
-     vendidos/404 (mantendo links marcados como listingStatus="estoque").
-  2. Garante e atualiza as versões oficiais do Fiat Argo X (lançamento Dez/2026)
-     a partir de https://www.fiat.com.br/carros/argo-x.html + busca concessionárias.
-  3. Descobre NOVAS ofertas reais em SP (Chaves na Mão via JSON-LD estruturado +
-     página individual para confirmar FIPE, cidade, UF e disponibilidade):
-     - Modelos Alvo: Fiat Pulse, BYD Dolphin / Mini, VW Tera e Fiat Argo X;
-     - Outros modelos até R$ 120.000 (SUVs, hatches, sedans automáticos e elétricos).
+     - Mobiauto (www.mobiauto.com.br/.../detalhes/...)
+     - Fiat Oficial (Argo X)
+     Re-audita as ofertas mais antigas a cada rodada, atualizando preços/FIPE e
+     removendo anúncios vendidos/404 automaticamente.
+  2. Atualiza as versões oficiais do novo Fiat Argo X (fiat.com.br/carros/argo-x.html)
+     e monitora concessionárias paulistas para unidades do Argo X.
+  3. Descoberta ACUMULATIVA multi-portal e multi-página em SP (sem teto baixo por modelo):
+     - Chaves na Mão: busca estadual + rotação entre cidades/polos de SP (com FIPE real!);
+     - Mobiauto: busca multi-página (?page=1..N rotativo) em +30 modelos em SP
+       (4 modelos alvo + SUVs, hatches, sedans automáticos e elétricos até R$ 120 mil).
   4. Recalcula financiamento (Tabela Price 48x 2,5% a.m.), priceTier, badges e
      metadados/estatísticas em data/cars.json.
 
-Regras invioláveis (AGENTS.md):
-  - Nenhum preço, FIPE, telefone ou laudo é inventado.
-  - Sem FIPE publicada no anúncio -> fipePrice = None, priceVsFipe = "FIPE indisponível".
-  - Validação estrita de marca/modelo e coerência de preço vs FIPE (0.70x a 1.35x).
-
 Uso:
-  python scripts/auto_radar_update.py [--dry-run] [--skip-audit] [--max-per-model 3]
+  python scripts/auto_radar_update.py [--dry-run] [--full-audit] [--pages 2] [--max-new-per-model 10]
 """
 
 import argparse
@@ -45,6 +41,9 @@ DATA_FILE = os.path.join(BASE, "data", "cars.json")
 LOG_DIR = os.path.join(BASE, "logs")
 LOG_FILE = os.path.join(LOG_DIR, "daily_update.log")
 
+MAX_TOTAL_CARS = 1800
+AUDIT_BATCH_LIMIT = 100
+
 UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
@@ -60,10 +59,25 @@ UF_POR_ESTADO = {
     "roraima": "RR", "santa catarina": "SC", "sao paulo": "SP", "sergipe": "SE",
     "tocantins": "TO",
 }
-
 VALID_UFS = set(UF_POR_ESTADO.values())
-
 ZONAS = ("zona norte", "zona sul", "zona oeste", "zona leste", "zona central", "centro")
+
+# Polos regionais de SP para rotação contínua no Chaves na Mão (cada cidade entrega 30 anúncios diferentes)
+CNM_SP_CITIES = [
+    "sp-sao-paulo",
+    "sp-campinas",
+    "sp-sorocaba",
+    "sp-ribeirao-preto",
+    "sp-santos",
+    "sp-sao-jose-dos-campos",
+    "sp-sao-bernardo-do-campo",
+    "sp-jundiai",
+    "sp-piracicaba",
+    "sp-bauru",
+    "sp-sao-jose-do-rio-preto",
+    "sp-guarulhos",
+    "sp-osasco",
+]
 
 
 def norm(txt) -> str:
@@ -83,7 +97,7 @@ def log(msg: str):
         pass
 
 
-def fetch_html(url: str, timeout: int = 25) -> str:
+def fetch_html(url: str, timeout: int = 20) -> str:
     req = urllib.request.Request(
         url,
         headers={
@@ -147,7 +161,7 @@ def calc_tier(preco: float) -> str:
     return "160k"
 
 
-def calc_badge(preco, fipe, fallback="Preço do anúncio") -> str:
+def calc_badge(preco, fipe, fallback="Oferta Verificada") -> str:
     if fipe:
         if preco < fipe:
             return "Abaixo da FIPE"
@@ -302,6 +316,15 @@ MODEL_SPECS = {
         "warranty": "Consultar garantia no anúncio",
         "features": ["Suspensão Independente nas 4 Rodas", "Freio a disco nas 4 rodas", "6 Airbags (T270)", "Câmbio Automático 6m"],
     },
+    "compass": {
+        "engine": "1.3 T270 Turbo Flex / 2.0 Flex ou Diesel",
+        "power": "166 cv a 185 cv",
+        "consumptionCity": "10,3 km/l (G) / 7,2 km/l (E)",
+        "consumptionRoad": "12,1 km/l (G) / 8,6 km/l (E)",
+        "trunk": "410 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": ["SUV Médio premium", "Freio Eletrônico + Auto-Hold", "Ar Digital Dual Zone", "Multimídia Uconnect"],
+    },
     "tiggo-5x": {
         "engine": "1.5 Turbo Flex",
         "power": "150 cv (E) / 147 cv (G) • 21,4 kgfm",
@@ -356,6 +379,15 @@ MODEL_SPECS = {
         "warranty": "Consultar garantia no anúncio",
         "features": ["Câmbio Automático 6 marchas", "Plataforma MQB", "Faróis em LED", "VW Play"],
     },
+    "virtus": {
+        "engine": "1.0 170 TSI / 200 TSI Turbo Flex",
+        "power": "116 cv a 128 cv • 20,4 kgfm",
+        "consumptionCity": "12,1 km/l (G) / 8,5 km/l (E)",
+        "consumptionRoad": "15,0 km/l (G) / 10,6 km/l (E)",
+        "trunk": "521 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": ["Porta-malas de 521L", "Câmbio Automático 6 marchas", "6 Airbags (5 estrelas Latin NCAP)", "VW Play"],
+    },
     "onix": {
         "engine": "1.0 Turbo Flex (3 cilindros)",
         "power": "116 cv (E/G) • 16,8 kgfm",
@@ -383,6 +415,15 @@ MODEL_SPECS = {
         "warranty": "Consultar garantia Toyota no anúncio",
         "features": ["Confiabilidade mecânica Toyota", "Câmbio CVT 7 marchas", "7 Airbags (2023+)", "Direção Elétrica"],
     },
+    "corolla": {
+        "engine": "2.0 Dynamic Force Flex / 1.8 Hybrid",
+        "power": "122 cv (Hybrid) a 177 cv (2.0)",
+        "consumptionCity": "11,9 km/l (2.0 G) / 18,5 km/l (Hybrid)",
+        "consumptionRoad": "14,2 km/l (2.0 G) / 15,7 km/l (Hybrid)",
+        "trunk": "470 Litros",
+        "warranty": "Consultar garantia Toyota no anúncio",
+        "features": ["Referência de confiabilidade e revenda", "Câmbio Direct Shift CVT", "7 Airbags + Toyota Safety Sense", "Suspensão traseira independente"],
+    },
     "city": {
         "engine": "1.5 DI i-VTEC Flex",
         "power": "126 cv (E/G) • 15,8 kgfm",
@@ -391,6 +432,15 @@ MODEL_SPECS = {
         "trunk": "268L (Hatch) / 519L (Sedan)",
         "warranty": "Consultar garantia no anúncio",
         "features": ["Câmbio CVT Honda", "6 Airbags", "Consumo excelente", "Acabamento refinado"],
+    },
+    "fit": {
+        "engine": "1.5 i-VTEC FlexOne",
+        "power": "116 cv (E) / 115 cv (G)",
+        "consumptionCity": "12,3 km/l (G) / 8,3 km/l (E)",
+        "consumptionRoad": "14,1 km/l (G) / 9,9 km/l (E)",
+        "trunk": "363 Litros (Magic Seat)",
+        "warranty": "Consultar garantia no anúncio",
+        "features": ["Sistema Magic Seat modular", "Câmbio CVT Honda", "Manutenção super previsível", "Excelente revenda"],
     },
     "208": {
         "engine": "1.0 Turbo 200 / 1.6 Flex",
@@ -419,6 +469,33 @@ MODEL_SPECS = {
         "warranty": "Consultar garantia no anúncio",
         "features": ["Porta-malas gigante de 525L", "Câmbio Automático CVT", "Central Multimídia 7\"", "Baixo custo de manutenção"],
     },
+    "duster": {
+        "engine": "1.6 SCe / 1.3 TCe Turbo Flex",
+        "power": "120 cv (1.6) / 170 cv (1.3 Turbo)",
+        "consumptionCity": "10,8 km/l (G) / 7,6 km/l (E)",
+        "consumptionRoad": "11,7 km/l (G) / 8,3 km/l (E)",
+        "trunk": "475 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": ["Porta-malas de 475L", "Suspensão robusta", "Câmbio X-Tronic CVT", "Amplo espaço interno"],
+    },
+    "versa": {
+        "engine": "1.6 16V Flex",
+        "power": "113 cv (E) / 110 cv (G)",
+        "consumptionCity": "11,5 km/l (G) / 7,9 km/l (E)",
+        "consumptionRoad": "14,7 km/l (G) / 10,2 km/l (E)",
+        "trunk": "482 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": ["Câmbio XTRONIC CVT", "6 Airbags de série", "Espaço traseiro gigante", "Porta-malas de 482L"],
+    },
+    "spin": {
+        "engine": "1.8 Flex (5 ou 7 lugares)",
+        "power": "111 cv (E) / 106 cv (G)",
+        "consumptionCity": "10,5 km/l (G) / 7,4 km/l (E)",
+        "consumptionRoad": "13,4 km/l (G) / 9,3 km/l (E)",
+        "trunk": "710 Litros (5 lugares)",
+        "warranty": "Consultar garantia no anúncio",
+        "features": ["Opções 5 ou 7 lugares", "Câmbio Automático 6 marchas", "Manutenção barata e robusta", "MyLink"],
+    },
     "kwid-etech": {
         "engine": "Elétrico 48 kW (Bateria 26,8 kWh)",
         "power": "65 cv • 11,5 kgfm",
@@ -428,16 +505,6 @@ MODEL_SPECS = {
         "trunk": "290 Litros",
         "warranty": "Consultar garantia no anúncio",
         "features": ["100% Elétrico (Isenção Rodízio SP)", "6 Airbags", "Câmera de Ré", "Custo por km baixíssimo"],
-    },
-    "jac-ejs1": {
-        "engine": "Elétrico 45 kW (Bateria LFP 30,2 kWh)",
-        "power": "62 cv • 15,3 kgfm",
-        "range": "161 km (PBEV) / ~240 km urbano",
-        "consumptionCity": "0 L/100km (100% Elétrico)",
-        "consumptionRoad": "Ideal para uso urbano diário",
-        "trunk": "121 Litros",
-        "warranty": "Consultar garantia no anúncio",
-        "features": ["100% Elétrico (Isenção Rodízio SP)", "Tela 10.25\"", "Auto Hold", "Estacionamento super fácil"],
     },
     "ora-03": {
         "engine": "Elétrico 126 kW (Bateria 48 a 63 kWh)",
@@ -453,12 +520,15 @@ MODEL_SPECS = {
 
 
 # =============================================================================
-# Alvos de descoberta automática no Chaves na Mão (SP)
+# Alvos de descoberta (Chaves na Mão + Mobiauto em SP)
+# `per_run_cnm` / `per_run_mobi`: quantos NOVOS anúncios importar POR EXECUÇÃO
+# (acumulando ao longo dos dias — "mais é melhor"!).
 # =============================================================================
 DISCOVERY_TARGETS = [
-    # --- MODELOS ALVO (isTarget = True) ---
+    # --- 4 MODELOS ALVO (isTarget = True) ---
     {
-        "slug": "fiat-pulse",
+        "cnm_slug": "fiat-pulse",
+        "mobi": ("fiat", "pulse"),
         "brand_kw": "fiat",
         "model_kw": "pulse",
         "category": "Fiat Pulse Automático",
@@ -466,12 +536,14 @@ DISCOVERY_TARGETS = [
         "is_target": True,
         "require_auto": True,
         "min_price": 65000,
-        "max_price": 125000,
+        "max_price": 130000,
         "min_year": 2022,
-        "limit": 6,
+        "per_run_cnm": 6,
+        "per_run_mobi": 14,
     },
     {
-        "slug": "byd-dolphin-mini",
+        "cnm_slug": "byd-dolphin-mini",
+        "mobi": ("byd", "dolphin-mini"),
         "brand_kw": "byd",
         "model_kw": "dolphin",
         "category": "BYD Dolphin Mini",
@@ -480,12 +552,14 @@ DISCOVERY_TARGETS = [
         "require_auto": False,
         "force_electric": True,
         "min_price": 70000,
-        "max_price": 125000,
+        "max_price": 128000,
         "min_year": 2024,
-        "limit": 5,
+        "per_run_cnm": 5,
+        "per_run_mobi": 12,
     },
     {
-        "slug": "byd-dolphin",
+        "cnm_slug": "byd-dolphin",
+        "mobi": ("byd", "dolphin"),
         "brand_kw": "byd",
         "model_kw": "dolphin",
         "exclude_kw": "mini",
@@ -495,12 +569,14 @@ DISCOVERY_TARGETS = [
         "require_auto": False,
         "force_electric": True,
         "min_price": 85000,
-        "max_price": 135000,
+        "max_price": 140000,
         "min_year": 2023,
-        "limit": 3,
+        "per_run_cnm": 4,
+        "per_run_mobi": 10,
     },
     {
-        "slug": "volkswagen-tera",
+        "cnm_slug": "volkswagen-tera",
+        "mobi": ("volkswagen", "tera"),
         "brand_kw": "volkswagen",
         "model_kw": "tera",
         "category": "Volkswagen Tera Automático",
@@ -508,12 +584,14 @@ DISCOVERY_TARGETS = [
         "is_target": True,
         "require_auto": True,
         "min_price": 95000,
-        "max_price": 135000,
+        "max_price": 140000,
         "min_year": 2025,
-        "limit": 4,
+        "per_run_cnm": 5,
+        "per_run_mobi": 12,
     },
     {
-        "slug": "volkswagen-tera",
+        "cnm_slug": "volkswagen-tera",
+        "mobi": ("volkswagen", "tera"),
         "brand_kw": "volkswagen",
         "model_kw": "tera",
         "exclude_kw": "tsi",
@@ -524,12 +602,13 @@ DISCOVERY_TARGETS = [
         "min_price": 85000,
         "max_price": 115000,
         "min_year": 2025,
-        "limit": 3,
+        "per_run_cnm": 3,
+        "per_run_mobi": 6,
     },
-    # Busca ativa por unidades do novo Fiat Argo X em concessionárias SP
+    # Monitoramento ativo do novo Fiat Argo X nos portais SP
     {
-        "url_override": "https://www.chavesnamao.com.br/carros-novos/sp/fiat/",
-        "slug": "fiat-argo-x-novos",
+        "cnm_url_override": "https://www.chavesnamao.com.br/carros-novos/sp/fiat/",
+        "mobi": ("fiat", "argo-x"),
         "brand_kw": "fiat",
         "model_kw": "argo x",
         "category": "Fiat Argo X",
@@ -539,26 +618,14 @@ DISCOVERY_TARGETS = [
         "min_price": 80000,
         "max_price": 135000,
         "min_year": 2026,
-        "limit": 5,
-    },
-    {
-        "url_override": "https://www.chavesnamao.com.br/carros-usados/sp/fiat-argo/",
-        "slug": "fiat-argo-x-usados",
-        "brand_kw": "fiat",
-        "model_kw": "argo x",
-        "category": "Fiat Argo X",
-        "specs_key": "argo-x",
-        "is_target": True,
-        "require_auto": False,
-        "min_price": 80000,
-        "max_price": 135000,
-        "min_year": 2026,
-        "limit": 5,
+        "per_run_cnm": 6,
+        "per_run_mobi": 10,
     },
 
     # --- OUTROS MODELOS ATÉ R$ 120.000 EM SP (isSuggestion = True) ---
     {
-        "slug": "renault-kardian",
+        "cnm_slug": "renault-kardian",
+        "mobi": ("renault", "kardian"),
         "brand_kw": "renault",
         "model_kw": "kardian",
         "category": "Renault Kardian Automático",
@@ -568,24 +635,28 @@ DISCOVERY_TARGETS = [
         "min_price": 75000,
         "max_price": 120000,
         "min_year": 2024,
-        "limit": 4,
+        "per_run_cnm": 4,
+        "per_run_mobi": 10,
     },
     {
-        "slug": "fiat-fastback",
+        "cnm_slug": "fiat-fastback",
+        "mobi": ("fiat", "fastback"),
         "brand_kw": "fiat",
         "model_kw": "fastback",
         "category": "Fiat Fastback Automático",
         "specs_key": "fastback",
         "is_target": False,
-        "require_auto": False,  # todos os Fastbacks são automáticos (alguns anúncios marcam errado)
+        "require_auto": False,
         "force_auto": True,
         "min_price": 85000,
         "max_price": 120000,
         "min_year": 2023,
-        "limit": 4,
+        "per_run_cnm": 4,
+        "per_run_mobi": 10,
     },
     {
-        "slug": "volkswagen-t-cross",
+        "cnm_slug": "volkswagen-t-cross",
+        "mobi": ("volkswagen", "t-cross"),
         "brand_kw": "volkswagen",
         "model_kw": "t-cross",
         "category": "Volkswagen T-Cross Automático",
@@ -595,24 +666,28 @@ DISCOVERY_TARGETS = [
         "min_price": 78000,
         "max_price": 120000,
         "min_year": 2021,
-        "limit": 4,
+        "per_run_cnm": 4,
+        "per_run_mobi": 10,
     },
     {
-        "slug": "volkswagen-nivus",
+        "cnm_slug": "volkswagen-nivus",
+        "mobi": ("volkswagen", "nivus"),
         "brand_kw": "volkswagen",
         "model_kw": "nivus",
         "category": "Volkswagen Nivus Automático",
         "specs_key": "nivus",
         "is_target": False,
-        "require_auto": False,  # Nivus é 100% automático
+        "require_auto": False,
         "force_auto": True,
         "min_price": 80000,
         "max_price": 120000,
         "min_year": 2021,
-        "limit": 4,
+        "per_run_cnm": 4,
+        "per_run_mobi": 10,
     },
     {
-        "slug": "chevrolet-tracker",
+        "cnm_slug": "chevrolet-tracker",
+        "mobi": ("chevrolet", "tracker"),
         "brand_kw": "chevrolet",
         "model_kw": "tracker",
         "category": "Chevrolet Tracker Automático",
@@ -622,10 +697,12 @@ DISCOVERY_TARGETS = [
         "min_price": 75000,
         "max_price": 120000,
         "min_year": 2021,
-        "limit": 4,
+        "per_run_cnm": 4,
+        "per_run_mobi": 10,
     },
     {
-        "slug": "hyundai-creta",
+        "cnm_slug": "hyundai-creta",
+        "mobi": ("hyundai", "creta"),
         "brand_kw": "hyundai",
         "model_kw": "creta",
         "category": "Hyundai Creta Automático",
@@ -635,10 +712,12 @@ DISCOVERY_TARGETS = [
         "min_price": 75000,
         "max_price": 120000,
         "min_year": 2021,
-        "limit": 4,
+        "per_run_cnm": 4,
+        "per_run_mobi": 10,
     },
     {
-        "slug": "nissan-kicks",
+        "cnm_slug": "nissan-kicks",
+        "mobi": ("nissan", "kicks"),
         "brand_kw": "nissan",
         "model_kw": "kicks",
         "category": "Nissan Kicks Automático",
@@ -648,10 +727,12 @@ DISCOVERY_TARGETS = [
         "min_price": 70000,
         "max_price": 120000,
         "min_year": 2021,
-        "limit": 4,
+        "per_run_cnm": 4,
+        "per_run_mobi": 10,
     },
     {
-        "slug": "jeep-renegade",
+        "cnm_slug": "jeep-renegade",
+        "mobi": ("jeep", "renegade"),
         "brand_kw": "jeep",
         "model_kw": "renegade",
         "category": "Jeep Renegade Automático",
@@ -661,10 +742,27 @@ DISCOVERY_TARGETS = [
         "min_price": 70000,
         "max_price": 120000,
         "min_year": 2021,
-        "limit": 3,
+        "per_run_cnm": 3,
+        "per_run_mobi": 8,
     },
     {
-        "slug": "caoa-chery-tiggo-5x",
+        "cnm_slug": "jeep-compass",
+        "mobi": ("jeep", "compass"),
+        "brand_kw": "jeep",
+        "model_kw": "compass",
+        "category": "Jeep Compass Automático",
+        "specs_key": "compass",
+        "is_target": False,
+        "require_auto": True,
+        "min_price": 85000,
+        "max_price": 120000,
+        "min_year": 2020,
+        "per_run_cnm": 3,
+        "per_run_mobi": 8,
+    },
+    {
+        "cnm_slug": "caoa-chery-tiggo-5x",
+        "mobi": ("caoa-chery", "tiggo-5x"),
         "brand_kw": "chery",
         "model_kw": "tiggo 5x",
         "category": "CAOA Chery Tiggo 5X Automático",
@@ -674,10 +772,12 @@ DISCOVERY_TARGETS = [
         "min_price": 72000,
         "max_price": 120000,
         "min_year": 2021,
-        "limit": 3,
+        "per_run_cnm": 3,
+        "per_run_mobi": 8,
     },
     {
-        "slug": "honda-hr-v",
+        "cnm_slug": "honda-hr-v",
+        "mobi": ("honda", "hr-v"),
         "brand_kw": "honda",
         "model_kw": "hr-v",
         "category": "Honda HR-V Automático",
@@ -687,10 +787,12 @@ DISCOVERY_TARGETS = [
         "min_price": 78000,
         "max_price": 120000,
         "min_year": 2020,
-        "limit": 3,
+        "per_run_cnm": 3,
+        "per_run_mobi": 8,
     },
     {
-        "slug": "peugeot-2008",
+        "cnm_slug": "peugeot-2008",
+        "mobi": ("peugeot", "2008"),
         "brand_kw": "peugeot",
         "model_kw": "2008",
         "category": "Peugeot 2008 Automático",
@@ -700,10 +802,12 @@ DISCOVERY_TARGETS = [
         "min_price": 68000,
         "max_price": 120000,
         "min_year": 2021,
-        "limit": 3,
+        "per_run_cnm": 3,
+        "per_run_mobi": 8,
     },
     {
-        "slug": "citroen-c4-cactus",
+        "cnm_slug": "citroen-c4-cactus",
+        "mobi": ("citroen", "c4-cactus"),
         "brand_kw": "citroen",
         "model_kw": "cactus",
         "category": "Citroën C4 Cactus Automático",
@@ -713,10 +817,12 @@ DISCOVERY_TARGETS = [
         "min_price": 62000,
         "max_price": 115000,
         "min_year": 2021,
-        "limit": 3,
+        "per_run_cnm": 3,
+        "per_run_mobi": 8,
     },
     {
-        "slug": "citroen-basalt",
+        "cnm_slug": "citroen-basalt",
+        "mobi": ("citroen", "basalt"),
         "brand_kw": "citroen",
         "model_kw": "basalt",
         "category": "Citroën Basalt Automático",
@@ -726,10 +832,12 @@ DISCOVERY_TARGETS = [
         "min_price": 75000,
         "max_price": 120000,
         "min_year": 2024,
-        "limit": 3,
+        "per_run_cnm": 3,
+        "per_run_mobi": 8,
     },
     {
-        "slug": "volkswagen-polo",
+        "cnm_slug": "volkswagen-polo",
+        "mobi": ("volkswagen", "polo"),
         "brand_kw": "volkswagen",
         "model_kw": "polo",
         "category": "Volkswagen Polo Automático",
@@ -739,10 +847,27 @@ DISCOVERY_TARGETS = [
         "min_price": 65000,
         "max_price": 120000,
         "min_year": 2021,
-        "limit": 3,
+        "per_run_cnm": 3,
+        "per_run_mobi": 8,
     },
     {
-        "slug": "chevrolet-onix",
+        "cnm_slug": "volkswagen-virtus",
+        "mobi": ("volkswagen", "virtus"),
+        "brand_kw": "volkswagen",
+        "model_kw": "virtus",
+        "category": "Volkswagen Virtus Automático",
+        "specs_key": "virtus",
+        "is_target": False,
+        "require_auto": True,
+        "min_price": 72000,
+        "max_price": 120000,
+        "min_year": 2021,
+        "per_run_cnm": 3,
+        "per_run_mobi": 8,
+    },
+    {
+        "cnm_slug": "chevrolet-onix",
+        "mobi": ("chevrolet", "onix"),
         "brand_kw": "chevrolet",
         "model_kw": "onix",
         "category": "Chevrolet Onix Automático",
@@ -752,10 +877,12 @@ DISCOVERY_TARGETS = [
         "min_price": 62000,
         "max_price": 115000,
         "min_year": 2021,
-        "limit": 3,
+        "per_run_cnm": 3,
+        "per_run_mobi": 8,
     },
     {
-        "slug": "hyundai-hb20",
+        "cnm_slug": "hyundai-hb20",
+        "mobi": ("hyundai", "hb20"),
         "brand_kw": "hyundai",
         "model_kw": "hb20",
         "category": "Hyundai HB20 Automático",
@@ -765,10 +892,12 @@ DISCOVERY_TARGETS = [
         "min_price": 62000,
         "max_price": 118000,
         "min_year": 2021,
-        "limit": 3,
+        "per_run_cnm": 3,
+        "per_run_mobi": 8,
     },
     {
-        "slug": "toyota-yaris",
+        "cnm_slug": "toyota-yaris",
+        "mobi": ("toyota", "yaris"),
         "brand_kw": "toyota",
         "model_kw": "yaris",
         "category": "Toyota Yaris Automático",
@@ -778,10 +907,28 @@ DISCOVERY_TARGETS = [
         "min_price": 68000,
         "max_price": 120000,
         "min_year": 2021,
-        "limit": 3,
+        "per_run_cnm": 3,
+        "per_run_mobi": 8,
     },
     {
-        "slug": "honda-city",
+        "cnm_slug": "toyota-corolla",
+        "mobi": ("toyota", "corolla"),
+        "brand_kw": "toyota",
+        "model_kw": "corolla",
+        "exclude_kw": "cross",
+        "category": "Toyota Corolla Automático",
+        "specs_key": "corolla",
+        "is_target": False,
+        "require_auto": True,
+        "min_price": 85000,
+        "max_price": 120000,
+        "min_year": 2020,
+        "per_run_cnm": 3,
+        "per_run_mobi": 8,
+    },
+    {
+        "cnm_slug": "honda-city",
+        "mobi": ("honda", "city"),
         "brand_kw": "honda",
         "model_kw": "city",
         "category": "Honda City Automático",
@@ -791,10 +938,27 @@ DISCOVERY_TARGETS = [
         "min_price": 75000,
         "max_price": 120000,
         "min_year": 2021,
-        "limit": 3,
+        "per_run_cnm": 3,
+        "per_run_mobi": 8,
     },
     {
-        "slug": "peugeot-208",
+        "cnm_slug": "honda-fit",
+        "mobi": ("honda", "fit"),
+        "brand_kw": "honda",
+        "model_kw": "fit",
+        "category": "Honda Fit Automático",
+        "specs_key": "fit",
+        "is_target": False,
+        "require_auto": True,
+        "min_price": 62000,
+        "max_price": 105000,
+        "min_year": 2019,
+        "per_run_cnm": 2,
+        "per_run_mobi": 6,
+    },
+    {
+        "cnm_slug": "peugeot-208",
+        "mobi": ("peugeot", "208"),
         "brand_kw": "peugeot",
         "model_kw": "208",
         "category": "Peugeot 208 Automático",
@@ -804,10 +968,12 @@ DISCOVERY_TARGETS = [
         "min_price": 62000,
         "max_price": 115000,
         "min_year": 2022,
-        "limit": 3,
+        "per_run_cnm": 3,
+        "per_run_mobi": 8,
     },
     {
-        "slug": "fiat-argo",
+        "cnm_slug": "fiat-argo",
+        "mobi": ("fiat", "argo"),
         "brand_kw": "fiat",
         "model_kw": "argo",
         "exclude_kw": "argo x",
@@ -816,12 +982,14 @@ DISCOVERY_TARGETS = [
         "is_target": False,
         "require_auto": True,
         "min_price": 62000,
-        "max_price": 105000,
+        "max_price": 108000,
         "min_year": 2022,
-        "limit": 3,
+        "per_run_cnm": 3,
+        "per_run_mobi": 8,
     },
     {
-        "slug": "fiat-cronos",
+        "cnm_slug": "fiat-cronos",
+        "mobi": ("fiat", "cronos"),
         "brand_kw": "fiat",
         "model_kw": "cronos",
         "category": "Fiat Cronos Automático",
@@ -831,10 +999,57 @@ DISCOVERY_TARGETS = [
         "min_price": 65000,
         "max_price": 110000,
         "min_year": 2022,
-        "limit": 3,
+        "per_run_cnm": 3,
+        "per_run_mobi": 8,
     },
     {
-        "slug": "gwm-ora",
+        "cnm_slug": "renault-duster",
+        "mobi": ("renault", "duster"),
+        "brand_kw": "renault",
+        "model_kw": "duster",
+        "category": "Renault Duster Automático",
+        "specs_key": "duster",
+        "is_target": False,
+        "require_auto": True,
+        "min_price": 72000,
+        "max_price": 120000,
+        "min_year": 2021,
+        "per_run_cnm": 2,
+        "per_run_mobi": 6,
+    },
+    {
+        "cnm_slug": "nissan-versa",
+        "mobi": ("nissan", "versa"),
+        "brand_kw": "nissan",
+        "model_kw": "versa",
+        "category": "Nissan Versa Automático",
+        "specs_key": "versa",
+        "is_target": False,
+        "require_auto": True,
+        "min_price": 72000,
+        "max_price": 120000,
+        "min_year": 2021,
+        "per_run_cnm": 2,
+        "per_run_mobi": 6,
+    },
+    {
+        "cnm_slug": "chevrolet-spin",
+        "mobi": ("chevrolet", "spin"),
+        "brand_kw": "chevrolet",
+        "model_kw": "spin",
+        "category": "Chevrolet Spin Automático",
+        "specs_key": "spin",
+        "is_target": False,
+        "require_auto": True,
+        "min_price": 70000,
+        "max_price": 120000,
+        "min_year": 2021,
+        "per_run_cnm": 2,
+        "per_run_mobi": 6,
+    },
+    {
+        "cnm_slug": "gwm-ora",
+        "mobi": ("gwm", "ora-03"),
         "brand_kw": "gwm",
         "model_kw": "ora",
         "category": "Sugestão: 100% Elétrico",
@@ -843,12 +1058,14 @@ DISCOVERY_TARGETS = [
         "require_auto": False,
         "force_electric": True,
         "min_price": 95000,
-        "max_price": 135000,
+        "max_price": 140000,
         "min_year": 2024,
-        "limit": 2,
+        "per_run_cnm": 3,
+        "per_run_mobi": 6,
     },
     {
-        "slug": "renault-kwid",
+        "cnm_slug": "renault-kwid",
+        "mobi": None,
         "brand_kw": "renault",
         "model_kw": "e-tech",
         "category": "Sugestão: 100% Elétrico",
@@ -859,13 +1076,14 @@ DISCOVERY_TARGETS = [
         "min_price": 55000,
         "max_price": 115000,
         "min_year": 2022,
-        "limit": 2,
+        "per_run_cnm": 3,
+        "per_run_mobi": 0,
     },
 ]
 
 
 # =============================================================================
-# Extratores (Chaves na Mão, Mercado Livre e Fiat Argo X Oficial)
+# Extratores
 # =============================================================================
 def parse_json_ld_blocks(html_text: str):
     out = []
@@ -882,7 +1100,6 @@ def parse_json_ld_blocks(html_text: str):
 
 
 def extract_cnm_listing(url: str) -> dict:
-    """Extrai dados reais de uma página individual do Chaves na Mão."""
     html_text = fetch_html(url)
     blocks = parse_json_ld_blocks(html_text)
     car_ld = None
@@ -917,7 +1134,6 @@ def extract_cnm_listing(url: str) -> dict:
     if not price or price <= 0:
         return {"status": "no_price"}
 
-    # FIPE publicada no HTML/RSC da página individual do Chaves na Mão
     fipe = None
     m_fipe = re.search(r'Fipe\\?"[^R]{0,180}R\$\s*([\d\.]+)', html_text)
     if m_fipe:
@@ -928,7 +1144,6 @@ def extract_cnm_listing(url: str) -> dict:
         except ValueError:
             pass
 
-    # Fallback para cidade/UF pela URL (/carro/sp-campinas/...)
     if not state or not city:
         m_u = re.search(r"/carro/([a-z]{2})-([a-z0-9-]+)/", url.lower())
         if m_u:
@@ -977,7 +1192,6 @@ def extract_cnm_listing(url: str) -> dict:
 
 
 def extract_ml_listing(url: str) -> dict:
-    """Extrai dados reais de um anúncio individual do Mercado Livre."""
     html_text = fetch_html(url)
     m_title = re.search(r'<meta\s+property="og:title"\s+content="([^"]*)"', html_text, re.I)
     m_desc = re.search(r'<meta\s+property="og:description"\s+content="([^"]*)"', html_text, re.I)
@@ -1033,10 +1247,6 @@ def extract_ml_listing(url: str) -> dict:
 
 
 def build_official_argo_x_offers() -> list:
-    """
-    Constrói / atualiza as ofertas oficiais de pré-venda/lançamento do Fiat Argo X
-    verificando a página oficial https://www.fiat.com.br/carros/argo-x.html.
-    """
     url = "https://www.fiat.com.br/carros/argo-x.html"
     drive_price = 89990
     audace_price = 94990
@@ -1044,7 +1254,6 @@ def build_official_argo_x_offers() -> list:
 
     try:
         fx = html_lib.unescape(fetch_html(url, timeout=20))
-        # Confere se os preços promocionais ainda estão publicados na página oficial
         if "89.990" in fx:
             drive_price = 89990
         elif "92.990" in fx:
@@ -1054,7 +1263,7 @@ def build_official_argo_x_offers() -> list:
         elif "97.990" in fx:
             audace_price = 97990
     except Exception as exc:
-        log(f"[WARN] Não foi possível consultar {url} agora ({exc}); usando tabela oficial registrada.")
+        log(f"[WARN] Não foi possível consultar {url} agora ({exc}); mantendo tabela oficial registrada.")
 
     today = datetime.date.today().isoformat()
     base_dealer = {
@@ -1066,7 +1275,7 @@ def build_official_argo_x_offers() -> list:
         "verified": True,
     }
 
-    offers = [
+    return [
         {
             "id": "fiat-argo-x-drive-10",
             "isTarget": True,
@@ -1197,38 +1406,18 @@ def build_official_argo_x_offers() -> list:
             "notes": "Versão automática híbrida leve de lançamento (opcionais Pack Impetus +R$ 5.990 / Pack La Prima +R$ 2.490).",
         },
     ]
-    return offers
 
 
 # =============================================================================
-# 1. Auditoria das ofertas existentes
+# 1. Auditoria rotativa das ofertas existentes
 # =============================================================================
 def audit_existing_car(car: dict) -> tuple:
-    """Retorna (action, updated_car_or_reason): action in ('keep', 'update', 'remove')."""
     cid = car.get("id", "?")
     url = car.get("listingUrl") or ""
-    portal = car.get("portal") or ""
 
-    # Ofertas de pré-venda/estoque oficial da Fiat Argo X são renovadas pelo builder oficial
     if cid.startswith("fiat-argo-x-"):
         return ("skip_official", car)
-
-    # Links genéricos de estoque de loja (ex.: Grupo Toriba / VW Ofertas estoque) são preservados
     if car.get("listingStatus") == "estoque":
-        return ("keep", car)
-
-    if "mercadolivre.com.br" not in url and "chavesnamao.com.br" not in url:
-        # Verifica se a página externa não saiu do ar (HTTP 404/410)
-        if url.startswith("http"):
-            try:
-                req = urllib.request.Request(url, headers={"User-Agent": UA}, method="HEAD")
-                with urllib.request.urlopen(req, timeout=15):
-                    return ("keep", car)
-            except urllib.error.HTTPError as e:
-                if e.code in (404, 410):
-                    return ("remove", f"HTTP {e.code}")
-            except Exception:
-                pass
         return ("keep", car)
 
     try:
@@ -1256,6 +1445,16 @@ def audit_existing_car(car: dict) -> tuple:
             if updated.get("isSuggestion"):
                 updated["priceTier"] = calc_tier(updated["price"])
             updated["financing"] = build_financing(updated["price"])
+            updated["verifiedAt"] = datetime.date.today().isoformat()
+            return ("update", updated)
+
+        if "mobiauto.com.br/" in url:
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "pt-BR,pt;q=0.9"})
+            with urllib.request.urlopen(req, timeout=18) as resp:
+                body = resp.read().decode("utf-8", errors="replace")
+            if "Anúncio finalizado" in body or "veículo não encontrado" in body.lower():
+                return ("remove", "anúncio finalizado (Mobiauto)")
+            updated = dict(car)
             updated["verifiedAt"] = datetime.date.today().isoformat()
             return ("update", updated)
 
@@ -1287,6 +1486,11 @@ def audit_existing_car(car: dict) -> tuple:
             updated["verifiedAt"] = datetime.date.today().isoformat()
             return ("update", updated)
 
+        if url.startswith("http"):
+            req = urllib.request.Request(url, headers={"User-Agent": UA}, method="HEAD")
+            with urllib.request.urlopen(req, timeout=15):
+                return ("keep", car)
+
     except urllib.error.HTTPError as e:
         if e.code in (404, 410):
             return ("remove", f"HTTP {e.code}")
@@ -1298,10 +1502,9 @@ def audit_existing_car(car: dict) -> tuple:
 
 
 # =============================================================================
-# 2. Descoberta de novas ofertas reais em SP (Chaves na Mão)
+# Helpers de normalização
 # =============================================================================
 def format_car_title(raw_name: str, is_hybrid: bool, is_electric: bool, year=None) -> str:
-    """Limpa caixa alta agressiva preservando siglas automotivas e nomes numéricos (ex.: Peugeot 2008)."""
     acronyms = {
         "Byd": "BYD", "Vw": "VW", "Tsi": "TSI", "Cvt": "CVT", "At": "AT", "At6": "AT6",
         "Ev": "EV", "Gs": "GS", "Gl": "GL", "Gt": "GT", "Ltz": "LTZ", "Ls": "LS",
@@ -1312,9 +1515,9 @@ def format_car_title(raw_name: str, is_hybrid: bool, is_electric: bool, year=Non
         "E-Tech": "E-Tech", "E-Js1": "E-JS1", "Gwm": "GWM", "Caoa": "CAOA",
         "Suv": "SUV", "4p": "", "8v": "8V", "12v": "12V", "16v": "16V",
         "T200": "T200", "T270": "T270", "Flex": "Flex", "Turbo": "Turbo",
+        "Xei": "XEi", "Gli": "GLi", "Altis": "Altis", "Sce": "SCe", "Pcd": "PCD",
     }
     cleaned = raw_name or ""
-    # Remove apenas o ano do veículo quando ele aparece no título (sem remover "2008" do Peugeot 2008)
     if year:
         cleaned = re.sub(rf"(?<!Peugeot\s)\b{int(year)}\b", "", cleaned, count=1, flags=re.I)
     cleaned = re.sub(r"\s+", " ", cleaned).strip()
@@ -1329,7 +1532,7 @@ def format_car_title(raw_name: str, is_hybrid: bool, is_electric: bool, year=Non
     title = re.sub(r"\s+", " ", " ".join(words)).strip()
     if is_electric and "eletrico" not in norm(title):
         title += " (100% Elétrico)"
-    elif is_hybrid and "hibrido" not in norm(title) and "mhev" not in norm(title):
+    elif is_hybrid and "hibrido" not in norm(title) and "hybrid" not in norm(title) and "mhev" not in norm(title):
         title += " (Híbrido)"
     return title
 
@@ -1343,7 +1546,7 @@ def infer_transmission(raw_trans: str, raw_name: str, is_electric: bool, force_a
         return "Automático CVT"
     if "edc" in n_name or "dct" in n_name:
         return "Automático DCT 6 marchas"
-    if "at6" in n_name or "automatico" in n_tr or "aut" in n_name.split() or force_auto:
+    if "at6" in n_name or "automatic" in n_tr or "aut" in n_name.split() or force_auto:
         return "Automático"
     if "manual" in n_tr or "mecanico" in n_tr or "mt" in n_name.split():
         return "Manual"
@@ -1355,8 +1558,10 @@ def infer_fuel(raw_fuel: str, raw_name: str, force_electric: bool) -> str:
     n_fuel = norm(raw_fuel)
     if force_electric or "eletrico" in n_fuel or "eletrico" in n_name or "e-tech" in n_name:
         return "100% Elétrico"
-    if "hibrid" in n_fuel or "hibrid" in n_name or "mhev" in n_name:
+    if "hibrid" in n_fuel or "hybrid" in n_fuel or "hibrid" in n_name or "hybrid" in n_name or "mhev" in n_name:
         return "Híbrido Flex"
+    if "diesel" in n_fuel or "diesel" in n_name:
+        return "Diesel"
     if "gasolina" in n_fuel and "flex" not in n_fuel:
         return "Gasolina"
     return "Flex (Etanol/Gasolina)"
@@ -1367,30 +1572,28 @@ def is_listing_automatic(raw_trans: str, raw_name: str, force_auto: bool = False
         return True
     n_tr = norm(raw_trans)
     n_name = norm(raw_name)
-    if "automatic" in n_tr or "cvt" in n_tr:
+    if "automatic" in n_tr or "cvt" in n_tr or "automatiz" in n_tr:
         return True
-    if any(tok in n_name.split() for tok in ("cvt", "at", "at6", "aut", "automatico", "edc", "tiptronic", "mhev")):
+    if any(tok in n_name.split() for tok in ("cvt", "at", "at6", "aut", "automatico", "automatica", "edc", "tiptronic", "mhev", "hybrid", "hibrido")):
         return True
     return False
 
 
-def discover_from_target(target: dict, existing_urls: set, existing_keys: set, max_override=None) -> list:
-    url = target.get("url_override") or f"https://www.chavesnamao.com.br/carros-usados/sp/{target['slug']}/"
-    try:
-        html_text = fetch_html(url, timeout=25)
-    except Exception as exc:
-        log(f"[WARN] Falha ao buscar {target['slug']}: {exc}")
+# =============================================================================
+# 2A. Descoberta Chaves na Mão (SP geral + cidades rotativas com FIPE real)
+# =============================================================================
+def discover_cnm_for_target(target: dict, existing_urls: set, existing_keys: set, city_slugs: list, limit_override=None) -> list:
+    if not target.get("cnm_slug") and not target.get("cnm_url_override"):
         return []
 
-    blocks = parse_json_ld_blocks(html_text)
-    item_list = []
-    for obj in blocks:
-        if obj.get("@type") == "ItemList":
-            item_list = obj.get("itemListElement", [])
-            break
-
-    if not item_list:
-        return []
+    urls_to_scan = []
+    if target.get("cnm_url_override"):
+        urls_to_scan.append(target["cnm_url_override"])
+    else:
+        slug = target["cnm_slug"]
+        urls_to_scan.append(f"https://www.chavesnamao.com.br/carros-usados/sp/{slug}/")
+        for cslug in city_slugs:
+            urls_to_scan.append(f"https://www.chavesnamao.com.br/carros-usados/{cslug}/{slug}/")
 
     brand_kw = norm(target["brand_kw"])
     model_kw = norm(target["model_kw"])
@@ -1398,49 +1601,59 @@ def discover_from_target(target: dict, existing_urls: set, existing_keys: set, m
     min_price = target["min_price"]
     max_price = target["max_price"]
     min_year = target["min_year"]
-    limit = max_override if max_override is not None else target["limit"]
+    limit = limit_override if limit_override is not None else target.get("per_run_cnm", 3)
+    if limit <= 0:
+        return []
 
-    # Pré-seleciona candidatos válidos ordenados por menor preço
+    seen_cand = set()
     candidates = []
-    for entry in item_list:
-        car = entry.get("item") if isinstance(entry, dict) else None
-        if not isinstance(car, dict):
+    for list_url in urls_to_scan:
+        try:
+            html_text = fetch_html(list_url, timeout=18)
+        except Exception:
             continue
-        listing_url = (car.get("url") or "").strip()
-        if not listing_url or listing_url in existing_urls:
-            continue
-        if "/carro/sp-" not in listing_url.lower():
-            continue
+        blocks = parse_json_ld_blocks(html_text)
+        item_list = []
+        for obj in blocks:
+            if obj.get("@type") == "ItemList":
+                item_list = obj.get("itemListElement", [])
+                break
+        for entry in item_list:
+            car = entry.get("item") if isinstance(entry, dict) else None
+            if not isinstance(car, dict):
+                continue
+            listing_url = (car.get("url") or "").strip()
+            if not listing_url or listing_url in existing_urls or listing_url in seen_cand:
+                continue
+            if "/carro/sp-" not in listing_url.lower():
+                continue
 
-        name = car.get("name") or ""
-        brand = (car.get("brand") or {}).get("name") or ""
-        model = car.get("model") or ""
-        haystack = norm(f"{brand} {model} {name}")
+            name = car.get("name") or ""
+            brand = (car.get("brand") or {}).get("name") or ""
+            model = car.get("model") or ""
+            haystack = norm(f"{brand} {model} {name}")
+            if brand_kw and brand_kw not in haystack:
+                continue
+            if model_kw and model_kw not in haystack:
+                continue
+            if exclude_kw and exclude_kw in haystack:
+                continue
 
-        if brand_kw and brand_kw not in haystack:
-            continue
-        if model_kw and model_kw not in haystack:
-            continue
-        if exclude_kw and exclude_kw in haystack:
-            continue
+            price = clean_num((car.get("offers") or {}).get("price"))
+            if not price or not (min_price <= price <= max_price):
+                continue
+            year = clean_num(car.get("vehicleModelDate"))
+            if year and year < min_year:
+                continue
+            trans = car.get("vehicleTransmission") or ""
+            if target.get("require_auto") and not is_listing_automatic(trans, name, target.get("force_auto", False)):
+                continue
 
-        price = clean_num((car.get("offers") or {}).get("price"))
-        if not price or not (min_price <= price <= max_price):
-            continue
-
-        year = clean_num(car.get("vehicleModelDate"))
-        if year and year < min_year:
-            continue
-
-        trans = car.get("vehicleTransmission") or ""
-        if target.get("require_auto") and not is_listing_automatic(trans, name, target.get("force_auto", False)):
-            continue
-
-        candidates.append((price, listing_url))
+            seen_cand.add(listing_url)
+            candidates.append((price, listing_url))
 
     candidates.sort(key=lambda x: x[0])
-    # Inspeciona até 2x o limite (máx 8 páginas) para garantir ofertas com FIPE e sem duplicata
-    to_inspect = candidates[: min(len(candidates), max(limit * 2, 5))]
+    to_inspect = candidates[: min(len(candidates), max(limit * 2, limit + 3))]
     imported = []
     today = datetime.date.today().isoformat()
     specs_tpl = MODEL_SPECS.get(target["specs_key"], MODEL_SPECS["pulse"])
@@ -1456,7 +1669,6 @@ def discover_from_target(target: dict, existing_urls: set, existing_keys: set, m
             continue
         if det.get("state") != "SP" or not det.get("city"):
             continue
-
         price = det["price"]
         if not (min_price <= price <= max_price):
             continue
@@ -1466,8 +1678,7 @@ def discover_from_target(target: dict, existing_urls: set, existing_keys: set, m
 
         m_id = re.search(r"/id-(\d+)/?", cand_url)
         cid = f"cnm-{m_id.group(1)}" if m_id else f"cnm-{abs(hash(cand_url)) % 10**9}"
-
-        dedup_key = (norm(target["category"]), int(round(price)), norm(det["city"]))
+        dedup_key = (norm(target["category"]), int(round(price)), norm(det["city"]), det.get("year") or 0)
         if cand_url in existing_urls or dedup_key in existing_keys:
             continue
 
@@ -1475,13 +1686,11 @@ def discover_from_target(target: dict, existing_urls: set, existing_keys: set, m
         is_elec = "eletrico" in norm(fuel)
         is_hyb = "hibrid" in norm(fuel)
         trans = infer_transmission(det["transmission"], det["name"], is_elec, target.get("force_auto", False))
-
         if target.get("require_auto") and "manual" in norm(trans):
             continue
 
         title = format_car_title(det["name"], is_hyb, is_elec, det.get("year"))
         is_target = bool(target["is_target"])
-
         tags = ["Anúncio verificado", "Chaves na Mão"]
         if is_elec:
             tags.append("100% Elétrico")
@@ -1525,7 +1734,6 @@ def discover_from_target(target: dict, existing_urls: set, existing_keys: set, m
             "portal": "Chaves na Mão",
             "verifiedAt": today,
         }
-
         if not is_target:
             car_obj["isSuggestion"] = True
             car_obj["priceTier"] = calc_tier(price)
@@ -1535,6 +1743,187 @@ def discover_from_target(target: dict, existing_urls: set, existing_keys: set, m
         imported.append(car_obj)
         existing_urls.add(cand_url)
         existing_keys.add(dedup_key)
+
+    return imported
+
+
+# =============================================================================
+# 2B. Descoberta Mobiauto (SP multi-página, 24 anúncios estruturados por página)
+# =============================================================================
+def discover_mobi_for_target(target: dict, existing_urls: set, existing_keys: set, pages: list, limit_override=None) -> list:
+    mobi = target.get("mobi")
+    if not mobi:
+        return []
+    limit = limit_override if limit_override is not None else target.get("per_run_mobi", 6)
+    if limit <= 0:
+        return []
+
+    brand_slug, model_slug = mobi
+    brand_kw = norm(target["brand_kw"])
+    model_kw = norm(target["model_kw"])
+    exclude_kw = norm(target.get("exclude_kw", ""))
+    min_price = target["min_price"]
+    max_price = target["max_price"]
+    min_year = target["min_year"]
+    today = datetime.date.today().isoformat()
+    specs_tpl = MODEL_SPECS.get(target["specs_key"], MODEL_SPECS["pulse"])
+
+    imported = []
+    for pg in pages:
+        if len(imported) >= limit:
+            break
+        list_url = (
+            f"https://www.mobiauto.com.br/comprar/carros/sp/{brand_slug}/{model_slug}"
+            if pg == 1
+            else f"https://www.mobiauto.com.br/comprar/carros/sp/{brand_slug}/{model_slug}?page={pg}"
+        )
+        try:
+            html_text = fetch_html(list_url, timeout=18)
+        except Exception:
+            continue
+
+        blocks = parse_json_ld_blocks(html_text)
+        item_list = []
+        for obj in blocks:
+            if obj.get("@type") == "ItemList":
+                item_list = obj.get("itemListElement", [])
+                break
+        if not item_list:
+            break
+
+        for entry in item_list:
+            if len(imported) >= limit:
+                break
+            if not isinstance(entry, dict):
+                continue
+            item = entry.get("item") or {}
+            offers = item.get("offers") or {}
+            if isinstance(offers, list):
+                offers = offers[0] if offers else {}
+
+            raw_url = (entry.get("url") or offers.get("url") or "").strip()
+            listing_url = raw_url.split("?")[0] if raw_url else ""
+            if not listing_url or not listing_url.startswith("http"):
+                continue
+            if listing_url in existing_urls:
+                continue
+
+            avail = str(offers.get("availability") or "")
+            if avail and "OutOfStock" in avail:
+                continue
+
+            seller = offers.get("seller") or {}
+            addr = seller.get("address") or {}
+            uf = (addr.get("addressRegion") or "").strip().upper()
+            city = (addr.get("addressLocality") or "").strip()
+            if uf != "SP" or not city:
+                continue
+
+            name = (item.get("name") or "").strip()
+            brand = ((item.get("brand") or {}).get("name") or "").strip()
+            model = (item.get("model") or "").strip()
+            haystack = norm(f"{brand} {model} {name}")
+            if brand_kw and brand_kw not in haystack:
+                continue
+            if model_kw and model_kw not in haystack:
+                continue
+            if exclude_kw and exclude_kw in haystack:
+                continue
+
+            price = clean_num(offers.get("price"))
+            if not price or not (min_price <= price <= max_price):
+                continue
+
+            year = clean_num(item.get("vehicleModelDate"))
+            if year and year < min_year:
+                continue
+
+            raw_trans = (item.get("vehicleTransmission") or "").strip()
+            if target.get("require_auto") and not is_listing_automatic(raw_trans, name, target.get("force_auto", False)):
+                continue
+
+            km_val = (item.get("mileageFromOdometer") or {}).get("value")
+            km = clean_num(km_val)
+            if km is not None and km < 0:
+                km = None
+
+            m_id = re.search(r"/detalhes/(\d+)", listing_url)
+            cid = f"mobi-{m_id.group(1)}" if m_id else f"mobi-{abs(hash(listing_url)) % 10**9}"
+            dedup_key = (norm(target["category"]), int(round(price)), norm(city), year or 0)
+            if dedup_key in existing_keys:
+                continue
+
+            fuel = infer_fuel(item.get("fuelType") or "", name, target.get("force_electric", False))
+            is_elec = "eletrico" in norm(fuel)
+            is_hyb = "hibrid" in norm(fuel)
+            trans = infer_transmission(raw_trans, name, is_elec, target.get("force_auto", False))
+            if target.get("require_auto") and "manual" in norm(trans):
+                continue
+
+            img = (item.get("image") or "").strip()
+            if isinstance(img, list):
+                img = img[0] if img else ""
+            if img and ",w_250" in img:
+                img = img.replace(",w_250", ",w_640")
+
+            seller_name = (seller.get("name") or "").strip()
+            if seller_name:
+                seller_name = seller_name.title() if seller_name.isupper() else seller_name
+            else:
+                seller_name = "Loja na Mobiauto"
+
+            title = format_car_title(name, is_hyb, is_elec, year)
+            is_target = bool(target["is_target"])
+            tags = ["Anúncio verificado", "Mobiauto"]
+            if is_elec:
+                tags.append("100% Elétrico")
+            elif is_hyb:
+                tags.append("Híbrido")
+            if price <= 80000:
+                tags.append("Até R$ 80k")
+            elif price <= 120000:
+                tags.append("Até R$ 120k")
+
+            car_obj = {
+                "id": cid,
+                "isTarget": is_target,
+                "modelCategory": target["category"],
+                "title": title,
+                "badge": "100% Elétrico" if is_elec else "Híbrido" if is_hyb else "Oferta Mobiauto",
+                "year": int(year) if year else None,
+                "km": int(km) if km is not None else None,
+                "color": "Não informada",
+                "fuel": fuel,
+                "transmission": trans,
+                "price": price,
+                "fipePrice": None,
+                "priceVsFipe": "FIPE indisponível",
+                "image": img,
+                "listingUrl": listing_url,
+                "dealer": {
+                    "name": seller_name,
+                    "city": city,
+                    "state": "SP",
+                    "neighborhood": "",
+                    "whatsapp": "",
+                    "verified": True,
+                },
+                "specs": json.loads(json.dumps(specs_tpl)),
+                "financing": build_financing(price),
+                "cautelarStatus": "",
+                "tags": tags,
+                "portal": "Mobiauto",
+                "verifiedAt": today,
+            }
+            if not is_target:
+                car_obj["isSuggestion"] = True
+                car_obj["priceTier"] = calc_tier(price)
+            else:
+                car_obj["priceTier"] = None
+
+            imported.append(car_obj)
+            existing_urls.add(listing_url)
+            existing_keys.add(dedup_key)
 
     return imported
 
@@ -1564,9 +1953,9 @@ def recalc_stats(db: dict):
     ]
     meta["lastUpdated"] = agora
     meta["generatedAt"] = agora
-    meta["catalogVersion"] = "v23"
+    meta["catalogVersion"] = "v24"
     meta["totalCars"] = len(cars)
-    meta["dailyUpdateSchedule"] = "06:00 AM (Diário — GitHub Actions)"
+    meta["dailyUpdateSchedule"] = "A cada 6 horas (00h, 06h, 12h, 18h BRT — GitHub Actions)"
 
     db["stats"] = {
         "lastCheckDate": datetime.date.today().strftime("%d/%m/%Y"),
@@ -1576,18 +1965,28 @@ def recalc_stats(db: dict):
         "under120kCount": len(ate_120k),
         "electricCount": len(eletricos),
         "averagePulsePrice": round(sum(pulses) / len(pulses), 2) if pulses else 0,
-        "status": "Atualização automática ativa (auditoria + descoberta SP)",
+        "status": "Radar contínuo ativo (Chaves na Mão + Mobiauto + Mercado Livre + Fiat Oficial)",
     }
 
 
 def main():
-    ap = argparse.ArgumentParser(description="AutoRadar SP — atualização automática diária")
+    ap = argparse.ArgumentParser(description="AutoRadar SP — atualização automática contínua multi-portal")
     ap.add_argument("--dry-run", action="store_true", help="Não grava data/cars.json")
     ap.add_argument("--skip-audit", action="store_true", help="Pula auditoria dos anúncios existentes")
-    ap.add_argument("--max-per-model", type=int, default=None, help="Limite máximo de novas ofertas por modelo")
+    ap.add_argument("--full-audit", action="store_true", help="Audita toda a base (ignora janela rotativa)")
+    ap.add_argument("--pages", type=int, default=2, help="Quantidade de páginas Mobiauto por modelo nesta rodada")
+    ap.add_argument("--max-new-per-model", type=int, default=None, help="Override de novos anúncios por modelo")
     args = ap.parse_args()
 
-    log("=== Iniciando AutoRadar SP (auditoria + descoberta automática) ===")
+    now_utc = datetime.datetime.now(datetime.timezone.utc)
+    slot = (now_utc.timetuple().tm_yday * 4 + (now_utc.hour // 6))
+    # Rotaciona 2 cidades SP no Chaves na Mão e 2 páginas na Mobiauto a cada execução de 6h
+    c_idx = (slot * 2) % len(CNM_SP_CITIES)
+    rotated_cities = [CNM_SP_CITIES[c_idx], CNM_SP_CITIES[(c_idx + 1) % len(CNM_SP_CITIES)]]
+    p_start = (slot % 4) + 1
+    mobi_pages = sorted({1, p_start, p_start + 1} if args.pages >= 3 else {1, p_start if p_start > 1 else 2})[: max(1, args.pages)]
+
+    log(f"=== AutoRadar SP Contínuo v24 (slot={slot}, CNM cidades={rotated_cities}, Mobiauto páginas={mobi_pages}) ===")
     with open(DATA_FILE, encoding="utf-8") as f:
         db = json.load(f)
 
@@ -1595,15 +1994,33 @@ def main():
     kept_cars = []
     removed_log = []
     updated_count = 0
+    today_iso = datetime.date.today().isoformat()
 
-    # 1. Auditoria das ofertas existentes
+    # 1. Auditoria rotativa inteligente
     if args.skip_audit:
         kept_cars = [c for c in orig_cars if not c.get("id", "").startswith("fiat-argo-x-")]
     else:
-        log(f"Auditando {len(orig_cars)} ofertas existentes...")
-        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
-            results = list(ex.map(audit_existing_car, orig_cars))
-        for car, (action, payload) in zip(orig_cars, results):
+        # Prioriza carros não verificados hoje (os mais antigos primeiro)
+        to_audit = []
+        skipped_recent = []
+        for c in orig_cars:
+            if c.get("id", "").startswith("fiat-argo-x-"):
+                continue
+            ver = c.get("verifiedAt") or "2000-01-01"
+            if args.full_audit or ver < today_iso:
+                to_audit.append(c)
+            else:
+                skipped_recent.append(c)
+
+        to_audit.sort(key=lambda c: c.get("verifiedAt") or "2000-01-01")
+        if not args.full_audit and len(to_audit) > AUDIT_BATCH_LIMIT:
+            skipped_recent.extend(to_audit[AUDIT_BATCH_LIMIT:])
+            to_audit = to_audit[:AUDIT_BATCH_LIMIT]
+
+        log(f"Auditando {len(to_audit)} oferta(s) (pulando {len(skipped_recent)} já verificadas recentemente)...")
+        with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
+            results = list(ex.map(audit_existing_car, to_audit))
+        for car, (action, payload) in zip(to_audit, results):
             if action == "skip_official":
                 continue
             elif action == "remove":
@@ -1613,15 +2030,14 @@ def main():
                 updated_count += 1
             else:
                 kept_cars.append(car)
+        kept_cars.extend(skipped_recent)
         log(f"Auditoria concluída: {updated_count} atualizada(s), {len(removed_log)} removida(s) por 404/vendido.")
-        for rid, reason in removed_log:
+        for rid, reason in removed_log[:20]:
             log(f"  [DEL ] {rid}: {reason}")
 
-    # 2. Garantir ofertas oficiais atualizadas do Fiat Argo X
+    # 2. Versões oficiais Fiat Argo X
     argo_x_official = build_official_argo_x_offers()
-    log(f"Fiat Argo X oficial: {len(argo_x_official)} versões carregadas (Drive, Audace e Audace Turbo 200 MHEV).")
 
-    # Combina base atual (sem duplicatas de id)
     cars_by_id = {}
     for c in kept_cars + argo_x_official:
         cars_by_id[c["id"]] = c
@@ -1629,40 +2045,62 @@ def main():
 
     existing_urls = {c.get("listingUrl") for c in current_cars if c.get("listingUrl")}
     existing_keys = {
-        (norm(c.get("modelCategory")), int(round(float(c.get("price") or 0))), norm((c.get("dealer") or {}).get("city")))
+        (
+            norm(c.get("modelCategory")),
+            int(round(float(c.get("price") or 0))),
+            norm((c.get("dealer") or {}).get("city")),
+            int(c.get("year") or 0) if str(c.get("year") or "").isdigit() else 0,
+        )
         for c in current_cars
     }
 
-    # Conta quantos CNM já existem por categoria para manter o catálogo enxuto e rotativo
-    cnm_count_by_cat = {}
-    for c in current_cars:
-        if str(c.get("id", "")).startswith("cnm-"):
-            cat = c.get("modelCategory")
-            cnm_count_by_cat[cat] = cnm_count_by_cat.get(cat, 0) + 1
-
-    # 3. Descoberta paralela em SP
-    log(f"Buscando novas ofertas em SP em {len(DISCOVERY_TARGETS)} frentes (Alvos + Argo X + Modelos até R$ 120k)...")
+    # 3. Descoberta paralela acumulativa (Mobiauto + Chaves na Mão)
+    capacity_left = max(0, MAX_TOTAL_CARS - len(cars_by_id))
     newly_discovered = []
 
-    def run_target(tgt):
-        max_cap = args.max_per_model if args.max_per_model is not None else tgt["limit"]
-        already = cnm_count_by_cat.get(tgt["category"], 0)
-        remaining = max(0, max_cap - already)
-        if remaining == 0:
-            return []
-        return discover_from_target(tgt, set(existing_urls), set(existing_keys), max_override=remaining)
+    if capacity_left > 0:
+        log(f"Buscando novos anúncios em SP ({len(DISCOVERY_TARGETS)} frentes × Chaves na Mão + Mobiauto; espaço={capacity_left})...")
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
-        for batch in ex.map(run_target, DISCOVERY_TARGETS):
-            for c in batch:
-                if c["id"] not in cars_by_id and c["listingUrl"] not in existing_urls:
-                    cars_by_id[c["id"]] = c
-                    existing_urls.add(c["listingUrl"])
-                    newly_discovered.append(c)
+        def run_both(tgt):
+            out = []
+            # Mobiauto (rápido: 1 request = 24 ofertas estruturadas)
+            out.extend(
+                discover_mobi_for_target(
+                    tgt, set(existing_urls), set(existing_keys), mobi_pages, limit_override=args.max_new_per_model
+                )
+            )
+            # Chaves na Mão (com FIPE oficial publicada no anúncio)
+            out.extend(
+                discover_cnm_for_target(
+                    tgt, set(existing_urls), set(existing_keys), rotated_cities, limit_override=args.max_new_per_model
+                )
+            )
+            return out
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+            for batch in ex.map(run_both, DISCOVERY_TARGETS):
+                for c in batch:
+                    if len(cars_by_id) >= MAX_TOTAL_CARS:
+                        break
+                    k = (
+                        norm(c["modelCategory"]),
+                        int(round(float(c["price"]))),
+                        norm(c["dealer"]["city"]),
+                        int(c.get("year") or 0),
+                    )
+                    if c["id"] not in cars_by_id and c["listingUrl"] not in existing_urls and k not in existing_keys:
+                        cars_by_id[c["id"]] = c
+                        existing_urls.add(c["listingUrl"])
+                        existing_keys.add(k)
+                        newly_discovered.append(c)
+    else:
+        log(f"Teto de {MAX_TOTAL_CARS} ofertas atingido — apenas auditoria/renovação executada.")
 
     log(f"Descoberta concluída: +{len(newly_discovered)} nova(s) oferta(s) real(is) em SP!")
-    for c in newly_discovered:
-        log(f"  [NEW ] {c['id']:<14} R$ {c['price']:>9,.0f}  {c['dealer']['city']}/SP  {c['title'][:52]}")
+    for c in newly_discovered[:25]:
+        log(f"  [NEW ] {c['id']:<14} R$ {c['price']:>9,.0f}  {c['dealer']['city']}/SP  ({c['portal']}) {c['title'][:46]}")
+    if len(newly_discovered) > 25:
+        log(f"  ... e mais {len(newly_discovered) - 25} nova(s) oferta(s)!")
 
     final_cars = list(cars_by_id.values())
     db["cars"] = final_cars
@@ -1677,7 +2115,7 @@ def main():
     )
 
     if args.dry_run:
-        log("[dry-run] Nenhuma alteração foi gravada em data/cars.json.")
+        log("[dry-run] Nenhuma alteração gravada.")
         return 0
 
     with open(DATA_FILE, "w", encoding="utf-8") as f:

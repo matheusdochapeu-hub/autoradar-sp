@@ -20,12 +20,12 @@
  <link rel="preconnect" href="https://fonts.googleapis.com">
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
- <link rel="stylesheet" href="css/style.css?v=23">
+ <link rel="stylesheet" href="css/style.css?v=24">
  <link rel="manifest" href="manifest.json">
  <script>
  // Limpeza automática imediata de caches legados
  (function() {
- const APP_VER = 'autoradar-sp-v23';
+ const APP_VER = 'autoradar-sp-v24';
  if (localStorage.getItem('autoradar_ver') !== APP_VER) {
  localStorage.setItem('autoradar_ver', APP_VER);
  if ('caches' in window) {
@@ -48,7 +48,7 @@
  <span class="logo-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a10 10 0 0 1 10 10"></path><circle cx="12" cy="12" r="3"></circle></svg></span>
  <div class="brand-text">
  <span class="brand-title">AutoRadar <span class="highlight-sp">SP</span></span>
- <span class="brand-subtitle">Pulse, Dolphin, Tera, Argo X e +20 modelos até 120k • atualizado diariamente</span>
+ <span class="brand-subtitle">Pulse, Dolphin, Tera, Argo X e +30 modelos até 120k • atualizado a cada 6h</span>
  </div>
  </div>
  </div>
@@ -330,7 +330,7 @@
  <div class="section-title-wrap">
  <div>
  <h2>Outros Carros e Modelos até R$ 120 mil (e Similares)</h2>
- <p class="section-desc">Kardian, Fastback, T-Cross, Nivus, Tracker, Creta, Kicks, Renegade, Tiggo 5X, HR-V, Yaris, City, Polo, Onix, HB20, 208, 2008, Basalt, C4 Cactus e elétricos reais em São Paulo.</p>
+ <p class="section-desc">Kardian, Fastback, T-Cross, Nivus, Tracker, Creta, Kicks, Renegade, Compass, Tiggo 5X, HR-V, Yaris, Corolla, City, Fit, Polo, Virtus, Onix, HB20, 208, 2008, Basalt, C4 Cactus, Duster, Versa, Spin e elétricos reais em São Paulo.</p>
  </div>
  
  <!-- Botões de Faixas de Sugestão -->
@@ -647,13 +647,18 @@
  </div>
 
  <!-- Scripts -->
- <script src="js/data.js?v=23"></script>
- <script src="js/financing.js?v=23"></script>
- <script src="js/app.js?v=23"></script>
+ <script src="js/data.js?v=24"></script>
+ <script src="js/financing.js?v=24"></script>
+ <script src="js/app.js?v=24"></script>
  <script>
  if ('serviceWorker' in navigator) {
  window.addEventListener('load', () => {
- navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW fail:', err));
+ navigator.serviceWorker.register('./sw.js').then((reg) => {
+ // Verifica atualizações do app shell ao voltar para a aba
+ document.addEventListener('visibilitychange', () => {
+ if (!document.hidden) reg.update().catch(() => {});
+ });
+ }).catch(err => console.log('SW fail:', err));
  });
  }
  </script>

@@ -63,8 +63,20 @@ document.addEventListener('DOMContentLoaded', async () => {
     filterRegion: 'all',
     filterSort: 'price-asc',
     compareSlots: ['pulse-01', 'byd-01', null],
-    simCurrentTerm: 48
+    simCurrentTerm: 48,
+    visibleLimits: { targets: 36, electrics: 36, suggestions: 36 }
   };
+
+  const PAGE_SIZE = 36;
+  const AUTO_REFRESH_MS = 10 * 60 * 1000; // 10 min enquanto aberto
+  const VISIBILITY_MIN_GAP_MS = 3 * 60 * 1000; // 3 min ao retornar ao app
+  let lastAutoCheckAt = Date.now();
+  let lastRenderedLists = { targets: [], electrics: [], suggestions: [] };
+  let loadMoreObserver = null;
+
+  function resetVisibleLimits() {
+    state.visibleLimits = { targets: PAGE_SIZE, electrics: PAGE_SIZE, suggestions: PAGE_SIZE };
+  }
 
   // =====================================================================
   // Elementos
@@ -390,8 +402,60 @@ document.addEventListener('DOMContentLoaded', async () => {
     </div>`;
   }
 
-  function renderAllGrids() {
-    // 1) Nossos 3 modelos (com alternativa direta ao Tera quando filtrado)
+  function renderGridChunk(gridEl, list, key, emptyHtml) {
+    if (!gridEl) return;
+    if (!list.length) {
+      gridEl.innerHTML = emptyHtml;
+      return;
+    }
+    const limit = state.visibleLimits[key] || PAGE_SIZE;
+    const shown = list.slice(0, limit);
+    const remaining = list.length - shown.length;
+    const moreBtn = remaining > 0
+      ? `<div class="load-more-wrap" data-auto-load-key="${key}">
+           <span class="load-more-meta">Mostrando ${shown.length} de ${list.length} ofertas</span>
+           <button type="button" class="btn-load-more" data-load-more="${key}">Carregar mais ofertas (+${Math.min(PAGE_SIZE, remaining)})</button>
+         </div>`
+      : '';
+    gridEl.innerHTML = shown.map(createCarCardHTML).join('') + moreBtn;
+
+    // Carregamento automático ao rolar perto do fim da grade
+    if (remaining > 0 && 'IntersectionObserver' in window) {
+      const sentinel = gridEl.querySelector(`.load-more-wrap[data-auto-load-key="${key}"]`);
+      if (sentinel) {
+        if (!loadMoreObserver) {
+          loadMoreObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const k = entry.target.getAttribute('data-auto-load-key');
+                if (!k) return;
+                loadMoreObserver.unobserve(entry.target);
+                loadMoreGrid(k);
+              });
+            },
+            { rootMargin: '260px' }
+          );
+        }
+        loadMoreObserver.observe(sentinel);
+      }
+    }
+  }
+
+  function loadMoreGrid(key) {
+    state.visibleLimits[key] = (state.visibleLimits[key] || PAGE_SIZE) + PAGE_SIZE;
+    const map = {
+      targets: { el: gridTargets, list: lastRenderedLists.targets },
+      electrics: { el: gridElectrics, list: lastRenderedLists.electrics },
+      suggestions: { el: gridSuggestions, list: lastRenderedLists.suggestions }
+    };
+    const item = map[key];
+    if (item && item.list.length) renderGridChunk(item.el, item.list, key, '');
+  }
+
+  function renderAllGrids(preserveLimits = false) {
+    if (!preserveLimits) resetVisibleLimits();
+    // 1) Nossos 4 modelos (com alternativa direta ao Tera quando filtrado)
     let targets = data.getTargetCars();
     if (state.filterModel === 'tera') {
       const alternativas = data.getAllCars().filter((c) => c.isSuggestion && norm(c.title).includes('polo'));
@@ -415,31 +479,46 @@ document.addEventListener('DOMContentLoaded', async () => {
         : sugestoesBase.filter((c) => norm(c.modelCategory) === norm(state.suggestionModel));
     const filteredSuggestions = sortCars(sugestoesPorModelo);
 
+    lastRenderedLists = {
+      targets: filteredTargets,
+      electrics: filteredElectrics,
+      suggestions: filteredSuggestions
+    };
+
     countTargets.textContent = filteredTargets.length;
     countElectrics.textContent = filteredElectrics.length;
     countSuggestions.textContent = filteredSuggestions.length;
     countCompare.textContent = state.compareSlots.filter(Boolean).length;
 
-    gridTargets.innerHTML = filteredTargets.length
-      ? filteredTargets.map(createCarCardHTML).join('')
-      : emptyState('Nossos 4 Modelos', [
-          { name: 'Radar Elétricos', count: filteredElectrics.length, tabId: 'tab-electrics' },
-          { name: 'Outros Modelos até 120k', count: filteredSuggestions.length, tabId: 'tab-suggestions' }
-        ]);
+    renderGridChunk(
+      gridTargets,
+      filteredTargets,
+      'targets',
+      emptyState('Nossos 4 Modelos', [
+        { name: 'Radar Elétricos', count: filteredElectrics.length, tabId: 'tab-electrics' },
+        { name: 'Outros Modelos até 120k', count: filteredSuggestions.length, tabId: 'tab-suggestions' }
+      ])
+    );
 
-    gridElectrics.innerHTML = filteredElectrics.length
-      ? filteredElectrics.map(createCarCardHTML).join('')
-      : emptyState('Radar Elétricos', [
-          { name: 'Nossos 4 Modelos', count: filteredTargets.length, tabId: 'tab-targets' },
-          { name: 'Outros Modelos até 120k', count: filteredSuggestions.length, tabId: 'tab-suggestions' }
-        ]);
+    renderGridChunk(
+      gridElectrics,
+      filteredElectrics,
+      'electrics',
+      emptyState('Radar Elétricos', [
+        { name: 'Nossos 4 Modelos', count: filteredTargets.length, tabId: 'tab-targets' },
+        { name: 'Outros Modelos até 120k', count: filteredSuggestions.length, tabId: 'tab-suggestions' }
+      ])
+    );
 
-    gridSuggestions.innerHTML = filteredSuggestions.length
-      ? filteredSuggestions.map(createCarCardHTML).join('')
-      : emptyState('Outros Modelos até 120k', [
-          { name: 'Nossos 4 Modelos', count: filteredTargets.length, tabId: 'tab-targets' },
-          { name: 'Radar Elétricos', count: filteredElectrics.length, tabId: 'tab-electrics' }
-        ]);
+    renderGridChunk(
+      gridSuggestions,
+      filteredSuggestions,
+      'suggestions',
+      emptyState('Outros Modelos até 120k', [
+        { name: 'Nossos 4 Modelos', count: filteredTargets.length, tabId: 'tab-targets' },
+        { name: 'Radar Elétricos', count: filteredElectrics.length, tabId: 'tab-electrics' }
+      ])
+    );
 
     const tabTitle = $('tabSuggestionsTitle');
     if (tabTitle) tabTitle.textContent = TIER_TITLE[state.suggestionTier] || 'Outros Modelos até 120k';
@@ -544,10 +623,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     const total = data.getAllCars().length;
     const quando = data.getLastSyncFormatted();
     if (syncStatusText) {
-      syncStatusText.textContent = `${total} ofertas • atualizado ${quando}${data.usingFallback ? ' (modo offline)' : ''}`;
+      syncStatusText.textContent = `Auto-sync • ${total} ofertas • ${quando}${data.usingFallback ? ' (offline)' : ''}`;
     }
     if (footerUpdated) {
-      footerUpdated.textContent = `Catálogo: ${total} ofertas • ${quando}`;
+      footerUpdated.textContent = `Catálogo: ${total} ofertas • atualizado ${quando} (auto-sync 6h)`;
     }
   }
 
@@ -775,6 +854,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     const switchBtn = e.target.closest('[data-switch-tab]');
     if (switchBtn) {
       switchTab(switchBtn.getAttribute('data-switch-tab'));
+      return;
+    }
+
+    const loadMoreBtn = e.target.closest('[data-load-more]');
+    if (loadMoreBtn) {
+      loadMoreGrid(loadMoreBtn.getAttribute('data-load-more'));
       return;
     }
 
@@ -1253,34 +1338,77 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   // =====================================================================
-  // Atualização real do catálogo
+  // Atualização real e automática do catálogo (manual + background)
   // =====================================================================
+  async function syncCatalogFromServer({ silent = false } = {}) {
+    lastAutoCheckAt = Date.now();
+    const antesCount = data.getAllCars().length;
+    const antesSync = data.getCatalogUpdatedAt();
+    const res = await data.reload(true);
+    if (!res.ok) {
+      if (!silent) toast('Não foi possível baixar o catálogo agora. Exibindo a última versão salva.', 'warn');
+      return res;
+    }
+    const delta = res.count - antesCount;
+    const changed = delta !== 0 || res.updatedAt !== antesSync;
+    if (changed || !silent) {
+      renderStates();
+      renderRegions();
+      syncRegionVisibility();
+      populateCompareSlots();
+      populateSimulatorCarSelect();
+      renderAllGrids(true);
+      renderInsights();
+      renderBudget();
+      renderSyncStatus();
+    }
+    if (changed && silent) {
+      toast(
+        delta > 0
+          ? `Radar atualizado automaticamente: +${delta} nova(s) oferta(s) (${res.count} no total).`
+          : `Catálogo atualizado automaticamente (${res.count} ofertas verificadas).`,
+        'ok'
+      );
+    } else if (!silent) {
+      toast(
+        delta > 0
+          ? `Catálogo atualizado: +${delta} nova(s) oferta(s) (${res.count} no total).`
+          : changed
+            ? `Catálogo atualizado (${res.count} ofertas verificadas).`
+            : `Catálogo em dia: ${res.count} ofertas, nenhuma novidade desde a última checagem.`,
+        'ok'
+      );
+    }
+    return res;
+  }
+
   $('btnRefreshCatalog')?.addEventListener('click', async (e) => {
     const btn = e.currentTarget;
     const original = btn.innerHTML;
     btn.disabled = true;
     btn.innerHTML = 'Atualizando…';
-    const antes = data.getAllCars().length;
-    const res = await data.reload(true);
-    renderRegions();
-    renderAllGrids();
-    renderInsights();
-    renderBudget();
-    renderSyncStatus();
+    await syncCatalogFromServer({ silent: false });
     btn.disabled = false;
     btn.innerHTML = original;
+  });
 
-    if (res.ok) {
-      const delta = res.count - antes;
-      toast(
-        delta > 0
-          ? `Catálogo atualizado: ${delta} nova(s) oferta(s) (${res.count} no total).`
-          : `Catálogo verificado: ${res.count} ofertas, nenhuma novidade.`,
-        'ok'
-      );
-    } else {
-      toast('Não foi possível baixar o catálogo agora. Exibindo a última versão salva.', 'warn');
+  // Auto-sync periódico enquanto o app estiver aberto (a cada 10 min)
+  setInterval(() => {
+    if (!document.hidden && navigator.onLine !== false) {
+      syncCatalogFromServer({ silent: true });
     }
+  }, AUTO_REFRESH_MS);
+
+  // Auto-sync ao voltar para o app no celular/PC após 3+ minutos
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && navigator.onLine !== false && Date.now() - lastAutoCheckAt >= VISIBILITY_MIN_GAP_MS) {
+      syncCatalogFromServer({ silent: true });
+    }
+  });
+
+  // Auto-sync ao reconectar à internet
+  window.addEventListener('online', () => {
+    syncCatalogFromServer({ silent: true });
   });
 
   // =====================================================================
