@@ -6,15 +6,16 @@
       "BYD Dolphin Mini",
       "Volkswagen Tera Automático",
       "Fiat Pulse Automático",
-      "Fiat Argo X"
+      "Fiat Argo X",
+      "Volkswagen T-Cross (<90k km)"
     ],
     "targetRegion": "Estado de São Paulo (SP)",
-    "lastUpdated": "2026-12-16T09:54:50-03:00",
+    "lastUpdated": "2026-12-16T10:57:19-03:00",
     "dailyUpdateSchedule": "A cada 6 horas (00h, 06h, 12h, 18h BRT — GitHub Actions)",
     "fuelPreference": "Elétrico / Híbrido / Automático Econômico",
-    "totalCars": 489,
-    "catalogVersion": "v24",
-    "generatedAt": "2026-12-16T09:54:50-03:00"
+    "totalCars": 523,
+    "catalogVersion": "v25",
+    "generatedAt": "2026-12-16T10:57:19-03:00"
   },
   "cars": [
     {
@@ -3784,8 +3785,8 @@
     },
     {
       "id": "cnm-8609079",
-      "isTarget": false,
-      "modelCategory": "Volkswagen T-Cross Automático",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
       "title": "Volkswagen T-Cross 1.4 TSI Highline 250 16V",
       "badge": "Abaixo da FIPE",
       "year": 2021,
@@ -3836,13 +3837,12 @@
       ],
       "portal": "Chaves na Mão",
       "verifiedAt": "2026-12-16",
-      "isSuggestion": true,
-      "priceTier": "120k"
+      "priceTier": null
     },
     {
       "id": "cnm-9002519",
-      "isTarget": false,
-      "modelCategory": "Volkswagen T-Cross Automático",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
       "title": "Volkswagen T-Cross 1.0 TSI 200 12V",
       "badge": "Acima da FIPE",
       "year": 2024,
@@ -3892,8 +3892,7 @@
       ],
       "portal": "Chaves na Mão",
       "verifiedAt": "2026-12-16",
-      "isSuggestion": true,
-      "priceTier": "120k"
+      "priceTier": null
     },
     {
       "id": "cnm-9286354",
@@ -6789,8 +6788,8 @@
     },
     {
       "id": "cnm-9276213",
-      "isTarget": false,
-      "modelCategory": "Volkswagen T-Cross Automático",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
       "title": "Volkswagen T-Cross 1.4 TSI Highline 250 16V",
       "badge": "Acima da FIPE",
       "year": 2021,
@@ -6840,8 +6839,7 @@
       ],
       "portal": "Chaves na Mão",
       "verifiedAt": "2026-12-16",
-      "isSuggestion": true,
-      "priceTier": "120k"
+      "priceTier": null
     },
     {
       "id": "cnm-9332444",
@@ -7126,8 +7124,8 @@
     },
     {
       "id": "cnm-9332079",
-      "isTarget": false,
-      "modelCategory": "Volkswagen T-Cross Automático",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
       "title": "Volkswagen T-Cross 1.0 TSI Sense 200",
       "badge": "Abaixo da FIPE",
       "year": 2023,
@@ -7178,8 +7176,7 @@
       ],
       "portal": "Chaves na Mão",
       "verifiedAt": "2026-12-16",
-      "isSuggestion": true,
-      "priceTier": "100k"
+      "priceTier": null
     },
     {
       "id": "cnm-9330037",
@@ -7797,189 +7794,6 @@
       "verifiedAt": "2026-12-16",
       "isSuggestion": true,
       "priceTier": "80k"
-    },
-    {
-      "id": "fiat-argo-x-drive-10",
-      "isTarget": true,
-      "modelCategory": "Fiat Argo X",
-      "title": "Fiat Argo X Drive 1.0 Firefly MT (Lançamento)",
-      "badge": "Lançamento Oficial",
-      "year": 2027,
-      "km": 0,
-      "color": "Sob consulta (0 km)",
-      "fuel": "Flex (Etanol/Gasolina)",
-      "transmission": "Manual 5 marchas",
-      "price": 89990,
-      "fipePrice": null,
-      "priceVsFipe": "FIPE indisponível",
-      "image": "https://www.fiat.com.br/content/dam/fiat/argo-x/masterhead-fiat-argo-x-desk.webp",
-      "listingUrl": "https://www.fiat.com.br/carros/argo-x.html",
-      "listingStatus": "estoque",
-      "listingNote": "Pré-venda oficial Fiat Brasil (lote promocional a partir de R$ 89.990; tabela regular R$ 92.990).",
-      "dealer": {
-        "name": "Fiat Brasil — Lançamento Oficial (SP)",
-        "city": "São Paulo",
-        "state": "SP",
-        "neighborhood": "Rede de Concessionárias SP",
-        "whatsapp": "",
-        "verified": true
-      },
-      "specs": {
-        "engine": "1.0 Firefly Flex (3 cilindros)",
-        "power": "75 cv (E) / 71 cv (G) • 10,7 kgfm",
-        "consumptionCity": "14,2 km/l (G) / 9,8 km/l (E)",
-        "consumptionRoad": "14,7 km/l (G) / 10,4 km/l (E)",
-        "trunk": "357 Litros",
-        "warranty": "Garantia oficial de fábrica Fiat Brasil",
-        "features": [
-          "6 Airbags de série",
-          "Pacote ADAS (Frenagem Autônoma + Alerta de Faixa)",
-          "Painel Digital 10,25\" + Multimídia 10,25\" Sem Fio",
-          "Assinatura Pixel LED em X",
-          "Plataforma CMP-EVO (Vão livre 187 mm)",
-          "Piloto Automático e Limitador de Velocidade"
-        ]
-      },
-      "financing": {
-        "downPayment": 26997,
-        "financedAmount": 62993,
-        "months": 48,
-        "interestRate": 2.5,
-        "monthlyInstallment": 2268
-      },
-      "cautelarStatus": "",
-      "tags": [
-        "Lançamento 2026/2027",
-        "0 km",
-        "ADAS de série",
-        "6 Airbags"
-      ],
-      "portal": "Fiat Oficial",
-      "priceTier": null,
-      "verifiedAt": "2026-12-16",
-      "notes": "Preço promocional de lançamento do 1º lote na pré-venda oficial Fiat Brasil (tabela regular R$ 92.990)."
-    },
-    {
-      "id": "fiat-argo-x-audace-10",
-      "isTarget": true,
-      "modelCategory": "Fiat Argo X",
-      "title": "Fiat Argo X Audace 1.0 Firefly MT (Full LED)",
-      "badge": "Lançamento Oficial",
-      "year": 2027,
-      "km": 0,
-      "color": "Sob consulta (0 km)",
-      "fuel": "Flex (Etanol/Gasolina)",
-      "transmission": "Manual 5 marchas",
-      "price": 94990,
-      "fipePrice": null,
-      "priceVsFipe": "FIPE indisponível",
-      "image": "https://www.fiat.com.br/content/dam/fiat/argo-x/galeria/full-frontal-desk.webp",
-      "listingUrl": "https://www.fiat.com.br/carros/argo-x.html",
-      "listingStatus": "estoque",
-      "listingNote": "Pré-venda oficial Fiat Brasil (lote promocional a partir de R$ 94.990; tabela regular R$ 97.990).",
-      "dealer": {
-        "name": "Fiat Brasil — Lançamento Oficial (SP)",
-        "city": "São Paulo",
-        "state": "SP",
-        "neighborhood": "Rede de Concessionárias SP",
-        "whatsapp": "",
-        "verified": true
-      },
-      "specs": {
-        "engine": "1.0 Firefly Flex (3 cilindros)",
-        "power": "75 cv (E) / 71 cv (G) • 10,7 kgfm",
-        "consumptionCity": "14,2 km/l (G) / 9,8 km/l (E)",
-        "consumptionRoad": "14,7 km/l (G) / 10,4 km/l (E)",
-        "trunk": "357 Litros",
-        "warranty": "Garantia oficial de fábrica Fiat Brasil",
-        "features": [
-          "Faróis Full LED + Lanternas em LED Pixel Design",
-          "6 Airbags + Pacote ADAS completo de série",
-          "Painel Digital 10,25\" + Multimídia 10,25\" Sem Fio",
-          "Vidros elétricos traseiros e retrovisores elétricos",
-          "Acabamentos externos pintados na cor da carroceria",
-          "Porta-malas de 357 Litros"
-        ]
-      },
-      "financing": {
-        "downPayment": 28497,
-        "financedAmount": 66493,
-        "months": 48,
-        "interestRate": 2.5,
-        "monthlyInstallment": 2394
-      },
-      "cautelarStatus": "",
-      "tags": [
-        "Lançamento 2026/2027",
-        "0 km",
-        "Full LED",
-        "ADAS de série"
-      ],
-      "portal": "Fiat Oficial",
-      "priceTier": null,
-      "verifiedAt": "2026-12-16",
-      "notes": "Preço promocional de lançamento do 1º lote na pré-venda oficial Fiat Brasil (tabela regular R$ 97.990)."
-    },
-    {
-      "id": "fiat-argo-x-audace-mhev",
-      "isTarget": true,
-      "modelCategory": "Fiat Argo X",
-      "title": "Fiat Argo X Audace Turbo 200 MHEV CVT (Híbrido Leve)",
-      "badge": "Híbrido Leve • 0 km",
-      "year": 2027,
-      "km": 0,
-      "color": "Sob consulta (0 km)",
-      "fuel": "Híbrido Leve Flex (MHEV 12V)",
-      "transmission": "Automático CVT (7 marchas)",
-      "price": 119990,
-      "fipePrice": null,
-      "priceVsFipe": "FIPE indisponível",
-      "image": "https://www.fiat.com.br/content/dam/fiat/argo-x/tudo-sobre/motorizacao-mhev.webp",
-      "listingUrl": "https://www.fiat.com.br/carros/argo-x.html",
-      "listingStatus": "estoque",
-      "listingNote": "Pré-venda oficial Fiat Brasil — versão topo Turbo 200 Híbrido Leve CVT (até R$ 120k).",
-      "dealer": {
-        "name": "Fiat Brasil — Lançamento Oficial (SP)",
-        "city": "São Paulo",
-        "state": "SP",
-        "neighborhood": "Rede de Concessionárias SP",
-        "whatsapp": "",
-        "verified": true
-      },
-      "specs": {
-        "engine": "1.0 Turbo 200 Flex + Sistema Híbrido Leve 12V (MHEV)",
-        "power": "116 cv • 20,4 kgfm de torque",
-        "consumptionCity": "Híbrido Leve 12V (auxílio em arrancadas)",
-        "consumptionRoad": "Câmbio CVT 7 marchas simuladas",
-        "trunk": "357 Litros",
-        "warranty": "Garantia oficial de fábrica Fiat Brasil",
-        "features": [
-          "Motor Turbo 200 Híbrido Leve (MHEV 12V)",
-          "Câmbio Automático CVT de 7 marchas simuladas",
-          "Suspensão elevada (200 mm de vão livre do solo)",
-          "6 Airbags + Pacote ADAS (AEB + Alerta de Faixa)",
-          "Painel Digital 10,25\" + Multimídia 10,25\" Sem Fio",
-          "Faróis e Lanternas Full LED Pixel Design em X"
-        ]
-      },
-      "financing": {
-        "downPayment": 35997,
-        "financedAmount": 83993,
-        "months": 48,
-        "interestRate": 2.5,
-        "monthlyInstallment": 3024
-      },
-      "cautelarStatus": "",
-      "tags": [
-        "Lançamento 2026/2027",
-        "Híbrido MHEV",
-        "Automático CVT",
-        "Até 120k"
-      ],
-      "portal": "Fiat Oficial",
-      "priceTier": null,
-      "verifiedAt": "2026-12-16",
-      "notes": "Versão automática híbrida leve de lançamento (opcionais Pack Impetus +R$ 5.990 / Pack La Prima +R$ 2.490)."
     },
     {
       "id": "mobi-34153117",
@@ -13561,8 +13375,8 @@
     },
     {
       "id": "mobi-33759522",
-      "isTarget": false,
-      "modelCategory": "Volkswagen T-Cross Automático",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
       "title": "Volkswagen T-Cross 1.0 200 TSI 12V (Aut) (Flex)",
       "badge": "Oferta Mobiauto",
       "year": 2021,
@@ -13612,13 +13426,12 @@
       ],
       "portal": "Mobiauto",
       "verifiedAt": "2026-12-16",
-      "isSuggestion": true,
-      "priceTier": "100k"
+      "priceTier": null
     },
     {
       "id": "mobi-33900732",
-      "isTarget": false,
-      "modelCategory": "Volkswagen T-Cross Automático",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
       "title": "Volkswagen T-Cross 1.0 200 TSI Sense (Aut) (Flex)",
       "badge": "Oferta Mobiauto",
       "year": 2022,
@@ -13668,13 +13481,12 @@
       ],
       "portal": "Mobiauto",
       "verifiedAt": "2026-12-16",
-      "isSuggestion": true,
-      "priceTier": "100k"
+      "priceTier": null
     },
     {
       "id": "mobi-32573391",
-      "isTarget": false,
-      "modelCategory": "Volkswagen T-Cross Automático",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
       "title": "Volkswagen T-Cross 1.0 200 TSI Sense (Aut) (Flex)",
       "badge": "Oferta Mobiauto",
       "year": 2022,
@@ -13724,13 +13536,12 @@
       ],
       "portal": "Mobiauto",
       "verifiedAt": "2026-12-16",
-      "isSuggestion": true,
-      "priceTier": "100k"
+      "priceTier": null
     },
     {
       "id": "mobi-32575264",
-      "isTarget": false,
-      "modelCategory": "Volkswagen T-Cross Automático",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
       "title": "Volkswagen T-Cross 1.0 200 TSI 12V (Aut) (Flex)",
       "badge": "Oferta Mobiauto",
       "year": 2024,
@@ -13780,13 +13591,12 @@
       ],
       "portal": "Mobiauto",
       "verifiedAt": "2026-12-16",
-      "isSuggestion": true,
-      "priceTier": "100k"
+      "priceTier": null
     },
     {
       "id": "mobi-32571955",
-      "isTarget": false,
-      "modelCategory": "Volkswagen T-Cross Automático",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
       "title": "Volkswagen T-Cross 1.0 200 TSI 12V (Aut) (Flex)",
       "badge": "Oferta Mobiauto",
       "year": 2024,
@@ -13836,13 +13646,12 @@
       ],
       "portal": "Mobiauto",
       "verifiedAt": "2026-12-16",
-      "isSuggestion": true,
-      "priceTier": "100k"
+      "priceTier": null
     },
     {
       "id": "mobi-32574988",
-      "isTarget": false,
-      "modelCategory": "Volkswagen T-Cross Automático",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
       "title": "Volkswagen T-Cross 1.0 200 TSI 12V (Aut) (Flex)",
       "badge": "Oferta Mobiauto",
       "year": 2023,
@@ -13892,69 +13701,12 @@
       ],
       "portal": "Mobiauto",
       "verifiedAt": "2026-12-16",
-      "isSuggestion": true,
-      "priceTier": "100k"
-    },
-    {
-      "id": "mobi-34205421",
-      "isTarget": false,
-      "modelCategory": "Volkswagen T-Cross Automático",
-      "title": "Volkswagen T-Cross 1.0 200 TSI 12V (Aut) (Flex)",
-      "badge": "Oferta Mobiauto",
-      "year": 2022,
-      "km": 90000,
-      "color": "Não informada",
-      "fuel": "Flex (Etanol/Gasolina)",
-      "transmission": "Automático",
-      "price": 92700,
-      "fipePrice": null,
-      "priceVsFipe": "FIPE indisponível",
-      "image": "https://image1.mobiauto.com.br/images/api/images/v1.0/758257145/transform/fl_progressive,f_webp,q_70,w_640",
-      "listingUrl": "https://www.mobiauto.com.br/comprar/carros/sp-campinas/volkswagen/t-cross/2022/1-0-200-tsi-12v-aut-flex/detalhes/34205421",
-      "dealer": {
-        "name": "Bomcar Multimarcas",
-        "city": "Campinas",
-        "state": "SP",
-        "neighborhood": "",
-        "whatsapp": "",
-        "verified": true
-      },
-      "specs": {
-        "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
-        "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
-        "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
-        "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
-        "trunk": "373 Litros",
-        "warranty": "Consultar garantia no anúncio",
-        "features": [
-          "6 Airbags (5 estrelas Latin NCAP)",
-          "Câmbio Automático 6 marchas",
-          "VW Play",
-          "Controle de Estabilidade"
-        ]
-      },
-      "financing": {
-        "downPayment": 27810,
-        "financedAmount": 64890,
-        "months": 48,
-        "interestRate": 2.5,
-        "monthlyInstallment": 2336
-      },
-      "cautelarStatus": "",
-      "tags": [
-        "Anúncio verificado",
-        "Mobiauto",
-        "Até R$ 120k"
-      ],
-      "portal": "Mobiauto",
-      "verifiedAt": "2026-12-16",
-      "isSuggestion": true,
-      "priceTier": "100k"
+      "priceTier": null
     },
     {
       "id": "mobi-34354383",
-      "isTarget": false,
-      "modelCategory": "Volkswagen T-Cross Automático",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
       "title": "Volkswagen T-Cross 1.0 200 TSI 12V (Aut) (Flex)",
       "badge": "Oferta Mobiauto",
       "year": 2026,
@@ -14004,13 +13756,12 @@
       ],
       "portal": "Mobiauto",
       "verifiedAt": "2026-12-16",
-      "isSuggestion": true,
-      "priceTier": "120k"
+      "priceTier": null
     },
     {
       "id": "mobi-33675821",
-      "isTarget": false,
-      "modelCategory": "Volkswagen T-Cross Automático",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
       "title": "Volkswagen T-Cross 1.0 200 TSI Comfortline (Aut) (Flex)",
       "badge": "Oferta Mobiauto",
       "year": 2023,
@@ -14060,13 +13811,12 @@
       ],
       "portal": "Mobiauto",
       "verifiedAt": "2026-12-16",
-      "isSuggestion": true,
-      "priceTier": "120k"
+      "priceTier": null
     },
     {
       "id": "mobi-34094147",
-      "isTarget": false,
-      "modelCategory": "Volkswagen T-Cross Automático",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
       "title": "Volkswagen T-Cross 1.4 TSI Highline (Aut) (Flex)",
       "badge": "Oferta Mobiauto",
       "year": 2021,
@@ -14116,13 +13866,12 @@
       ],
       "portal": "Mobiauto",
       "verifiedAt": "2026-12-16",
-      "isSuggestion": true,
-      "priceTier": "120k"
+      "priceTier": null
     },
     {
       "id": "cnm-9312843",
-      "isTarget": false,
-      "modelCategory": "Volkswagen T-Cross Automático",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
       "title": "Volkswagen T-Cross 1.0 TSI Sense 200",
       "badge": "Acima da FIPE",
       "year": 2021,
@@ -14172,13 +13921,12 @@
       ],
       "portal": "Chaves na Mão",
       "verifiedAt": "2026-12-16",
-      "isSuggestion": true,
-      "priceTier": "100k"
+      "priceTier": null
     },
     {
       "id": "cnm-9231356",
-      "isTarget": false,
-      "modelCategory": "Volkswagen T-Cross Automático",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
       "title": "Volkswagen T-Cross 1.0 TSI Sense 200",
       "badge": "Abaixo da FIPE",
       "year": 2024,
@@ -14229,13 +13977,12 @@
       ],
       "portal": "Chaves na Mão",
       "verifiedAt": "2026-12-16",
-      "isSuggestion": true,
-      "priceTier": "100k"
+      "priceTier": null
     },
     {
       "id": "cnm-8980413",
-      "isTarget": false,
-      "modelCategory": "Volkswagen T-Cross Automático",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
       "title": "Volkswagen T-Cross 1.0 TSI 200 12V",
       "badge": "Acima da FIPE",
       "year": 2021,
@@ -14285,13 +14032,12 @@
       ],
       "portal": "Chaves na Mão",
       "verifiedAt": "2026-12-16",
-      "isSuggestion": true,
-      "priceTier": "100k"
+      "priceTier": null
     },
     {
       "id": "cnm-9280918",
-      "isTarget": false,
-      "modelCategory": "Volkswagen T-Cross Automático",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
       "title": "Volkswagen T-Cross 1.0 TSI Comfortline 200",
       "badge": "Abaixo da FIPE",
       "year": 2021,
@@ -14342,8 +14088,7 @@
       ],
       "portal": "Chaves na Mão",
       "verifiedAt": "2026-12-16",
-      "isSuggestion": true,
-      "priceTier": "100k"
+      "priceTier": null
     },
     {
       "id": "mobi-34242210",
@@ -27549,14 +27294,2123 @@
       "verifiedAt": "2026-12-16",
       "isSuggestion": true,
       "priceTier": "140k"
+    },
+    {
+      "id": "fiat-argo-x-drive-10",
+      "isTarget": true,
+      "modelCategory": "Fiat Argo X",
+      "title": "Fiat Argo X Drive 1.0 Firefly MT (Lançamento)",
+      "badge": "Lançamento Oficial",
+      "year": 2027,
+      "km": 0,
+      "color": "Sob consulta (0 km)",
+      "fuel": "Flex (Etanol/Gasolina)",
+      "transmission": "Manual 5 marchas",
+      "price": 89990,
+      "fipePrice": null,
+      "priceVsFipe": "FIPE indisponível",
+      "image": "https://www.fiat.com.br/content/dam/fiat/argo-x/masterhead-fiat-argo-x-desk.webp",
+      "listingUrl": "https://www.fiat.com.br/carros/argo-x.html",
+      "listingStatus": "estoque",
+      "listingNote": "Pré-venda oficial Fiat Brasil (lote promocional a partir de R$ 89.990; tabela regular R$ 92.990).",
+      "dealer": {
+        "name": "Fiat Brasil — Lançamento Oficial (SP)",
+        "city": "São Paulo",
+        "state": "SP",
+        "neighborhood": "Rede de Concessionárias SP",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 Firefly Flex (3 cilindros)",
+        "power": "75 cv (E) / 71 cv (G) • 10,7 kgfm",
+        "consumptionCity": "14,2 km/l (G) / 9,8 km/l (E)",
+        "consumptionRoad": "14,7 km/l (G) / 10,4 km/l (E)",
+        "trunk": "357 Litros",
+        "warranty": "Garantia oficial de fábrica Fiat Brasil",
+        "features": [
+          "6 Airbags de série",
+          "Pacote ADAS (Frenagem Autônoma + Alerta de Faixa)",
+          "Painel Digital 10,25\" + Multimídia 10,25\" Sem Fio",
+          "Assinatura Pixel LED em X",
+          "Plataforma CMP-EVO (Vão livre 187 mm)",
+          "Piloto Automático e Limitador de Velocidade"
+        ]
+      },
+      "financing": {
+        "downPayment": 26997,
+        "financedAmount": 62993,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 2268
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Lançamento 2026/2027",
+        "0 km",
+        "ADAS de série",
+        "6 Airbags"
+      ],
+      "portal": "Fiat Oficial",
+      "priceTier": null,
+      "verifiedAt": "2026-12-16",
+      "notes": "Preço promocional de lançamento do 1º lote na pré-venda oficial Fiat Brasil (tabela regular R$ 92.990)."
+    },
+    {
+      "id": "fiat-argo-x-audace-10",
+      "isTarget": true,
+      "modelCategory": "Fiat Argo X",
+      "title": "Fiat Argo X Audace 1.0 Firefly MT (Full LED)",
+      "badge": "Lançamento Oficial",
+      "year": 2027,
+      "km": 0,
+      "color": "Sob consulta (0 km)",
+      "fuel": "Flex (Etanol/Gasolina)",
+      "transmission": "Manual 5 marchas",
+      "price": 94990,
+      "fipePrice": null,
+      "priceVsFipe": "FIPE indisponível",
+      "image": "https://www.fiat.com.br/content/dam/fiat/argo-x/galeria/full-frontal-desk.webp",
+      "listingUrl": "https://www.fiat.com.br/carros/argo-x.html",
+      "listingStatus": "estoque",
+      "listingNote": "Pré-venda oficial Fiat Brasil (lote promocional a partir de R$ 94.990; tabela regular R$ 97.990).",
+      "dealer": {
+        "name": "Fiat Brasil — Lançamento Oficial (SP)",
+        "city": "São Paulo",
+        "state": "SP",
+        "neighborhood": "Rede de Concessionárias SP",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 Firefly Flex (3 cilindros)",
+        "power": "75 cv (E) / 71 cv (G) • 10,7 kgfm",
+        "consumptionCity": "14,2 km/l (G) / 9,8 km/l (E)",
+        "consumptionRoad": "14,7 km/l (G) / 10,4 km/l (E)",
+        "trunk": "357 Litros",
+        "warranty": "Garantia oficial de fábrica Fiat Brasil",
+        "features": [
+          "Faróis Full LED + Lanternas em LED Pixel Design",
+          "6 Airbags + Pacote ADAS completo de série",
+          "Painel Digital 10,25\" + Multimídia 10,25\" Sem Fio",
+          "Vidros elétricos traseiros e retrovisores elétricos",
+          "Acabamentos externos pintados na cor da carroceria",
+          "Porta-malas de 357 Litros"
+        ]
+      },
+      "financing": {
+        "downPayment": 28497,
+        "financedAmount": 66493,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 2394
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Lançamento 2026/2027",
+        "0 km",
+        "Full LED",
+        "ADAS de série"
+      ],
+      "portal": "Fiat Oficial",
+      "priceTier": null,
+      "verifiedAt": "2026-12-16",
+      "notes": "Preço promocional de lançamento do 1º lote na pré-venda oficial Fiat Brasil (tabela regular R$ 97.990)."
+    },
+    {
+      "id": "fiat-argo-x-audace-mhev",
+      "isTarget": true,
+      "modelCategory": "Fiat Argo X",
+      "title": "Fiat Argo X Audace Turbo 200 MHEV CVT (Híbrido Leve)",
+      "badge": "Híbrido Leve • 0 km",
+      "year": 2027,
+      "km": 0,
+      "color": "Sob consulta (0 km)",
+      "fuel": "Híbrido Leve Flex (MHEV 12V)",
+      "transmission": "Automático CVT (7 marchas)",
+      "price": 119990,
+      "fipePrice": null,
+      "priceVsFipe": "FIPE indisponível",
+      "image": "https://www.fiat.com.br/content/dam/fiat/argo-x/tudo-sobre/motorizacao-mhev.webp",
+      "listingUrl": "https://www.fiat.com.br/carros/argo-x.html",
+      "listingStatus": "estoque",
+      "listingNote": "Pré-venda oficial Fiat Brasil — versão topo Turbo 200 Híbrido Leve CVT (até R$ 120k).",
+      "dealer": {
+        "name": "Fiat Brasil — Lançamento Oficial (SP)",
+        "city": "São Paulo",
+        "state": "SP",
+        "neighborhood": "Rede de Concessionárias SP",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 Turbo 200 Flex + Sistema Híbrido Leve 12V (MHEV)",
+        "power": "116 cv • 20,4 kgfm de torque",
+        "consumptionCity": "Híbrido Leve 12V (auxílio em arrancadas)",
+        "consumptionRoad": "Câmbio CVT 7 marchas simuladas",
+        "trunk": "357 Litros",
+        "warranty": "Garantia oficial de fábrica Fiat Brasil",
+        "features": [
+          "Motor Turbo 200 Híbrido Leve (MHEV 12V)",
+          "Câmbio Automático CVT de 7 marchas simuladas",
+          "Suspensão elevada (200 mm de vão livre do solo)",
+          "6 Airbags + Pacote ADAS (AEB + Alerta de Faixa)",
+          "Painel Digital 10,25\" + Multimídia 10,25\" Sem Fio",
+          "Faróis e Lanternas Full LED Pixel Design em X"
+        ]
+      },
+      "financing": {
+        "downPayment": 35997,
+        "financedAmount": 83993,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 3024
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Lançamento 2026/2027",
+        "Híbrido MHEV",
+        "Automático CVT",
+        "Até 120k"
+      ],
+      "portal": "Fiat Oficial",
+      "priceTier": null,
+      "verifiedAt": "2026-12-16",
+      "notes": "Versão automática híbrida leve de lançamento (opcionais Pack Impetus +R$ 5.990 / Pack La Prima +R$ 2.490)."
+    },
+    {
+      "id": "mobi-34329865",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
+      "title": "Volkswagen T-Cross Comfortline",
+      "badge": "Oferta Mobiauto",
+      "year": 2026,
+      "km": 7120,
+      "color": "Não informada",
+      "fuel": "Flex (Etanol/Gasolina)",
+      "transmission": "Automático",
+      "price": 135900,
+      "fipePrice": null,
+      "priceVsFipe": "FIPE indisponível",
+      "image": "https://image1.mobiauto.com.br/images/api/images/v1.0/762056354/transform/fl_progressive,f_webp,q_70,w_640",
+      "listingUrl": "https://www.mobiauto.com.br/comprar/carros/sp-guaratingueta/volkswagen/t-cross/2026/comfortline/detalhes/34329865",
+      "dealer": {
+        "name": "Nilson Automoveis",
+        "city": "Guaratinguetá",
+        "state": "SP",
+        "neighborhood": "",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
+        "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
+        "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+        "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
+        "trunk": "373 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": [
+          "6 Airbags (5 estrelas Latin NCAP)",
+          "Câmbio Automático 6 marchas",
+          "VW Play",
+          "Controle de Estabilidade"
+        ]
+      },
+      "financing": {
+        "downPayment": 40770,
+        "financedAmount": 95130,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 3425
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Anúncio verificado",
+        "Mobiauto"
+      ],
+      "portal": "Mobiauto",
+      "verifiedAt": "2026-12-16",
+      "priceTier": null
+    },
+    {
+      "id": "mobi-23737414",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
+      "title": "Volkswagen T-Cross 1.0 200 TSI Comfortline (Aut) (Flex)",
+      "badge": "Oferta Mobiauto",
+      "year": 2027,
+      "km": 0,
+      "color": "Não informada",
+      "fuel": "Flex (Etanol/Gasolina)",
+      "transmission": "Automático",
+      "price": 145990,
+      "fipePrice": null,
+      "priceVsFipe": "FIPE indisponível",
+      "image": "https://image1.mobiauto.com.br/images/api/images/v1.0/622247756/transform/fl_progressive,f_webp,q_70,w_640",
+      "listingUrl": "https://www.mobiauto.com.br/comprar/carros/sp-praia-grande/volkswagen/t-cross/2027/1-0-200-tsi-comfortline-aut-flex/detalhes/23737414",
+      "dealer": {
+        "name": "Comeri Volkswagen - Praia Grande",
+        "city": "Praia Grande",
+        "state": "SP",
+        "neighborhood": "",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
+        "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
+        "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+        "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
+        "trunk": "373 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": [
+          "6 Airbags (5 estrelas Latin NCAP)",
+          "Câmbio Automático 6 marchas",
+          "VW Play",
+          "Controle de Estabilidade"
+        ]
+      },
+      "financing": {
+        "downPayment": 43797,
+        "financedAmount": 102193,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 3680
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Anúncio verificado",
+        "Mobiauto"
+      ],
+      "portal": "Mobiauto",
+      "verifiedAt": "2026-12-16",
+      "priceTier": null
+    },
+    {
+      "id": "mobi-34266820",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
+      "title": "Volkswagen T-Cross 1.0 200 TSI 12V (Aut) (Flex)",
+      "badge": "Oferta Mobiauto",
+      "year": 2022,
+      "km": 83877,
+      "color": "Não informada",
+      "fuel": "Flex (Etanol/Gasolina)",
+      "transmission": "Automático",
+      "price": 99900,
+      "fipePrice": null,
+      "priceVsFipe": "FIPE indisponível",
+      "image": "https://image1.mobiauto.com.br/images/api/images/v1.0/760150979/transform/fl_progressive,f_webp,q_70,w_640",
+      "listingUrl": "https://www.mobiauto.com.br/comprar/carros/sp-guaratingueta/volkswagen/t-cross/2022/1-0-200-tsi-12v-aut-flex/detalhes/34266820",
+      "dealer": {
+        "name": "Guaracar Veiculos",
+        "city": "Guaratinguetá",
+        "state": "SP",
+        "neighborhood": "",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
+        "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
+        "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+        "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
+        "trunk": "373 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": [
+          "6 Airbags (5 estrelas Latin NCAP)",
+          "Câmbio Automático 6 marchas",
+          "VW Play",
+          "Controle de Estabilidade"
+        ]
+      },
+      "financing": {
+        "downPayment": 29970,
+        "financedAmount": 69930,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 2518
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Anúncio verificado",
+        "Mobiauto",
+        "Até R$ 120k"
+      ],
+      "portal": "Mobiauto",
+      "verifiedAt": "2026-12-16",
+      "priceTier": null
+    },
+    {
+      "id": "mobi-34332162",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
+      "title": "Volkswagen T-Cross 1.0 200 TSI",
+      "badge": "Oferta Mobiauto",
+      "year": 2020,
+      "km": 71000,
+      "color": "Não informada",
+      "fuel": "Flex (Etanol/Gasolina)",
+      "transmission": "Automático",
+      "price": 89990,
+      "fipePrice": null,
+      "priceVsFipe": "FIPE indisponível",
+      "image": "https://image1.mobiauto.com.br/images/api/images/v1.0/762118784/transform/fl_progressive,f_webp,q_70,w_640",
+      "listingUrl": "https://www.mobiauto.com.br/comprar/carros/sp-mogi-das-cruzes/volkswagen/t-cross/2020/1-0-200-tsi/detalhes/34332162",
+      "dealer": {
+        "name": "Auto Vale Veículos",
+        "city": "Mogi das Cruzes",
+        "state": "SP",
+        "neighborhood": "",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
+        "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
+        "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+        "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
+        "trunk": "373 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": [
+          "6 Airbags (5 estrelas Latin NCAP)",
+          "Câmbio Automático 6 marchas",
+          "VW Play",
+          "Controle de Estabilidade"
+        ]
+      },
+      "financing": {
+        "downPayment": 26997,
+        "financedAmount": 62993,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 2268
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Anúncio verificado",
+        "Mobiauto",
+        "Até R$ 120k"
+      ],
+      "portal": "Mobiauto",
+      "verifiedAt": "2026-12-16",
+      "priceTier": null
+    },
+    {
+      "id": "mobi-33148734",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
+      "title": "Volkswagen T-Cross 1.0 200 TSI 12V (Aut) (Flex)",
+      "badge": "Oferta Mobiauto",
+      "year": 2025,
+      "km": 27800,
+      "color": "Não informada",
+      "fuel": "Flex (Etanol/Gasolina)",
+      "transmission": "Automático",
+      "price": 109990,
+      "fipePrice": null,
+      "priceVsFipe": "FIPE indisponível",
+      "image": "https://image1.mobiauto.com.br/images/api/images/v1.0/746586634/transform/fl_progressive,f_webp,q_70,w_640",
+      "listingUrl": "https://www.mobiauto.com.br/comprar/carros/sp-sao-paulo/volkswagen/t-cross/2025/1-0-200-tsi-12v-aut-flex/detalhes/33148734",
+      "dealer": {
+        "name": "R&F Multimarcas",
+        "city": "São Paulo",
+        "state": "SP",
+        "neighborhood": "",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
+        "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
+        "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+        "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
+        "trunk": "373 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": [
+          "6 Airbags (5 estrelas Latin NCAP)",
+          "Câmbio Automático 6 marchas",
+          "VW Play",
+          "Controle de Estabilidade"
+        ]
+      },
+      "financing": {
+        "downPayment": 32997,
+        "financedAmount": 76993,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 2772
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Anúncio verificado",
+        "Mobiauto",
+        "Até R$ 120k"
+      ],
+      "portal": "Mobiauto",
+      "verifiedAt": "2026-12-16",
+      "priceTier": null
+    },
+    {
+      "id": "mobi-34073809",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
+      "title": "Volkswagen T-Cross 1.4 TSI Highline (Aut) (Flex)",
+      "badge": "Oferta Mobiauto",
+      "year": 2021,
+      "km": 68000,
+      "color": "Não informada",
+      "fuel": "Flex (Etanol/Gasolina)",
+      "transmission": "Automático",
+      "price": 114900,
+      "fipePrice": null,
+      "priceVsFipe": "FIPE indisponível",
+      "image": "https://image1.mobiauto.com.br/images/api/images/v1.0/754920121/transform/fl_progressive,f_webp,q_70,w_640",
+      "listingUrl": "https://www.mobiauto.com.br/comprar/carros/sp-sao-paulo/volkswagen/t-cross/2021/1-4-tsi-highline-aut-flex/detalhes/34073809",
+      "dealer": {
+        "name": "Gaez Veículos",
+        "city": "São Paulo",
+        "state": "SP",
+        "neighborhood": "",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
+        "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
+        "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+        "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
+        "trunk": "373 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": [
+          "6 Airbags (5 estrelas Latin NCAP)",
+          "Câmbio Automático 6 marchas",
+          "VW Play",
+          "Controle de Estabilidade"
+        ]
+      },
+      "financing": {
+        "downPayment": 34470,
+        "financedAmount": 80430,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 2896
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Anúncio verificado",
+        "Mobiauto",
+        "Até R$ 120k"
+      ],
+      "portal": "Mobiauto",
+      "verifiedAt": "2026-12-16",
+      "priceTier": null
+    },
+    {
+      "id": "mobi-33565111",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
+      "title": "Volkswagen T-Cross 1.0 200 TSI Comfortline (Aut) (Flex)",
+      "badge": "Oferta Mobiauto",
+      "year": 2021,
+      "km": 62000,
+      "color": "Não informada",
+      "fuel": "Flex (Etanol/Gasolina)",
+      "transmission": "Automático",
+      "price": 106900,
+      "fipePrice": null,
+      "priceVsFipe": "FIPE indisponível",
+      "image": "https://image1.mobiauto.com.br/images/api/images/v1.0/742521652/transform/fl_progressive,f_webp,q_70,w_640",
+      "listingUrl": "https://www.mobiauto.com.br/comprar/carros/sp-sao-paulo/volkswagen/t-cross/2021/1-0-200-tsi-comfortline-aut-flex/detalhes/33565111",
+      "dealer": {
+        "name": "Mazal Automóveis",
+        "city": "São Paulo",
+        "state": "SP",
+        "neighborhood": "",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
+        "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
+        "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+        "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
+        "trunk": "373 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": [
+          "6 Airbags (5 estrelas Latin NCAP)",
+          "Câmbio Automático 6 marchas",
+          "VW Play",
+          "Controle de Estabilidade"
+        ]
+      },
+      "financing": {
+        "downPayment": 32070,
+        "financedAmount": 74830,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 2694
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Anúncio verificado",
+        "Mobiauto",
+        "Até R$ 120k"
+      ],
+      "portal": "Mobiauto",
+      "verifiedAt": "2026-12-16",
+      "priceTier": null
+    },
+    {
+      "id": "mobi-34256897",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
+      "title": "Volkswagen T-Cross 1.0 200 TSI 12V (Aut) (Flex)",
+      "badge": "Oferta Mobiauto",
+      "year": 2024,
+      "km": 31000,
+      "color": "Não informada",
+      "fuel": "Flex (Etanol/Gasolina)",
+      "transmission": "Automático",
+      "price": 125000,
+      "fipePrice": null,
+      "priceVsFipe": "FIPE indisponível",
+      "image": "https://image1.mobiauto.com.br/images/api/images/v1.0/759871552/transform/fl_progressive,f_webp,q_70,w_640",
+      "listingUrl": "https://www.mobiauto.com.br/comprar/carros/sp-americo-brasiliense/volkswagen/t-cross/2024/1-0-200-tsi-12v-aut-flex/detalhes/34256897",
+      "dealer": {
+        "name": "Trajano Veiculos",
+        "city": "Américo Brasiliense",
+        "state": "SP",
+        "neighborhood": "",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
+        "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
+        "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+        "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
+        "trunk": "373 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": [
+          "6 Airbags (5 estrelas Latin NCAP)",
+          "Câmbio Automático 6 marchas",
+          "VW Play",
+          "Controle de Estabilidade"
+        ]
+      },
+      "financing": {
+        "downPayment": 37500,
+        "financedAmount": 87500,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 3151
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Anúncio verificado",
+        "Mobiauto"
+      ],
+      "portal": "Mobiauto",
+      "verifiedAt": "2026-12-16",
+      "priceTier": null
+    },
+    {
+      "id": "mobi-34036587",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
+      "title": "Volkswagen T-Cross 1.0 200 TSI Comfortline (Aut) (Flex)",
+      "badge": "Oferta Mobiauto",
+      "year": 2020,
+      "km": 67032,
+      "color": "Não informada",
+      "fuel": "Flex (Etanol/Gasolina)",
+      "transmission": "Automático",
+      "price": 99900,
+      "fipePrice": null,
+      "priceVsFipe": "FIPE indisponível",
+      "image": "https://image1.mobiauto.com.br/images/api/images/v1.0/761097771/transform/fl_progressive,f_webp,q_70,w_640",
+      "listingUrl": "https://www.mobiauto.com.br/comprar/carros/sp-araraquara/volkswagen/t-cross/2020/1-0-200-tsi-comfortline-aut-flex/detalhes/34036587",
+      "dealer": {
+        "name": "Autoforte Veículos",
+        "city": "Araraquara",
+        "state": "SP",
+        "neighborhood": "",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
+        "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
+        "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+        "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
+        "trunk": "373 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": [
+          "6 Airbags (5 estrelas Latin NCAP)",
+          "Câmbio Automático 6 marchas",
+          "VW Play",
+          "Controle de Estabilidade"
+        ]
+      },
+      "financing": {
+        "downPayment": 29970,
+        "financedAmount": 69930,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 2518
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Anúncio verificado",
+        "Mobiauto",
+        "Até R$ 120k"
+      ],
+      "portal": "Mobiauto",
+      "verifiedAt": "2026-12-16",
+      "priceTier": null
+    },
+    {
+      "id": "mobi-33666144",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
+      "title": "Volkswagen T-Cross 1.4 TSI Highline (Aut) (Flex)",
+      "badge": "Oferta Mobiauto",
+      "year": 2024,
+      "km": 87944,
+      "color": "Não informada",
+      "fuel": "Flex (Etanol/Gasolina)",
+      "transmission": "Automático",
+      "price": 125000,
+      "fipePrice": null,
+      "priceVsFipe": "FIPE indisponível",
+      "image": "https://image1.mobiauto.com.br/images/api/images/v1.0/745027398/transform/fl_progressive,f_webp,q_70,w_640",
+      "listingUrl": "https://www.mobiauto.com.br/comprar/carros/sp-matao/volkswagen/t-cross/2024/1-4-tsi-highline-aut-flex/detalhes/33666144",
+      "dealer": {
+        "name": "Realiza Multimarcas",
+        "city": "Matão",
+        "state": "SP",
+        "neighborhood": "",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
+        "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
+        "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+        "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
+        "trunk": "373 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": [
+          "6 Airbags (5 estrelas Latin NCAP)",
+          "Câmbio Automático 6 marchas",
+          "VW Play",
+          "Controle de Estabilidade"
+        ]
+      },
+      "financing": {
+        "downPayment": 37500,
+        "financedAmount": 87500,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 3151
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Anúncio verificado",
+        "Mobiauto"
+      ],
+      "portal": "Mobiauto",
+      "verifiedAt": "2026-12-16",
+      "priceTier": null
+    },
+    {
+      "id": "cnm-9317185",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
+      "title": "Volkswagen T-Cross 1.0 TSI Comfortline 200",
+      "badge": "Abaixo da FIPE",
+      "year": 2023,
+      "km": 72000,
+      "color": "Vermelha",
+      "fuel": "Flex (Etanol/Gasolina)",
+      "transmission": "Automático",
+      "price": 95890,
+      "fipePrice": 104103,
+      "priceVsFipe": "-R$ 8.213 vs FIPE",
+      "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/901583/9317185/volkswagen-t-cross-em-sao-paulo-sp-6190ef2b.jpg",
+      "listingUrl": "https://www.chavesnamao.com.br/carro/sp-sao-paulo/volkswagen-t-cross-1.0-tsi-comfortline-200-4p-2023-automatico-vermelha-RS95890/id-9317185/",
+      "dealer": {
+        "name": "Prosport Automoveis",
+        "city": "São Paulo",
+        "state": "SP",
+        "neighborhood": "",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
+        "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
+        "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+        "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
+        "trunk": "373 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": [
+          "6 Airbags (5 estrelas Latin NCAP)",
+          "Câmbio Automático 6 marchas",
+          "VW Play",
+          "Controle de Estabilidade"
+        ]
+      },
+      "financing": {
+        "downPayment": 28767,
+        "financedAmount": 67123,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 2417
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Anúncio verificado",
+        "Chaves na Mão",
+        "Até R$ 120k",
+        "Abaixo da FIPE"
+      ],
+      "portal": "Chaves na Mão",
+      "verifiedAt": "2026-12-16",
+      "priceTier": null
+    },
+    {
+      "id": "cnm-9200062",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
+      "title": "Volkswagen T-Cross 1.0 TSI 200 12V",
+      "badge": "Abaixo da FIPE",
+      "year": 2023,
+      "km": 73915,
+      "color": "Prata",
+      "fuel": "Flex (Etanol/Gasolina)",
+      "transmission": "Automático",
+      "price": 96900,
+      "fipePrice": 96906,
+      "priceVsFipe": "-R$ 6 vs FIPE",
+      "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/1252454/9200062/volkswagen-t-cross-em-americana-sp-4bd912ed.jpg",
+      "listingUrl": "https://www.chavesnamao.com.br/carro/sp-americana/volkswagen-t-cross-1.0-tsi-200-12v-4p-2023-automatico-prata-RS96900/id-9200062/",
+      "dealer": {
+        "name": "Feola Motors",
+        "city": "Americana",
+        "state": "SP",
+        "neighborhood": "",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
+        "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
+        "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+        "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
+        "trunk": "373 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": [
+          "6 Airbags (5 estrelas Latin NCAP)",
+          "Câmbio Automático 6 marchas",
+          "VW Play",
+          "Controle de Estabilidade"
+        ]
+      },
+      "financing": {
+        "downPayment": 29070,
+        "financedAmount": 67830,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 2442
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Anúncio verificado",
+        "Chaves na Mão",
+        "Até R$ 120k",
+        "Abaixo da FIPE"
+      ],
+      "portal": "Chaves na Mão",
+      "verifiedAt": "2026-12-16",
+      "priceTier": null
+    },
+    {
+      "id": "cnm-8797605",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
+      "title": "Volkswagen T-Cross 1.0 TSI Comfortline 200",
+      "badge": "Abaixo da FIPE",
+      "year": 2022,
+      "km": 58000,
+      "color": "Outra",
+      "fuel": "Flex (Etanol/Gasolina)",
+      "transmission": "Automático",
+      "price": 96990,
+      "fipePrice": 98415,
+      "priceVsFipe": "-R$ 1.425 vs FIPE",
+      "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/587749/8797605/volkswagen-t-cross-em-sao-paulo-sp-7db08c83.jpg",
+      "listingUrl": "https://www.chavesnamao.com.br/carro/sp-sao-paulo/volkswagen-t-cross-1.0-tsi-comfortline-200-4p-2022-automatico-outra-RS96990/id-8797605/",
+      "dealer": {
+        "name": "X5 Automóveis",
+        "city": "São Paulo",
+        "state": "SP",
+        "neighborhood": "",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
+        "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
+        "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+        "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
+        "trunk": "373 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": [
+          "6 Airbags (5 estrelas Latin NCAP)",
+          "Câmbio Automático 6 marchas",
+          "VW Play",
+          "Controle de Estabilidade"
+        ]
+      },
+      "financing": {
+        "downPayment": 29097,
+        "financedAmount": 67893,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 2445
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Anúncio verificado",
+        "Chaves na Mão",
+        "Até R$ 120k",
+        "Abaixo da FIPE"
+      ],
+      "portal": "Chaves na Mão",
+      "verifiedAt": "2026-12-16",
+      "priceTier": null
+    },
+    {
+      "id": "cnm-9052192",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
+      "title": "Volkswagen T-Cross 1.0 TSI 200 12V",
+      "badge": "Abaixo da FIPE",
+      "year": 2024,
+      "km": 65000,
+      "color": "Cinza",
+      "fuel": "Flex (Etanol/Gasolina)",
+      "transmission": "Automático",
+      "price": 97500,
+      "fipePrice": 102558,
+      "priceVsFipe": "-R$ 5.058 vs FIPE",
+      "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/301088/9052192/volkswagen-t-cross-em-sao-paulo-sp-a542476a.jpg",
+      "listingUrl": "https://www.chavesnamao.com.br/carro/sp-sao-paulo/volkswagen-t-cross-1.0-tsi-200-12v-4p-2024-automatico-cinza-RS97500/id-9052192/",
+      "dealer": {
+        "name": "Lf Veiculos",
+        "city": "São Paulo",
+        "state": "SP",
+        "neighborhood": "",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
+        "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
+        "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+        "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
+        "trunk": "373 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": [
+          "6 Airbags (5 estrelas Latin NCAP)",
+          "Câmbio Automático 6 marchas",
+          "VW Play",
+          "Controle de Estabilidade"
+        ]
+      },
+      "financing": {
+        "downPayment": 29250,
+        "financedAmount": 68250,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 2457
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Anúncio verificado",
+        "Chaves na Mão",
+        "Até R$ 120k",
+        "Abaixo da FIPE"
+      ],
+      "portal": "Chaves na Mão",
+      "verifiedAt": "2026-12-16",
+      "priceTier": null
+    },
+    {
+      "id": "cnm-9206885",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
+      "title": "Volkswagen T-Cross 1.0 TSI Comfortline 200",
+      "badge": "Acima da FIPE",
+      "year": 2021,
+      "km": 83000,
+      "color": "Preta",
+      "fuel": "Flex (Etanol/Gasolina)",
+      "transmission": "Automático",
+      "price": 97900,
+      "fipePrice": 95129,
+      "priceVsFipe": "+R$ 2.771 vs FIPE",
+      "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/1395613/9206885/volkswagen-t-cross-em-bauru-sp-104df021c3b1-00.jpg",
+      "listingUrl": "https://www.chavesnamao.com.br/carro/sp-bauru/volkswagen-t-cross-1.0-tsi-comfortline-200-4p-2021-automatico-preta-RS97900/id-9206885/",
+      "dealer": {
+        "name": "Maggiore Motors",
+        "city": "Bauru",
+        "state": "SP",
+        "neighborhood": "",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
+        "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
+        "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+        "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
+        "trunk": "373 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": [
+          "6 Airbags (5 estrelas Latin NCAP)",
+          "Câmbio Automático 6 marchas",
+          "VW Play",
+          "Controle de Estabilidade"
+        ]
+      },
+      "financing": {
+        "downPayment": 29370,
+        "financedAmount": 68530,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 2467
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Anúncio verificado",
+        "Chaves na Mão",
+        "Até R$ 120k"
+      ],
+      "portal": "Chaves na Mão",
+      "verifiedAt": "2026-12-16",
+      "priceTier": null
+    },
+    {
+      "id": "cnm-9319983",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
+      "title": "Volkswagen T-Cross 1.4 TSI Highline 250 16V",
+      "badge": "Abaixo da FIPE",
+      "year": 2020,
+      "km": 75781,
+      "color": "Prata",
+      "fuel": "Flex (Etanol/Gasolina)",
+      "transmission": "Automático",
+      "price": 98900,
+      "fipePrice": 100422,
+      "priceVsFipe": "-R$ 1.522 vs FIPE",
+      "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/301504/9319983/volkswagen-t-cross-em-sao-bernardo-do-campo-sp-30110d7b.jpg",
+      "listingUrl": "https://www.chavesnamao.com.br/carro/sp-sao-bernardo-do-campo/volkswagen-t-cross-1.4-tsi-highline-250-16v-4p-2020-automatico-prata-RS98900/id-9319983/",
+      "dealer": {
+        "name": "Autonew Multimarcas",
+        "city": "São Bernardo do Campo",
+        "state": "SP",
+        "neighborhood": "",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
+        "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
+        "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+        "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
+        "trunk": "373 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": [
+          "6 Airbags (5 estrelas Latin NCAP)",
+          "Câmbio Automático 6 marchas",
+          "VW Play",
+          "Controle de Estabilidade"
+        ]
+      },
+      "financing": {
+        "downPayment": 29670,
+        "financedAmount": 69230,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 2493
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Anúncio verificado",
+        "Chaves na Mão",
+        "Até R$ 120k",
+        "Abaixo da FIPE"
+      ],
+      "portal": "Chaves na Mão",
+      "verifiedAt": "2026-12-16",
+      "priceTier": null
+    },
+    {
+      "id": "cnm-9257349",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
+      "title": "Volkswagen T-Cross 1.0 TSI Comfortline 200",
+      "badge": "Abaixo da FIPE",
+      "year": 2024,
+      "km": 15000,
+      "color": "Chumbo",
+      "fuel": "Flex (Etanol/Gasolina)",
+      "transmission": "Automático",
+      "price": 98900,
+      "fipePrice": 112678,
+      "priceVsFipe": "-R$ 13.778 vs FIPE",
+      "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/1483315/9257349/volkswagen-t-cross-em-jau-sp-105230352a4e-00.jpg",
+      "listingUrl": "https://www.chavesnamao.com.br/carro/sp-jau/volkswagen-t-cross-1.0-tsi-comfortline-200-4p-2024-automatico-chumbo-RS98900/id-9257349/",
+      "dealer": {
+        "name": "Gabriel Santoro Batista",
+        "city": "Jaú",
+        "state": "SP",
+        "neighborhood": "",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
+        "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
+        "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+        "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
+        "trunk": "373 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": [
+          "6 Airbags (5 estrelas Latin NCAP)",
+          "Câmbio Automático 6 marchas",
+          "VW Play",
+          "Controle de Estabilidade"
+        ]
+      },
+      "financing": {
+        "downPayment": 29670,
+        "financedAmount": 69230,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 2493
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Anúncio verificado",
+        "Chaves na Mão",
+        "Até R$ 120k",
+        "Abaixo da FIPE"
+      ],
+      "portal": "Chaves na Mão",
+      "verifiedAt": "2026-12-16",
+      "priceTier": null
+    },
+    {
+      "id": "cnm-8881364",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
+      "title": "Volkswagen T-Cross 1.0 TSI Sense 200",
+      "badge": "Acima da FIPE",
+      "year": 2024,
+      "km": 59713,
+      "color": "Outra",
+      "fuel": "Flex (Etanol/Gasolina)",
+      "transmission": "Automático",
+      "price": 99900,
+      "fipePrice": 96530,
+      "priceVsFipe": "+R$ 3.370 vs FIPE",
+      "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/1091388/8881364/volkswagen-t-cross-em-araras-sp-f20a16e9.jpg",
+      "listingUrl": "https://www.chavesnamao.com.br/carro/sp-araras/volkswagen-t-cross-1.0-tsi-sense-200-4p-2024-automatico-outra-RS99900/id-8881364/",
+      "dealer": {
+        "name": "Impacto Veículos",
+        "city": "Araras",
+        "state": "SP",
+        "neighborhood": "",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
+        "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
+        "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+        "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
+        "trunk": "373 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": [
+          "6 Airbags (5 estrelas Latin NCAP)",
+          "Câmbio Automático 6 marchas",
+          "VW Play",
+          "Controle de Estabilidade"
+        ]
+      },
+      "financing": {
+        "downPayment": 29970,
+        "financedAmount": 69930,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 2518
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Anúncio verificado",
+        "Chaves na Mão",
+        "Até R$ 120k"
+      ],
+      "portal": "Chaves na Mão",
+      "verifiedAt": "2026-12-16",
+      "priceTier": null
+    },
+    {
+      "id": "cnm-9234381",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
+      "title": "Volkswagen T-Cross 1.0 TSI Rock In Rio 200",
+      "badge": "Oferta Verificada",
+      "year": 2024,
+      "km": 55000,
+      "color": "Prata",
+      "fuel": "Flex (Etanol/Gasolina)",
+      "transmission": "Automático",
+      "price": 99900,
+      "fipePrice": null,
+      "priceVsFipe": "FIPE indisponível",
+      "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/88556/9234381/volkswagen-t-cross-em-jundiai-sp-9e211589.jpg",
+      "listingUrl": "https://www.chavesnamao.com.br/carro/sp-jundiai/volkswagen-t-cross-1.0-tsi-rock-in-rio-200-4p-2024-automatico-prata-RS99900/id-9234381/",
+      "dealer": {
+        "name": "Dblack Motors",
+        "city": "Jundiaí",
+        "state": "SP",
+        "neighborhood": "",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
+        "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
+        "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+        "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
+        "trunk": "373 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": [
+          "6 Airbags (5 estrelas Latin NCAP)",
+          "Câmbio Automático 6 marchas",
+          "VW Play",
+          "Controle de Estabilidade"
+        ]
+      },
+      "financing": {
+        "downPayment": 29970,
+        "financedAmount": 69930,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 2518
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Anúncio verificado",
+        "Chaves na Mão",
+        "Até R$ 120k"
+      ],
+      "portal": "Chaves na Mão",
+      "verifiedAt": "2026-12-16",
+      "priceTier": null
+    },
+    {
+      "id": "cnm-8468874",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
+      "title": "Volkswagen T-Cross 1.0 TSI 200 12V",
+      "badge": "Acima da FIPE",
+      "year": 2023,
+      "km": 58724,
+      "color": "Cinza",
+      "fuel": "Flex (Etanol/Gasolina)",
+      "transmission": "Manual",
+      "price": 99900,
+      "fipePrice": 96906,
+      "priceVsFipe": "+R$ 2.994 vs FIPE",
+      "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/239932/8468874/volkswagen-t-cross-em-sao-jose-do-rio-preto-sp-102104925390.jpg",
+      "listingUrl": "https://www.chavesnamao.com.br/carro/sp-sao-jose-do-rio-preto/volkswagen-t-cross-1.0-tsi-200-12v-4p-2023-mecanico-cinza-RS99900/id-8468874/",
+      "dealer": {
+        "name": "Atual Multimarcas",
+        "city": "São José do Rio Preto",
+        "state": "SP",
+        "neighborhood": "",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
+        "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
+        "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+        "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
+        "trunk": "373 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": [
+          "6 Airbags (5 estrelas Latin NCAP)",
+          "Câmbio Automático 6 marchas",
+          "VW Play",
+          "Controle de Estabilidade"
+        ]
+      },
+      "financing": {
+        "downPayment": 29970,
+        "financedAmount": 69930,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 2518
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Anúncio verificado",
+        "Chaves na Mão",
+        "Até R$ 120k"
+      ],
+      "portal": "Chaves na Mão",
+      "verifiedAt": "2026-12-16",
+      "priceTier": null
+    },
+    {
+      "id": "cnm-9309550",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
+      "title": "Volkswagen T-Cross 1.4 TSI Highline 250 16V",
+      "badge": "Acima da FIPE",
+      "year": 2020,
+      "km": 83000,
+      "color": "Branca",
+      "fuel": "Flex (Etanol/Gasolina)",
+      "transmission": "Automático",
+      "price": 103900,
+      "fipePrice": 100422,
+      "priceVsFipe": "+R$ 3.478 vs FIPE",
+      "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/1175288/9309550/volkswagen-t-cross-em-salto-sp-10567157bcfb-00.jpg",
+      "listingUrl": "https://www.chavesnamao.com.br/carro/sp-salto/volkswagen-t-cross-1.4-tsi-highline-250-16v-4p-2020-automatico-branca-RS103900/id-9309550/",
+      "dealer": {
+        "name": "Merlin Veículos",
+        "city": "Salto",
+        "state": "SP",
+        "neighborhood": "",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
+        "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
+        "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+        "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
+        "trunk": "373 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": [
+          "6 Airbags (5 estrelas Latin NCAP)",
+          "Câmbio Automático 6 marchas",
+          "VW Play",
+          "Controle de Estabilidade"
+        ]
+      },
+      "financing": {
+        "downPayment": 31170,
+        "financedAmount": 72730,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 2619
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Anúncio verificado",
+        "Chaves na Mão",
+        "Até R$ 120k"
+      ],
+      "portal": "Chaves na Mão",
+      "verifiedAt": "2026-12-16",
+      "priceTier": null
+    },
+    {
+      "id": "cnm-9306218",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
+      "title": "Volkswagen T-Cross 1.0 TSI 200 12V",
+      "badge": "Acima da FIPE",
+      "year": 2024,
+      "km": 57241,
+      "color": "Branca",
+      "fuel": "Flex (Etanol/Gasolina)",
+      "transmission": "Automático",
+      "price": 104800,
+      "fipePrice": 102558,
+      "priceVsFipe": "+R$ 2.242 vs FIPE",
+      "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/985746/9306218/volkswagen-t-cross-em-botucatu-sp-105635fce187-00.jpg",
+      "listingUrl": "https://www.chavesnamao.com.br/carro/sp-botucatu/volkswagen-t-cross-1.0-tsi-200-12v-4p-2024-automatico-branca-RS104800/id-9306218/",
+      "dealer": {
+        "name": "Rei Motors",
+        "city": "Botucatu",
+        "state": "SP",
+        "neighborhood": "",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
+        "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
+        "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+        "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
+        "trunk": "373 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": [
+          "6 Airbags (5 estrelas Latin NCAP)",
+          "Câmbio Automático 6 marchas",
+          "VW Play",
+          "Controle de Estabilidade"
+        ]
+      },
+      "financing": {
+        "downPayment": 31440,
+        "financedAmount": 73360,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 2641
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Anúncio verificado",
+        "Chaves na Mão",
+        "Até R$ 120k"
+      ],
+      "portal": "Chaves na Mão",
+      "verifiedAt": "2026-12-16",
+      "priceTier": null
+    },
+    {
+      "id": "cnm-7945091",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
+      "title": "Volkswagen T-Cross 1.0 TSI 200 12V",
+      "badge": "Acima da FIPE",
+      "year": 2023,
+      "km": 55250,
+      "color": "Outra",
+      "fuel": "Flex (Etanol/Gasolina)",
+      "transmission": "Automático",
+      "price": 105000,
+      "fipePrice": 96906,
+      "priceVsFipe": "+R$ 8.094 vs FIPE",
+      "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/45514/7945091/volkswagen-t-cross-em-ribeirao-preto-sp-acb40f6a.jpg",
+      "listingUrl": "https://www.chavesnamao.com.br/carro/sp-ribeirao-preto/volkswagen-t-cross-1.0-tsi-200-12v-4p-2023-automatico-outra-RS105000/id-7945091/",
+      "dealer": {
+        "name": "Ofir Automoveis",
+        "city": "Ribeirão Preto",
+        "state": "SP",
+        "neighborhood": "",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
+        "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
+        "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+        "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
+        "trunk": "373 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": [
+          "6 Airbags (5 estrelas Latin NCAP)",
+          "Câmbio Automático 6 marchas",
+          "VW Play",
+          "Controle de Estabilidade"
+        ]
+      },
+      "financing": {
+        "downPayment": 31500,
+        "financedAmount": 73500,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 2646
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Anúncio verificado",
+        "Chaves na Mão",
+        "Até R$ 120k"
+      ],
+      "portal": "Chaves na Mão",
+      "verifiedAt": "2026-12-16",
+      "priceTier": null
+    },
+    {
+      "id": "cnm-8973760",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
+      "title": "Volkswagen T-Cross 1.0 TSI 200 12V",
+      "badge": "Abaixo da FIPE",
+      "year": 2026,
+      "km": 29192,
+      "color": "Outra",
+      "fuel": "Flex (Etanol/Gasolina)",
+      "transmission": "Automático",
+      "price": 106990,
+      "fipePrice": 119729,
+      "priceVsFipe": "-R$ 12.739 vs FIPE",
+      "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/599574/8973760/volkswagen-t-cross-em-mogi-das-cruzes-sp-f8c53a65.jpg",
+      "listingUrl": "https://www.chavesnamao.com.br/carro/sp-mogi-das-cruzes/volkswagen-t-cross-1.0-tsi-200-12v-4p-2026-automatico-outra-RS106990/id-8973760/",
+      "dealer": {
+        "name": "Unidas Seminovos Mogi das Cruzes",
+        "city": "Mogi das Cruzes",
+        "state": "SP",
+        "neighborhood": "",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
+        "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
+        "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+        "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
+        "trunk": "373 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": [
+          "6 Airbags (5 estrelas Latin NCAP)",
+          "Câmbio Automático 6 marchas",
+          "VW Play",
+          "Controle de Estabilidade"
+        ]
+      },
+      "financing": {
+        "downPayment": 32097,
+        "financedAmount": 74893,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 2697
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Anúncio verificado",
+        "Chaves na Mão",
+        "Até R$ 120k",
+        "Abaixo da FIPE"
+      ],
+      "portal": "Chaves na Mão",
+      "verifiedAt": "2026-12-16",
+      "priceTier": null
+    },
+    {
+      "id": "cnm-9334602",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
+      "title": "Volkswagen T-Cross 1.4 TSI Highline 250 16V",
+      "badge": "Acima da FIPE",
+      "year": 2020,
+      "km": 44000,
+      "color": "Prata",
+      "fuel": "Flex (Etanol/Gasolina)",
+      "transmission": "Automático",
+      "price": 108900,
+      "fipePrice": 100422,
+      "priceVsFipe": "+R$ 8.478 vs FIPE",
+      "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/811133/9334602/volkswagen-t-cross-em-sao-jose-do-rio-preto-sp-7acfd482.jpg",
+      "listingUrl": "https://www.chavesnamao.com.br/carro/sp-sao-jose-do-rio-preto/volkswagen-t-cross-1.4-tsi-highline-250-16v-4p-2020-automatico-prata-RS108900/id-9334602/",
+      "dealer": {
+        "name": "Originale Multimarcas",
+        "city": "São José do Rio Preto",
+        "state": "SP",
+        "neighborhood": "",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
+        "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
+        "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+        "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
+        "trunk": "373 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": [
+          "6 Airbags (5 estrelas Latin NCAP)",
+          "Câmbio Automático 6 marchas",
+          "VW Play",
+          "Controle de Estabilidade"
+        ]
+      },
+      "financing": {
+        "downPayment": 32670,
+        "financedAmount": 76230,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 2745
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Anúncio verificado",
+        "Chaves na Mão",
+        "Até R$ 120k"
+      ],
+      "portal": "Chaves na Mão",
+      "verifiedAt": "2026-12-16",
+      "priceTier": null
+    },
+    {
+      "id": "cnm-9182690",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
+      "title": "Volkswagen T-Cross 1.0 TSI 200 12V",
+      "badge": "Abaixo da FIPE",
+      "year": 2025,
+      "km": 33447,
+      "color": "Outra",
+      "fuel": "Flex (Etanol/Gasolina)",
+      "transmission": "Automático",
+      "price": 111760,
+      "fipePrice": 113468,
+      "priceVsFipe": "-R$ 1.708 vs FIPE",
+      "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/377919/9182690/volkswagen-t-cross-em-bauru-sp-c54a3a7e.jpg",
+      "listingUrl": "https://www.chavesnamao.com.br/carro/sp-bauru/volkswagen-t-cross-1.0-tsi-200-12v-4p-2025-automatico-outra-RS111760/id-9182690/",
+      "dealer": {
+        "name": "Unidas Seminovos Bauru",
+        "city": "Bauru",
+        "state": "SP",
+        "neighborhood": "",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
+        "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
+        "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+        "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
+        "trunk": "373 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": [
+          "6 Airbags (5 estrelas Latin NCAP)",
+          "Câmbio Automático 6 marchas",
+          "VW Play",
+          "Controle de Estabilidade"
+        ]
+      },
+      "financing": {
+        "downPayment": 33528,
+        "financedAmount": 78232,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 2817
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Anúncio verificado",
+        "Chaves na Mão",
+        "Até R$ 120k",
+        "Abaixo da FIPE"
+      ],
+      "portal": "Chaves na Mão",
+      "verifiedAt": "2026-12-16",
+      "priceTier": null
+    },
+    {
+      "id": "cnm-9176793",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
+      "title": "Volkswagen T-Cross 1.0 TSI Comfortline 200",
+      "badge": "Acima da FIPE",
+      "year": 2024,
+      "km": 15900,
+      "color": "Azul",
+      "fuel": "Flex (Etanol/Gasolina)",
+      "transmission": "Automático",
+      "price": 112900,
+      "fipePrice": 112678,
+      "priceVsFipe": "+R$ 222 vs FIPE",
+      "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/581224/9176793/volkswagen-t-cross-em-sao-paulo-sp-75514808.jpg",
+      "listingUrl": "https://www.chavesnamao.com.br/carro/sp-sao-paulo/volkswagen-t-cross-1.0-tsi-comfortline-200-4p-2024-automatico-azul-RS112900/id-9176793/",
+      "dealer": {
+        "name": "Lufe Car",
+        "city": "São Paulo",
+        "state": "SP",
+        "neighborhood": "",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
+        "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
+        "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+        "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
+        "trunk": "373 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": [
+          "6 Airbags (5 estrelas Latin NCAP)",
+          "Câmbio Automático 6 marchas",
+          "VW Play",
+          "Controle de Estabilidade"
+        ]
+      },
+      "financing": {
+        "downPayment": 33870,
+        "financedAmount": 79030,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 2846
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Anúncio verificado",
+        "Chaves na Mão",
+        "Até R$ 120k"
+      ],
+      "portal": "Chaves na Mão",
+      "verifiedAt": "2026-12-16",
+      "priceTier": null
+    },
+    {
+      "id": "cnm-9298578",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
+      "title": "Volkswagen T-Cross 1.0 TSI Comfortline 200",
+      "badge": "Acima da FIPE",
+      "year": 2024,
+      "km": 62000,
+      "color": "Cinza",
+      "fuel": "Flex (Etanol/Gasolina)",
+      "transmission": "Automático",
+      "price": 112900,
+      "fipePrice": 112678,
+      "priceVsFipe": "+R$ 222 vs FIPE",
+      "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/99347/9298578/volkswagen-t-cross-em-ribeirao-preto-sp-4b53815b.jpg",
+      "listingUrl": "https://www.chavesnamao.com.br/carro/sp-ribeirao-preto/volkswagen-t-cross-1.0-tsi-comfortline-200-4p-2024-automatico-cinza-RS112900/id-9298578/",
+      "dealer": {
+        "name": "Renove Motors",
+        "city": "Ribeirão Preto",
+        "state": "SP",
+        "neighborhood": "",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
+        "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
+        "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+        "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
+        "trunk": "373 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": [
+          "6 Airbags (5 estrelas Latin NCAP)",
+          "Câmbio Automático 6 marchas",
+          "VW Play",
+          "Controle de Estabilidade"
+        ]
+      },
+      "financing": {
+        "downPayment": 33870,
+        "financedAmount": 79030,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 2846
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Anúncio verificado",
+        "Chaves na Mão",
+        "Até R$ 120k"
+      ],
+      "portal": "Chaves na Mão",
+      "verifiedAt": "2026-12-16",
+      "priceTier": null
+    },
+    {
+      "id": "cnm-9249589",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
+      "title": "Volkswagen T-Cross 1.0 TSI 200 12V",
+      "badge": "Acima da FIPE",
+      "year": 2025,
+      "km": 17579,
+      "color": "Outra",
+      "fuel": "Flex (Etanol/Gasolina)",
+      "transmission": "Automático",
+      "price": 117900,
+      "fipePrice": 113468,
+      "priceVsFipe": "+R$ 4.432 vs FIPE",
+      "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/1021258/9249589/volkswagen-t-cross-em-bariri-sp-162c63f5.jpg",
+      "listingUrl": "https://www.chavesnamao.com.br/carro/sp-bariri/volkswagen-t-cross-1.0-tsi-200-12v-4p-2025-automatico-outra-RS117900/id-9249589/",
+      "dealer": {
+        "name": "Sla Motors",
+        "city": "Bariri",
+        "state": "SP",
+        "neighborhood": "",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
+        "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
+        "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+        "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
+        "trunk": "373 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": [
+          "6 Airbags (5 estrelas Latin NCAP)",
+          "Câmbio Automático 6 marchas",
+          "VW Play",
+          "Controle de Estabilidade"
+        ]
+      },
+      "financing": {
+        "downPayment": 35370,
+        "financedAmount": 82530,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 2972
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Anúncio verificado",
+        "Chaves na Mão",
+        "Até R$ 120k"
+      ],
+      "portal": "Chaves na Mão",
+      "verifiedAt": "2026-12-16",
+      "priceTier": null
+    },
+    {
+      "id": "cnm-9206812",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
+      "title": "Volkswagen T-Cross 1.0 TSI Comfortline 200",
+      "badge": "Abaixo da FIPE",
+      "year": 2026,
+      "km": 39947,
+      "color": "Prata",
+      "fuel": "Flex (Etanol/Gasolina)",
+      "transmission": "Automático",
+      "price": 119990,
+      "fipePrice": 132129,
+      "priceVsFipe": "-R$ 12.139 vs FIPE",
+      "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/90917/9206812/volkswagen-t-cross-em-botucatu-sp-8ba05465.jpg",
+      "listingUrl": "https://www.chavesnamao.com.br/carro/sp-botucatu/volkswagen-t-cross-1.0-tsi-comfortline-200-4p-2026-automatico-prata-RS119990/id-9206812/",
+      "dealer": {
+        "name": "Sakamoto Multi Car",
+        "city": "Botucatu",
+        "state": "SP",
+        "neighborhood": "",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
+        "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
+        "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+        "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
+        "trunk": "373 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": [
+          "6 Airbags (5 estrelas Latin NCAP)",
+          "Câmbio Automático 6 marchas",
+          "VW Play",
+          "Controle de Estabilidade"
+        ]
+      },
+      "financing": {
+        "downPayment": 35997,
+        "financedAmount": 83993,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 3024
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Anúncio verificado",
+        "Chaves na Mão",
+        "Até R$ 120k",
+        "Abaixo da FIPE"
+      ],
+      "portal": "Chaves na Mão",
+      "verifiedAt": "2026-12-16",
+      "priceTier": null
+    },
+    {
+      "id": "cnm-9278545",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
+      "title": "Volkswagen T-Cross 1.0 TSI Comfortline 200",
+      "badge": "Abaixo da FIPE",
+      "year": 2026,
+      "km": 10000,
+      "color": "Branca",
+      "fuel": "Flex (Etanol/Gasolina)",
+      "transmission": "Automático",
+      "price": 120899,
+      "fipePrice": 132129,
+      "priceVsFipe": "-R$ 11.230 vs FIPE",
+      "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/951314/9278545/volkswagen-t-cross-em-sao-paulo-sp-b42b5f1a.jpg",
+      "listingUrl": "https://www.chavesnamao.com.br/carro/sp-sao-paulo/volkswagen-t-cross-1.0-tsi-comfortline-200-4p-2026-automatico-branca-RS120899/id-9278545/",
+      "dealer": {
+        "name": "Rr Estetica Automotiva",
+        "city": "São Paulo",
+        "state": "SP",
+        "neighborhood": "",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
+        "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
+        "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+        "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
+        "trunk": "373 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": [
+          "6 Airbags (5 estrelas Latin NCAP)",
+          "Câmbio Automático 6 marchas",
+          "VW Play",
+          "Controle de Estabilidade"
+        ]
+      },
+      "financing": {
+        "downPayment": 36270,
+        "financedAmount": 84629,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 3047
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Anúncio verificado",
+        "Chaves na Mão",
+        "Abaixo da FIPE"
+      ],
+      "portal": "Chaves na Mão",
+      "verifiedAt": "2026-12-16",
+      "priceTier": null
+    },
+    {
+      "id": "cnm-9321655",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
+      "title": "Volkswagen T-Cross 1.0 TSI 200 12V",
+      "badge": "Acima da FIPE",
+      "year": 2026,
+      "km": 24000,
+      "color": "Preta",
+      "fuel": "Flex (Etanol/Gasolina)",
+      "transmission": "Automático",
+      "price": 123140,
+      "fipePrice": 119729,
+      "priceVsFipe": "+R$ 3.411 vs FIPE",
+      "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/377919/9321655/volkswagen-t-cross-em-bauru-sp-32625da0.jpg",
+      "listingUrl": "https://www.chavesnamao.com.br/carro/sp-bauru/volkswagen-t-cross-1.0-tsi-200-12v-4p-2026-automatico-preta-RS123140/id-9321655/",
+      "dealer": {
+        "name": "Unidas Seminovos Bauru",
+        "city": "Bauru",
+        "state": "SP",
+        "neighborhood": "",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
+        "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
+        "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+        "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
+        "trunk": "373 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": [
+          "6 Airbags (5 estrelas Latin NCAP)",
+          "Câmbio Automático 6 marchas",
+          "VW Play",
+          "Controle de Estabilidade"
+        ]
+      },
+      "financing": {
+        "downPayment": 36942,
+        "financedAmount": 86198,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 3104
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Anúncio verificado",
+        "Chaves na Mão"
+      ],
+      "portal": "Chaves na Mão",
+      "verifiedAt": "2026-12-16",
+      "priceTier": null
+    },
+    {
+      "id": "cnm-9271817",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
+      "title": "Volkswagen T-Cross 1.0 TSI Comfortline 200",
+      "badge": "Acima da FIPE",
+      "year": 2025,
+      "km": 30890,
+      "color": "Cinza",
+      "fuel": "Flex (Etanol/Gasolina)",
+      "transmission": "Automático",
+      "price": 123740,
+      "fipePrice": 123560,
+      "priceVsFipe": "+R$ 180 vs FIPE",
+      "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/377919/9271817/volkswagen-t-cross-em-bauru-sp-a2d1c4a6.jpg",
+      "listingUrl": "https://www.chavesnamao.com.br/carro/sp-bauru/volkswagen-t-cross-1.0-tsi-comfortline-200-4p-2025-automatico-cinza-RS123740/id-9271817/",
+      "dealer": {
+        "name": "Unidas Seminovos Bauru",
+        "city": "Bauru",
+        "state": "SP",
+        "neighborhood": "",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
+        "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
+        "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+        "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
+        "trunk": "373 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": [
+          "6 Airbags (5 estrelas Latin NCAP)",
+          "Câmbio Automático 6 marchas",
+          "VW Play",
+          "Controle de Estabilidade"
+        ]
+      },
+      "financing": {
+        "downPayment": 37122,
+        "financedAmount": 86618,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 3119
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Anúncio verificado",
+        "Chaves na Mão"
+      ],
+      "portal": "Chaves na Mão",
+      "verifiedAt": "2026-12-16",
+      "priceTier": null
+    },
+    {
+      "id": "cnm-9182746",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
+      "title": "Volkswagen T-Cross 1.0 TSI 200 12V",
+      "badge": "Acima da FIPE",
+      "year": 2026,
+      "km": 18472,
+      "color": "Outra",
+      "fuel": "Flex (Etanol/Gasolina)",
+      "transmission": "Automático",
+      "price": 124860,
+      "fipePrice": 119729,
+      "priceVsFipe": "+R$ 5.131 vs FIPE",
+      "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/377919/9182746/volkswagen-t-cross-em-bauru-sp-533955a2.jpg",
+      "listingUrl": "https://www.chavesnamao.com.br/carro/sp-bauru/volkswagen-t-cross-1.0-tsi-200-12v-4p-2026-automatico-outra-RS124860/id-9182746/",
+      "dealer": {
+        "name": "Unidas Seminovos Bauru",
+        "city": "Bauru",
+        "state": "SP",
+        "neighborhood": "",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
+        "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
+        "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+        "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
+        "trunk": "373 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": [
+          "6 Airbags (5 estrelas Latin NCAP)",
+          "Câmbio Automático 6 marchas",
+          "VW Play",
+          "Controle de Estabilidade"
+        ]
+      },
+      "financing": {
+        "downPayment": 37458,
+        "financedAmount": 87402,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 3147
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Anúncio verificado",
+        "Chaves na Mão"
+      ],
+      "portal": "Chaves na Mão",
+      "verifiedAt": "2026-12-16",
+      "priceTier": null
+    },
+    {
+      "id": "cnm-9318889",
+      "isTarget": true,
+      "modelCategory": "Volkswagen T-Cross",
+      "title": "Volkswagen T-Cross 1.0 TSI 200 12V",
+      "badge": "Acima da FIPE",
+      "year": 2025,
+      "km": 29611,
+      "color": "Cinza",
+      "fuel": "Flex (Etanol/Gasolina)",
+      "transmission": "Automático",
+      "price": 125490,
+      "fipePrice": 113468,
+      "priceVsFipe": "+R$ 12.022 vs FIPE",
+      "image": "https://www.chavesnamao.com.br/imn/0640x0400/N/veiculos/87003/9318889/volkswagen-t-cross-em-campinas-sp-196c916e.jpg",
+      "listingUrl": "https://www.chavesnamao.com.br/carro/sp-campinas/volkswagen-t-cross-1.0-tsi-200-12v-4p-2025-automatico-cinza-RS125490/id-9318889/",
+      "dealer": {
+        "name": "LOCALIZA SEMINOVOS Guanabara Campinas",
+        "city": "Campinas",
+        "state": "SP",
+        "neighborhood": "",
+        "whatsapp": "",
+        "verified": true
+      },
+      "specs": {
+        "engine": "1.0 200 TSI / 1.4 250 TSI Flex",
+        "power": "128 cv (200 TSI) / 150 cv (250 TSI)",
+        "consumptionCity": "11,9 km/l (G) / 8,3 km/l (E)",
+        "consumptionRoad": "14,3 km/l (G) / 10,0 km/l (E)",
+        "trunk": "373 Litros",
+        "warranty": "Consultar garantia no anúncio",
+        "features": [
+          "6 Airbags (5 estrelas Latin NCAP)",
+          "Câmbio Automático 6 marchas",
+          "VW Play",
+          "Controle de Estabilidade"
+        ]
+      },
+      "financing": {
+        "downPayment": 37647,
+        "financedAmount": 87843,
+        "months": 48,
+        "interestRate": 2.5,
+        "monthlyInstallment": 3163
+      },
+      "cautelarStatus": "",
+      "tags": [
+        "Anúncio verificado",
+        "Chaves na Mão"
+      ],
+      "portal": "Chaves na Mão",
+      "verifiedAt": "2026-12-16",
+      "priceTier": null
     }
   ],
   "stats": {
     "lastCheckDate": "16/12/2026",
-    "totalVehicles": 489,
-    "targetModelsCount": 126,
+    "totalVehicles": 523,
+    "targetModelsCount": 178,
     "underBudgetCount": 71,
-    "under120kCount": 449,
+    "under120kCount": 474,
     "electricCount": 61,
     "averagePulsePrice": 93995.26,
     "status": "Radar contínuo ativo (Chaves na Mão + Mobiauto + Mercado Livre + Fiat Oficial)"

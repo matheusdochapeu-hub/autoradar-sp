@@ -621,6 +621,23 @@ DISCOVERY_TARGETS = [
         "per_run_cnm": 6,
         "per_run_mobi": 10,
     },
+    # 5º Modelo Alvo: VW T-Cross (qualquer versão, estritamente abaixo de 90.000 km)
+    {
+        "cnm_slug": "volkswagen-t-cross",
+        "mobi": ("volkswagen", "t-cross"),
+        "brand_kw": "volkswagen",
+        "model_kw": "t-cross",
+        "category": "Volkswagen T-Cross",
+        "specs_key": "t-cross",
+        "is_target": True,
+        "require_auto": False,
+        "min_price": 70000,
+        "max_price": 165000,
+        "min_year": 2020,
+        "max_km": 89999,
+        "per_run_cnm": 8,
+        "per_run_mobi": 18,
+    },
 
     # --- OUTROS MODELOS ATÉ R$ 120.000 EM SP (isSuggestion = True) ---
     {
@@ -651,21 +668,6 @@ DISCOVERY_TARGETS = [
         "min_price": 85000,
         "max_price": 120000,
         "min_year": 2023,
-        "per_run_cnm": 4,
-        "per_run_mobi": 10,
-    },
-    {
-        "cnm_slug": "volkswagen-t-cross",
-        "mobi": ("volkswagen", "t-cross"),
-        "brand_kw": "volkswagen",
-        "model_kw": "t-cross",
-        "category": "Volkswagen T-Cross Automático",
-        "specs_key": "t-cross",
-        "is_target": False,
-        "require_auto": True,
-        "min_price": 78000,
-        "max_price": 120000,
-        "min_year": 2021,
         "per_run_cnm": 4,
         "per_run_mobi": 10,
     },
@@ -1601,6 +1603,7 @@ def discover_cnm_for_target(target: dict, existing_urls: set, existing_keys: set
     min_price = target["min_price"]
     max_price = target["max_price"]
     min_year = target["min_year"]
+    max_km = target.get("max_km")
     limit = limit_override if limit_override is not None else target.get("per_run_cnm", 3)
     if limit <= 0:
         return []
@@ -1645,6 +1648,10 @@ def discover_cnm_for_target(target: dict, existing_urls: set, existing_keys: set
             year = clean_num(car.get("vehicleModelDate"))
             if year and year < min_year:
                 continue
+            if max_km is not None:
+                km_list = clean_num((car.get("mileageFromOdometer") or {}).get("value"))
+                if km_list is None or km_list > max_km:
+                    continue
             trans = car.get("vehicleTransmission") or ""
             if target.get("require_auto") and not is_listing_automatic(trans, name, target.get("force_auto", False)):
                 continue
@@ -1671,6 +1678,8 @@ def discover_cnm_for_target(target: dict, existing_urls: set, existing_keys: set
             continue
         price = det["price"]
         if not (min_price <= price <= max_price):
+            continue
+        if max_km is not None and (det.get("km") is None or det["km"] > max_km):
             continue
         fipe = det["fipe"]
         if fipe and not (0.70 <= (price / fipe) <= 1.35):
@@ -1765,6 +1774,7 @@ def discover_mobi_for_target(target: dict, existing_urls: set, existing_keys: se
     min_price = target["min_price"]
     max_price = target["max_price"]
     min_year = target["min_year"]
+    max_km = target.get("max_km")
     today = datetime.date.today().isoformat()
     specs_tpl = MODEL_SPECS.get(target["specs_key"], MODEL_SPECS["pulse"])
 
@@ -1846,6 +1856,8 @@ def discover_mobi_for_target(target: dict, existing_urls: set, existing_keys: se
             km = clean_num(km_val)
             if km is not None and km < 0:
                 km = None
+            if max_km is not None and (km is None or km > max_km):
+                continue
 
             m_id = re.search(r"/detalhes/(\d+)", listing_url)
             cid = f"mobi-{m_id.group(1)}" if m_id else f"mobi-{abs(hash(listing_url)) % 10**9}"
@@ -1950,10 +1962,11 @@ def recalc_stats(db: dict):
         "Volkswagen Tera Automático",
         "Fiat Pulse Automático",
         "Fiat Argo X",
+        "Volkswagen T-Cross (<90k km)",
     ]
     meta["lastUpdated"] = agora
     meta["generatedAt"] = agora
-    meta["catalogVersion"] = "v24"
+    meta["catalogVersion"] = "v25"
     meta["totalCars"] = len(cars)
     meta["dailyUpdateSchedule"] = "A cada 6 horas (00h, 06h, 12h, 18h BRT — GitHub Actions)"
 
@@ -1976,6 +1989,7 @@ def main():
     ap.add_argument("--full-audit", action="store_true", help="Audita toda a base (ignora janela rotativa)")
     ap.add_argument("--pages", type=int, default=2, help="Quantidade de páginas Mobiauto por modelo nesta rodada")
     ap.add_argument("--max-new-per-model", type=int, default=None, help="Override de novos anúncios por modelo")
+    ap.add_argument("--only-slug", default="", help="Executa descoberta apenas para o slug informado")
     args = ap.parse_args()
 
     now_utc = datetime.datetime.now(datetime.timezone.utc)
@@ -2035,12 +2049,25 @@ def main():
         for rid, reason in removed_log[:20]:
             log(f"  [DEL ] {rid}: {reason}")
 
-    # 2. Versões oficiais Fiat Argo X
+    # 2. Versões oficiais Fiat Argo X + regra global do alvo VW T-Cross (< 90.000 km)
     argo_x_official = build_official_argo_x_offers()
 
     cars_by_id = {}
+    tcross_pruned = 0
     for c in kept_cars + argo_x_official:
+        hay_tc = norm(f"{c.get('modelCategory', '')} {c.get('title', '')}")
+        if "t-cross" in hay_tc or "tcross" in hay_tc:
+            km_v = c.get("km")
+            if km_v is None or float(km_v) >= 90000:
+                tcross_pruned += 1
+                continue
+            c["isTarget"] = True
+            c.pop("isSuggestion", None)
+            c["priceTier"] = None
+            c["modelCategory"] = "Volkswagen T-Cross"
         cars_by_id[c["id"]] = c
+    if tcross_pruned:
+        log(f"Regra T-Cross (<90k km): {tcross_pruned} oferta(s) >= 90.000 km removida(s).")
     current_cars = list(cars_by_id.values())
 
     existing_urls = {c.get("listingUrl") for c in current_cars if c.get("listingUrl")}
@@ -2058,8 +2085,12 @@ def main():
     capacity_left = max(0, MAX_TOTAL_CARS - len(cars_by_id))
     newly_discovered = []
 
-    if capacity_left > 0:
-        log(f"Buscando novos anúncios em SP ({len(DISCOVERY_TARGETS)} frentes × Chaves na Mão + Mobiauto; espaço={capacity_left})...")
+    active_targets = DISCOVERY_TARGETS
+    if args.only_slug:
+        active_targets = [t for t in DISCOVERY_TARGETS if t.get("cnm_slug") == args.only_slug]
+
+    if capacity_left > 0 and active_targets:
+        log(f"Buscando novos anúncios em SP ({len(active_targets)} frentes × Chaves na Mão + Mobiauto; espaço={capacity_left})...")
 
         def run_both(tgt):
             out = []
@@ -2078,7 +2109,7 @@ def main():
             return out
 
         with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
-            for batch in ex.map(run_both, DISCOVERY_TARGETS):
+            for batch in ex.map(run_both, active_targets):
                 for c in batch:
                     if len(cars_by_id) >= MAX_TOTAL_CARS:
                         break

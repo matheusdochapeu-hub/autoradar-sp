@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   // =====================================================================
   const state = {
     currentTab: 'tab-targets',
-    filterModel: 'all', // all | pulse | byd | tera | argox
+    filterModel: 'all', // all | pulse | byd | tera | argox | tcross
     onlyFavorites: false,
     suggestionTier: 'all', // all | 80k | 100k | 120k | 140k | 160k
     suggestionModel: 'all', // all | nome da categoria de sugestão
@@ -152,6 +152,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (model === 'byd') return cat.includes('dolphin') || titulo.includes('dolphin') || cat.includes('byd');
     if (model === 'tera') return cat.includes('tera') || titulo.includes('tera');
     if (model === 'argox') return cat.includes('argo x') || titulo.includes('argo x') || titulo.includes('argox');
+    if (model === 'tcross') return cat.includes('t-cross') || cat.includes('tcross') || titulo.includes('t-cross') || titulo.includes('tcross');
     return true;
   }
 
@@ -494,7 +495,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       gridTargets,
       filteredTargets,
       'targets',
-      emptyState('Nossos 4 Modelos', [
+      emptyState('Nossos 5 Modelos', [
         { name: 'Radar Elétricos', count: filteredElectrics.length, tabId: 'tab-electrics' },
         { name: 'Outros Modelos até 120k', count: filteredSuggestions.length, tabId: 'tab-suggestions' }
       ])
@@ -505,7 +506,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       filteredElectrics,
       'electrics',
       emptyState('Radar Elétricos', [
-        { name: 'Nossos 4 Modelos', count: filteredTargets.length, tabId: 'tab-targets' },
+        { name: 'Nossos 5 Modelos', count: filteredTargets.length, tabId: 'tab-targets' },
         { name: 'Outros Modelos até 120k', count: filteredSuggestions.length, tabId: 'tab-suggestions' }
       ])
     );
@@ -515,7 +516,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       filteredSuggestions,
       'suggestions',
       emptyState('Outros Modelos até 120k', [
-        { name: 'Nossos 4 Modelos', count: filteredTargets.length, tabId: 'tab-targets' },
+        { name: 'Nossos 5 Modelos', count: filteredTargets.length, tabId: 'tab-targets' },
         { name: 'Radar Elétricos', count: filteredElectrics.length, tabId: 'tab-electrics' }
       ])
     );
@@ -559,7 +560,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       pulse: { el: $('insightPulse'), extra: 'Câmbio automático (CVT ou Turbo 200)' },
       byd: { el: $('insightByd'), extra: 'Zero combustível e isenção de rodízio em SP' },
       tera: { el: $('insightTera'), extra: 'Lançamento VW 2025/2026' },
-      argox: { el: $('insightArgoX'), extra: 'Lançamento Fiat (1.0 Firefly e Turbo 200 MHEV)' }
+      argox: { el: $('insightArgoX'), extra: 'Lançamento Fiat (1.0 Firefly e Turbo 200 MHEV)' },
+      tcross: { el: $('insightTCross'), extra: 'Qualquer versão abaixo de 90 mil km' }
     };
     stats.forEach((s) => {
       const node = alvo[s.key]?.el;
@@ -883,7 +885,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const buildOptions = (placeholder) => {
       let opts = `<option value="">${placeholder}</option>`;
       const grupos = [
-        { label: 'Nossos 4 Modelos', filtro: (c) => c.isTarget },
+        { label: 'Nossos 5 Modelos', filtro: (c) => c.isTarget },
         { label: 'Sugestões 100% Elétricas', filtro: (c) => !c.isTarget && norm(c.fuel).includes('eletrico') },
         { label: 'Outros Modelos até 120k', filtro: (c) => !c.isTarget && !norm(c.fuel).includes('eletrico') }
       ];
@@ -931,9 +933,11 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   function applyComparePreset(presetKey) {
+    const firstTCross = data.getTargetCars().find((c) => norm(c.modelCategory).includes('t-cross'))?.id;
     const presets = {
       alvos: ['pulse-01', 'byd-01', 'tera-01'],
       argox: ['fiat-argo-x-audace-mhev', 'pulse-01', 'tera-01'],
+      tcross: [firstTCross || 'cnm-8609079', 'pulse-01', 'tera-01'],
       eletricos: ['byd-01', 'sug-eletrico-01', 'sug-eletrico-02'],
       automaticos: ['pulse-01', 'sug-vw-polo-01', 'sug-suv-kicks-01'],
       economicos: ['pulse-01', 'byd-01', 'sug-eletrico-01']

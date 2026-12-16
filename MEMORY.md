@@ -7,6 +7,11 @@
 
 ## 2. Histórico de Versões Recentes
 
+### v25 (Dezembro/2026) — VW T-Cross (< 90 mil km) promovido a 5º Modelo Alvo (523 ofertas, 501 em SP)
+- **5º Modelo Alvo — Volkswagen T-Cross (qualquer versão, < 90.000 km):** Promovido para a aba **Nossos 5 Modelos** com regra estrita de quilometragem (`km < 90.000`) aplicada tanto no robô (`auto_radar_update.py`, aceitando qualquer versão: Sense, 200 TSI, Comfortline, Highline 250 TSI, Rock in Rio, manual ou automático) quanto no filtro de alvo do frontend (`js/data.js`).
+- **Expansão imediata de T-Cross em SP:** +35 novos anúncios reais (< 90 mil km) descobertos na Mobiauto + Chaves na Mão (totalizando **52 ofertas de VW T-Cross < 90k km** em SP, com remoção automática de 1 anúncio que estava em 90.000 km).
+- **UI atualizada:** Novo card de destaque roxo (`Volkswagen T-Cross (<90k km)`), chip de filtro `VW T-Cross (<90k km)`, preset no comparador (`T-Cross (<90k km) vs Pulse vs Tera`) e opção no formulário. Versão v25 no HTML, `APP_VER` e `CACHE_NAME`.
+
 ### v24 (Dezembro/2026) — Auto-atualização Contínua (6h), Multi-Portal (Mobiauto + CNM) e 489+ Ofertas Acumulativas
 - **Expansão Acumulativa Multi-Portal ("Mais é Melhor"):** `scripts/auto_radar_update.py` agora integra **Mobiauto** (paginação rotativa `?page=1..N` em 33 modelos) + **Chaves na Mão** (rotação de 13 polos regionais de SP com FIPE) + **Fiat Oficial** + **Mercado Livre**, sem o antigo teto baixo de 3–6 carros por modelo. A base saltou imediatamente de 140 para **489 ofertas verificadas** (**467 em SP**, **449 até R$ 120 mil**) e continua acumulando novas ofertas a cada execução até 1.800 anúncios ativos (removendo vendidos/404 automaticamente em auditoria rotativa).
 - **Novos modelos adicionados até 120k:** além dos 20 modelos da v23, entraram **Toyota Corolla**, **Jeep Compass**, **VW Virtus**, **Honda Fit**, **Renault Duster**, **Nissan Versa** e **Chevrolet Spin**.

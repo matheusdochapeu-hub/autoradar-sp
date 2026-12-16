@@ -4,9 +4,9 @@
  <meta charset="UTF-8">
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
  <meta name="theme-color" content="#0d1117">
- <meta name="description" content="Radar de preços de carros em São Paulo: Fiat Pulse, BYD Dolphin, VW Tera, Fiat Argo X e dezenas de modelos até R$ 120 mil, com preço vs FIPE, parcela estimada e link direto para o anúncio original.">
+ <meta name="description" content="Radar de preços de carros em São Paulo: Fiat Pulse, BYD Dolphin, VW Tera, Fiat Argo X, VW T-Cross (<90 mil km) e dezenas de modelos até R$ 120 mil, com preço vs FIPE, parcela estimada e link direto para o anúncio original.">
  <meta property="og:title" content="AutoRadar SP — Radar de preços de carros em São Paulo">
- <meta property="og:description" content="Fiat Pulse, BYD Dolphin, VW Tera, Fiat Argo X e modelos até R$ 120 mil: ofertas reais em SP atualizadas diariamente com preço vs FIPE e parcela estimada.">
+ <meta property="og:description" content="Fiat Pulse, BYD Dolphin, VW Tera, Fiat Argo X, VW T-Cross (<90k km) e modelos até R$ 120 mil: ofertas reais em SP atualizadas a cada 6 horas.">
  <meta property="og:type" content="website">
  <title>AutoRadar SP — Radar de preços de carros no Estado de São Paulo</title>
  
@@ -20,12 +20,12 @@
  <link rel="preconnect" href="https://fonts.googleapis.com">
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
- <link rel="stylesheet" href="css/style.css?v=24">
+ <link rel="stylesheet" href="css/style.css?v=25">
  <link rel="manifest" href="manifest.json">
  <script>
  // Limpeza automática imediata de caches legados
  (function() {
- const APP_VER = 'autoradar-sp-v24';
+ const APP_VER = 'autoradar-sp-v25';
  if (localStorage.getItem('autoradar_ver') !== APP_VER) {
  localStorage.setItem('autoradar_ver', APP_VER);
  if ('caches' in window) {
@@ -48,7 +48,7 @@
  <span class="logo-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a10 10 0 0 1 10 10"></path><circle cx="12" cy="12" r="3"></circle></svg></span>
  <div class="brand-text">
  <span class="brand-title">AutoRadar <span class="highlight-sp">SP</span></span>
- <span class="brand-subtitle">Pulse, Dolphin, Tera, Argo X e +30 modelos até 120k • atualizado a cada 6h</span>
+ <span class="brand-subtitle">Pulse, Dolphin, Tera, Argo X, T-Cross (&lt;90k km) e +30 modelos • atualizado a cada 6h</span>
  </div>
  </div>
  </div>
@@ -83,7 +83,7 @@
  <nav class="main-tabs-nav">
  <div class="nav-container">
  <button class="nav-tab active" data-tab="tab-targets">
- Nossos 4 Modelos
+ Nossos 5 Modelos
  <span class="tab-count" id="countTargets">0</span>
  </button>
  <button class="nav-tab" data-tab="tab-electrics">
@@ -139,6 +139,13 @@
  <p id="insightArgoX">Carregando ofertas do catálogo…</p>
  <span class="insight-click-hint">Clique para filtrar o Argo X</span>
  </div>
+ <div class="insight-card tcross-card" data-insight-model="tcross" title="Clique para filtrar apenas o VW T-Cross (qualquer versão abaixo de 90 mil km)">
+ <div class="insight-header">
+ <strong>Volkswagen T-Cross (&lt;90k km)</strong>
+ </div>
+ <p id="insightTCross">Carregando ofertas do catálogo…</p>
+ <span class="insight-click-hint">Clique para filtrar o T-Cross</span>
+ </div>
  </div>
  </section>
 
@@ -152,15 +159,16 @@
  </div>
 
  <div class="filter-controls-buttons">
- <!-- 1. Botões de Modelos Alvo (Pulse, BYD, Tera, Argo X) -->
+ <!-- 1. Botões de Modelos Alvo (Pulse, BYD, Tera, Argo X, T-Cross) -->
  <div class="filter-group-buttons model-filter-row">
  <span class="filter-group-label">Modelos Alvo:</span>
  <div class="btn-group-chips" id="modelBtnGroup">
- <button type="button" class="filter-btn-chip filter-model-chip active" data-model="all">Todos os 4</button>
+ <button type="button" class="filter-btn-chip filter-model-chip active" data-model="all">Todos os 5</button>
  <button type="button" class="filter-btn-chip filter-model-chip" data-model="pulse">Fiat Pulse AT</button>
  <button type="button" class="filter-btn-chip filter-model-chip" data-model="byd">BYD Dolphin Mini</button>
  <button type="button" class="filter-btn-chip filter-model-chip" data-model="tera">VW Tera AT</button>
  <button type="button" class="filter-btn-chip filter-model-chip" data-model="argox">Fiat Argo X</button>
+ <button type="button" class="filter-btn-chip filter-model-chip" data-model="tcross">VW T-Cross (&lt;90k km)</button>
  <button type="button" class="filter-btn-chip filter-model-chip" data-model="favorites" id="favFilterChip" title="Mostrar apenas os anúncios que você salvou">♡ Favoritos</button>
  </div>
  </div>
@@ -293,12 +301,12 @@
  <!-- Área Principal de Conteúdo -->
  <main class="main-content container">
 
- <!-- ABA 1: Nossos 4 Modelos -->
+ <!-- ABA 1: Nossos 5 Modelos -->
  <div id="tab-targets" class="tab-pane active">
  <div class="section-title-wrap">
  <div>
- <h2>Carros nos 4 Modelos Desejados</h2>
- <p class="section-desc">BYD Dolphin, Volkswagen Tera, Fiat Pulse e o novo Fiat Argo X com preço, FIPE e localização do anúncio original. O filtro de estado já vem em São Paulo — troque para ver outros estados.</p>
+ <h2>Carros nos 5 Modelos Desejados</h2>
+ <p class="section-desc">BYD Dolphin, Volkswagen Tera, Fiat Pulse, novo Fiat Argo X e Volkswagen T-Cross (qualquer versão abaixo de 90 mil km) com preço, FIPE e localização do anúncio original.</p>
  </div>
  
  </div>
@@ -330,7 +338,7 @@
  <div class="section-title-wrap">
  <div>
  <h2>Outros Carros e Modelos até R$ 120 mil (e Similares)</h2>
- <p class="section-desc">Kardian, Fastback, T-Cross, Nivus, Tracker, Creta, Kicks, Renegade, Compass, Tiggo 5X, HR-V, Yaris, Corolla, City, Fit, Polo, Virtus, Onix, HB20, 208, 2008, Basalt, C4 Cactus, Duster, Versa, Spin e elétricos reais em São Paulo.</p>
+ <p class="section-desc">Kardian, Fastback, Nivus, Tracker, Creta, Kicks, Renegade, Compass, Tiggo 5X, HR-V, Yaris, Corolla, City, Fit, Polo, Virtus, Onix, HB20, 208, 2008, Basalt, C4 Cactus, Duster, Versa, Spin e elétricos reais em São Paulo.</p>
  </div>
  
  <!-- Botões de Faixas de Sugestão -->
@@ -373,6 +381,7 @@
  <span class="compare-shortcuts-label">Duelos Prontos:</span>
  <button class="shortcut-chip" data-compare-preset="alvos">Pulse vs Dolphin vs Tera</button>
  <button class="shortcut-chip" data-compare-preset="argox">Argo X MHEV vs Pulse vs Tera</button>
+ <button class="shortcut-chip" data-compare-preset="tcross">T-Cross (&lt;90k km) vs Pulse vs Tera</button>
  <button class="shortcut-chip" data-compare-preset="eletricos">Duelo 100% Elétricos (Dolphin Mini vs Kwid vs JAC)</button>
  <button class="shortcut-chip" data-compare-preset="automaticos">Automáticos até 120k (Pulse vs Polo TSI vs Kicks)</button>
  <button class="shortcut-chip" data-compare-preset="economicos">Mais Econômicos (Pulse CVT vs Dolphin Mini vs Kwid E-Tech)</button>
@@ -567,6 +576,7 @@
  <option value="BYD Dolphin Mini">BYD Dolphin Mini</option>
  <option value="Volkswagen Tera Automático">Volkswagen Tera Automático</option>
  <option value="Fiat Argo X">Fiat Argo X</option>
+ <option value="Volkswagen T-Cross">Volkswagen T-Cross (&lt;90k km)</option>
  <option value="Sugestão: 100% Elétrico">Sugestão: 100% Elétrico</option>
  <option value="Sugestão: Outro">Outro Modelo até 120k</option>
  </select>
@@ -647,9 +657,9 @@
  </div>
 
  <!-- Scripts -->
- <script src="js/data.js?v=24"></script>
- <script src="js/financing.js?v=24"></script>
- <script src="js/app.js?v=24"></script>
+ <script src="js/data.js?v=25"></script>
+ <script src="js/financing.js?v=25"></script>
+ <script src="js/app.js?v=25"></script>
  <script>
  if ('serviceWorker' in navigator) {
  window.addEventListener('load', () => {

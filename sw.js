@@ -1,4 +1,4 @@
-const CACHE_NAME = 'autoradar-sp-v24';
+const CACHE_NAME = 'autoradar-sp-v25';
 
 /**
  * Precache do app shell.
