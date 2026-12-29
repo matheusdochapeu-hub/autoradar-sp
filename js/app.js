@@ -276,7 +276,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const imgBoxHtml = cardImg
       ? `
         <div class="car-image-box">
-          <img src="${esc(cardImg)}" alt="${titulo}" loading="lazy" onerror="this.closest('.car-image-box').remove();">
+          <img src="${esc(cardImg)}" alt="${titulo}" loading="lazy" data-img-fallback="box">
           <span class="car-badge-top ${isElec ? 'badge-electric' : ''}">${badge}</span>
           <button class="car-favorite-btn ${isFav ? 'favorited' : ''}" data-fav-id="${esc(car.id)}" aria-label="Salvar nos favoritos" aria-pressed="${isFav}">${isFav ? CORACAO_CHEIO : CORACAO_VAZIO}</button>
           <div class="car-location-tag">${esc(car.dealer?.city || 'São Paulo')} - ${esc(car.dealer?.neighborhood || car.dealer?.state || 'SP')}</div>
@@ -966,7 +966,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           <div class="slot-car-preview">
             ${
               img
-                ? `<img src="${esc(img)}" alt="${esc(car.title)}" onerror="this.remove();">`
+                ? `<img src="${esc(img)}" alt="${esc(car.title)}" data-img-fallback="self">`
                 : `<div style="width:50px;height:40px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.05);border-radius:6px;font-size:11px;color:var(--text-muted);">sem foto</div>`
             }
             <div class="slot-car-info">
@@ -995,8 +995,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             Escolha os modelos nos <strong>3 seletores acima</strong>, use um dos <strong>duelos prontos</strong> ou clique em <strong>Comparar</strong> em qualquer card.
           </p>
           <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-            <button class="shortcut-chip" onclick="window.autoRadarApp.applyComparePreset('alvos')">Comparar Nossos 3 Modelos</button>
-            <button class="shortcut-chip" onclick="window.autoRadarApp.applyComparePreset('eletricos')">Duelo 100% Elétricos</button>
+            <button class="shortcut-chip" data-compare-preset="alvos">Comparar Nossos 3 Modelos</button>
+            <button class="shortcut-chip" data-compare-preset="eletricos">Duelo 100% Elétricos</button>
           </div>
         </div>`;
       return;
@@ -1010,13 +1010,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         return `<th class="compare-card-col">
           ${
             img
-              ? `<div style="margin-bottom:8px;"><img src="${esc(img)}" alt="${esc(c.title)}" style="width:100%;max-height:120px;object-fit:cover;border-radius:8px;border:1px solid var(--border-color);" onerror="this.remove();"></div>`
+              ? `<div style="margin-bottom:8px;"><img src="${esc(img)}" alt="${esc(c.title)}" style="width:100%;max-height:120px;object-fit:cover;border-radius:8px;border:1px solid var(--border-color);" data-img-fallback="self"></div>`
               : `<div style="height:50px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.03);border-radius:8px;margin-bottom:8px;font-size:11px;color:var(--text-muted);">Fotos no anúncio</div>`
           }
           <div style="font-size:15px;color:#fff;line-height:1.3;">${esc(c.title)}</div>
           <div style="font-size:18px;margin-top:4px;color:var(--electric-green);font-weight:800;">${fmt(c.price)}</div>
           <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="btn-slot-remove" onclick="window.autoRadarApp.removeSlot(${colIdx})">Remover</button>
+            <button class="btn-slot-remove" data-remove-slot="${colIdx}">Remover</button>
             ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener" class="btn-card-listing" style="padding:4px 10px;font-size:11px;">Anúncio ↗</a>` : ''}
           </div>
         </th>`;
@@ -1027,7 +1027,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       cars.length < 3
         ? `<th class="compare-card-col" style="vertical-align:middle;text-align:center;background:rgba(255,255,255,.02);border:1px dashed var(--border-color);border-radius:8px;">
             <div style="font-size:13px;color:var(--text-muted);margin-bottom:8px;">Adicionar outro veículo</div>
-            <select class="compare-slot-select" onchange="window.autoRadarApp.setSlotCar(${cars.length}, this.value)" style="max-width:200px;margin:0 auto;">
+            <select class="compare-slot-select" data-slot-select="${cars.length}" style="max-width:200px;margin:0 auto;">
               <option value="">-- Escolher Carro --</option>
               ${todos
                 .filter((ac) => !state.compareSlots.includes(ac.id))
@@ -1062,7 +1062,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             const inst = c.financing?.monthlyInstallment || Math.round(CarFinancingCalculator.calculatePrice(c.price, dp, 48, c.financing?.interestRate || 2.5).monthlyInstallment);
             return `Entrada de ${fmt(dp)} + 48x de <strong>${fmt(inst)}</strong>`;
           })}
-          ${linha('Ações', (c) => `<button class="btn-card-main" onclick="window.autoRadarApp.openInSimulator('${esc(c.id)}')" style="width:100%;justify-content:center;">Simular Financiamento</button>`)}
+          ${linha('Ações', (c) => `<button class="btn-card-main" data-open-sim="${esc(c.id)}" style="width:100%;justify-content:center;">Simular Financiamento</button>`)}
         </tbody>
       </table>`;
   }
@@ -1249,7 +1249,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const features = car.specs?.features || [];
 
     const imgBox = img
-      ? `<div style="margin-bottom:20px;"><img src="${esc(img)}" alt="${esc(car.title)}" style="width:100%;max-height:280px;object-fit:cover;border-radius:12px;" onerror="this.parentElement.remove();"></div>`
+      ? `<div style="margin-bottom:20px;"><img src="${esc(img)}" alt="${esc(car.title)}" style="width:100%;max-height:280px;object-fit:cover;border-radius:12px;" data-img-fallback="parent"></div>`
       : `<div style="background:rgba(255,255,255,.03);border:1px dashed var(--border-color);border-radius:12px;padding:20px;text-align:center;margin-bottom:20px;">
           <h4 style="color:#fff;margin-top:6px;font-size:15px;">Fotos no anúncio oficial</h4>
           <p style="color:var(--text-muted);font-size:12.5px;margin-top:4px;max-width:440px;margin-left:auto;margin-right:auto;">Veja a galeria e o laudo cautelar direto no anúncio original.</p>
@@ -1319,8 +1319,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;">
         ${waLink ? `<a href="${esc(waLink)}" target="_blank" rel="noopener" class="btn-primary" style="flex:2;text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;">Chamar no WhatsApp</a>` : ''}
         ${listingUrl ? `<a href="${esc(listingUrl)}" target="_blank" rel="noopener" class="btn-card-listing-lg" style="flex:2;text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;">${esc(car.listingStatus === 'estoque' ? 'Abrir Estoque da Loja' : 'Abrir Anúncio')} ↗</a>` : ''}
-        <button class="btn-secondary-sm" onclick="window.autoRadarApp.openInSimulator('${esc(car.id)}')" style="flex:1;min-width:160px;padding:12px;">Simular Parcelas</button>
-        ${car.isCustom ? `<button class="btn-secondary-sm" onclick="window.autoRadarApp.removeCustomCar('${esc(car.id)}')" style="flex:1;min-width:160px;padding:12px;">Remover anúncio</button>` : ''}
+        <button class="btn-secondary-sm" data-open-sim="${esc(car.id)}" style="flex:1;min-width:160px;padding:12px;">Simular Parcelas</button>
+        ${car.isCustom ? `<button class="btn-secondary-sm" data-remove-custom="${esc(car.id)}" style="flex:1;min-width:160px;padding:12px;">Remover anúncio</button>` : ''}
       </div>
     `;
 
@@ -1332,6 +1332,56 @@ document.addEventListener('DOMContentLoaded', async () => {
     carModal.classList.add('hidden');
     if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
   }
+
+  // Delegação de eventos sem handlers inline para comparador, modal e fallback de imagens
+  document.addEventListener(
+    'error',
+    (e) => {
+      const img = e.target;
+      if (!(img instanceof HTMLImageElement)) return;
+      const mode = img.getAttribute('data-img-fallback');
+      if (mode === 'box') img.closest('.car-image-box')?.remove();
+      else if (mode === 'parent') img.parentElement?.remove();
+      else if (mode === 'self') img.remove();
+    },
+    true
+  );
+
+  compareContainer?.addEventListener('click', (e) => {
+    const presetBtn = e.target.closest('[data-compare-preset]');
+    if (presetBtn) {
+      applyComparePreset(presetBtn.getAttribute('data-compare-preset'));
+      return;
+    }
+    const remBtn = e.target.closest('[data-remove-slot]');
+    if (remBtn) {
+      setSlotCar(parseInt(remBtn.getAttribute('data-remove-slot'), 10), '');
+      return;
+    }
+    const simBtn = e.target.closest('[data-open-sim]');
+    if (simBtn) {
+      window.autoRadarApp.openInSimulator(simBtn.getAttribute('data-open-sim'));
+    }
+  });
+
+  compareContainer?.addEventListener('change', (e) => {
+    const sel = e.target.closest('select[data-slot-select]');
+    if (sel) {
+      setSlotCar(parseInt(sel.getAttribute('data-slot-select'), 10), sel.value);
+    }
+  });
+
+  modalContent?.addEventListener('click', (e) => {
+    const simBtn = e.target.closest('[data-open-sim]');
+    if (simBtn) {
+      window.autoRadarApp.openInSimulator(simBtn.getAttribute('data-open-sim'));
+      return;
+    }
+    const remBtn = e.target.closest('[data-remove-custom]');
+    if (remBtn) {
+      window.autoRadarApp.removeCustomCar(remBtn.getAttribute('data-remove-custom'));
+    }
+  });
 
   $('btnCloseModal').addEventListener('click', closeModal);
   carModal.addEventListener('click', (e) => {

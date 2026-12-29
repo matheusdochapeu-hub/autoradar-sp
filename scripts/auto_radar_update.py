@@ -85,6 +85,16 @@ def norm(txt) -> str:
     return re.sub(r"\s+", " ", s.lower()).strip()
 
 
+def sanitize_https_url(url: str) -> str:
+    """Aceita apenas URLs https:// válidas (sem espaços ou caracteres de controle/HTML)."""
+    u = str(url or "").strip()
+    if not u:
+        return ""
+    if u.lower().startswith("https://") and not re.search(r"[\s\"'<>]", u):
+        return u
+    return ""
+
+
 def log(msg: str):
     ts = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     line = f"[{ts}] {msg}"
@@ -1188,8 +1198,8 @@ def extract_cnm_listing(url: str) -> dict:
         "city": city,
         "state": state,
         "seller": seller_name,
-        "image": image,
-        "url": url,
+        "image": sanitize_https_url(image),
+        "url": sanitize_https_url(url),
     }
 
 
@@ -1244,7 +1254,7 @@ def extract_ml_listing(url: str) -> dict:
         "city": city,
         "neighborhood": neighborhood,
         "state": uf,
-        "image": m_img.group(1).split("?")[0] if m_img else "",
+        "image": sanitize_https_url(m_img.group(1).split("?")[0]) if m_img else "",
     }
 
 
@@ -1474,8 +1484,8 @@ def audit_existing_car(car: dict) -> tuple:
                 updated["year"] = info["year"]
             if info["km"] is not None:
                 updated["km"] = info["km"]
-            if info["image"] and info["image"].startswith("http"):
-                updated["image"] = info["image"]
+            if info["image"] and sanitize_https_url(info["image"]):
+                updated["image"] = sanitize_https_url(info["image"])
             dealer = updated.setdefault("dealer", {})
             if info["city"]:
                 dealer["city"] = info["city"]
@@ -1625,7 +1635,7 @@ def discover_cnm_for_target(target: dict, existing_urls: set, existing_keys: set
             car = entry.get("item") if isinstance(entry, dict) else None
             if not isinstance(car, dict):
                 continue
-            listing_url = (car.get("url") or "").strip()
+            listing_url = sanitize_https_url(car.get("url") or "")
             if not listing_url or listing_url in existing_urls or listing_url in seen_cand:
                 continue
             if "/carro/sp-" not in listing_url.lower():
@@ -1812,8 +1822,8 @@ def discover_mobi_for_target(target: dict, existing_urls: set, existing_keys: se
                 offers = offers[0] if offers else {}
 
             raw_url = (entry.get("url") or offers.get("url") or "").strip()
-            listing_url = raw_url.split("?")[0] if raw_url else ""
-            if not listing_url or not listing_url.startswith("http"):
+            listing_url = sanitize_https_url(raw_url.split("?")[0]) if raw_url else ""
+            if not listing_url:
                 continue
             if listing_url in existing_urls:
                 continue
@@ -1877,6 +1887,7 @@ def discover_mobi_for_target(target: dict, existing_urls: set, existing_keys: se
                 img = img[0] if img else ""
             if img and ",w_250" in img:
                 img = img.replace(",w_250", ",w_640")
+            img = sanitize_https_url(img)
 
             seller_name = (seller.get("name") or "").strip()
             if seller_name:
@@ -2133,7 +2144,18 @@ def main():
     if len(newly_discovered) > 25:
         log(f"  ... e mais {len(newly_discovered) - 25} nova(s) oferta(s)!")
 
-    final_cars = list(cars_by_id.values())
+    final_cars = []
+    for c in cars_by_id.values():
+        raw_lu = str(c.get("listingUrl") or "").strip()
+        if raw_lu:
+            clean_lu = sanitize_https_url(raw_lu)
+            if not clean_lu:
+                continue
+            c["listingUrl"] = clean_lu
+        raw_img = str(c.get("image") or "").strip()
+        if raw_img and not raw_img.startswith(("img/", "./img/")):
+            c["image"] = sanitize_https_url(raw_img)
+        final_cars.append(c)
     db["cars"] = final_cars
     recalc_stats(db)
 
